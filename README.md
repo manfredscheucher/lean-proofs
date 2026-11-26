@@ -26,10 +26,10 @@ One Lake project, one Lean library per paper or topic, grouped by field.
 
 | field | library | content | status |
 |---|---|---|---|
-| combinatorial geometry | `Pca` | arrangements of pseudocircles: model, counting, digon/fan lemmas, triangle flip, max triangles `p_3 ≤ 4/3·C(n,2) + (2n−2)/3 − p_2`, lower bounds | proved; one axiom `digon_bound` (Ackerman et al. 2025) |
-| | `PcaSweep` | Snoeyink–Hershberger sweeping lemma, in graph language | proved, no axiom |
-| | `PcaGreat` | great-pseudocircle (projective pseudoline) arrangements: antipodal flips, Ringel's flip connectivity, Levi's extension lemma, also via signotopes (Bergold–Felsner–Scheucher); Levi's triangle theorem (every curve has ≥ 6 triangles on it, `p_3 ≥ 2n`; projective: ≥ 3 per pseudoline, ≥ n in total) | proved, no axiom |
-| | `PcaFlipGraph` | triangle flip connectivity of intersecting arrangements (Alves Radtke, Felsner, Obenaus, Roch, Scheucher, Vogtenhuber) | proved, no axiom |
+| combinatorial geometry | `Pca` | arrangements of pseudocircles: model, counting, digon/fan lemmas, triangle flip, max triangles `p_3 ≤ 4/3·C(n,2) + (2n−2)/3 − p_2`, lower bounds | proved, using the digon bound of Ackerman et al. (2025) without proof (axiom `digon_bound`) |
+| | `PcaSweep` | Snoeyink–Hershberger sweeping lemma, in graph language | proved |
+| | `PcaGreat` | great-pseudocircle (projective pseudoline) arrangements: antipodal flips, Ringel's flip connectivity, Levi's extension lemma, also via signotopes (Bergold–Felsner–Scheucher); Levi's triangle theorem (every curve has ≥ 6 triangles on it, `p_3 ≥ 2n`; projective: ≥ 3 per pseudoline, ≥ n in total) | proved |
+| | `PcaFlipGraph` | triangle flip connectivity of intersecting arrangements (Alves Radtke, Felsner, Obenaus, Roch, Scheucher, Vogtenhuber) | proved |
 | | `PcaCirc` | circularizability (Felsner–Scheucher): Great-Circle Theorem and its corollaries | in progress |
 | | `NonCirc`, `NonCircCerts` | non-circularizability certificates | in progress |
 | | `PcaInstances` | `native_decide` checks on all arrangements with n ≤ 4 | checks |
