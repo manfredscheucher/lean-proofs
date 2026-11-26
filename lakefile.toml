@@ -96,6 +96,12 @@ name = "NonCircCerts"
 srcDir = "CombinatorialGeometry"
 globs = ["NonCirc.Cert.+"]
 
+# Order types (arXiv:2007.15334); so far only the statement of Warren's bound, with `sorry`.
+[[lean_lib]]
+name = "OrderTypes"
+srcDir = "CombinatorialGeometry"
+roots = ["OrderTypes"]
+
 # ---------------------------------------------------------------- stochastic geometry
 # k-holes in random point sets, Theorem 7 of arXiv:2111.12533 (doc/kholes/kholes.md). `lake build KHoles`.
 [[lean_lib]]
