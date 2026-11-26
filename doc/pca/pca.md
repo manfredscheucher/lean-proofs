@@ -28,6 +28,14 @@ For every simple intersecting arrangement `A : Arrangement n D` of `n` pseudocir
   * `two_le_tC`: every curve has at least two triangles with a side on it,
   * `lower_bound_two_thirds` (`n ≥ 3`): `2n ≤ 3 p_3`,
   * `sh_bound`: `4n ≤ 2 p_2 + 3 p_3`, and `lower_bound_digon_free`: without digons `4n ≤ 3 p_3`.
+* Towards the tight bound `⌈4n/3⌉` for digon-free arrangements (`Pca/TriMin/`, in progress):
+  * `ceil_le_p3_of_digon_free`: without digons `(4n + 2) / 3 ≤ p_3`, i.e. `⌈4n/3⌉ ≤ p_3`,
+  * `Pca.Great.InsWalk.ins_p` (`InsSize.lean`): the `k`-cells after inserting a curve along a
+    walk (`Pca/Great/Ins_*.lean`); unvisited cells keep their size, every visited cell splits
+    into two cells of sizes `gap i + 2` and `gapQ i + 2`,
+  * `Newest.lean`: the cells on each side of a newly inserted curve are pairwise distinct.
+  The matching construction (Felsner, Roch, Scheucher, https://arxiv.org/abs/2208.12110,
+  Theorem 4, `n ≥ 6`) is not formalized yet.
 * `TriangleConjecture` (`p_3 ≥ n − 1` for `n ≥ 3`) is stated as a `Prop`. It is open, not
   assumed, and nothing uses it.
 
