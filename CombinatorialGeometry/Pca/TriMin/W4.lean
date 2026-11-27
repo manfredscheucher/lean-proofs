@@ -45,8 +45,7 @@ theorem lab3_ne_inr {y j : ℕ} (h1 : y ≠ s3 + 1) (h2 : y ≠ K0 + 1) (hy : y 
     lab3 W0 hs (s3 := s3) j ≠ .inr ((W2 W0 hs).fk y) := by
   have h3 := W0.three_le
   unfold lab3
-  split_ifs <;> simp only [Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ne_eq,
-    not_false_eq_true]
+  split_ifs <;> simp only [Sum.inr.injEq, reduceCtorEq, ne_eq, not_false_eq_true]
   · intro h; have := (W2 W0 hs).fk_eq h (by omega) hy; omega
   · intro h; have := (W2 W0 hs).fk_eq h (by omega) hy; omega
 
@@ -126,16 +125,22 @@ noncomputable def t4N (j : ℕ) : ((D0 ⊕ (Fin K0 × Fin 4)) ⊕ (Fin (K0 + 2) 
 variable {s4} (h34 : s3 < s4) (h41 : s4 < s1)
 include h34 h41
 
+omit h34 h41 in
 theorem t4N_0 : t4N W0 hs h31 s4 0 = .inl (.inl (W0.Pn s4)) := by simp [t4N]
+omit h34 h41 in
 theorem t4N_1 : t4N W0 hs h31 s4 1 = .inl ((W2 W0 hs).Pn (s4 + 1)) := by simp [t4N]
+omit h34 h41 in
 theorem t4N_2 : t4N W0 hs h31 s4 2 = (W3 W0 hs h31).Pn (s4 + 1 - s3) := by simp [t4N]
+omit h34 h41 in
 theorem t4N_D {j : ℕ} (h3 : 3 ≤ j) (h : j + s4 ≤ K0 + 4 + s3) :
     t4N W0 hs h31 s4 j = (W3 W0 hs h31).Tn (j + s4 - s3 - 1) := by
   simp [t4N, show j ≠ 0 by omega, show j ≠ 1 by omega, show j ≠ 2 by omega, h]
+omit h34 in
 theorem t4N_Q {j : ℕ} (h : j + s4 = K0 + 5 + s3) :
     t4N W0 hs h31 s4 j = (W3 W0 hs h31).Qn 0 := by
   simp [t4N, show j ≠ 0 by omega, show j ≠ 1 by omega, show j ≠ 2 by omega,
-    show ¬ j + s4 ≤ K0 + 4 + s3 by omega, h]
+    h]
+omit h34 in
 theorem t4N_C {j : ℕ} (h : K0 + 6 + s3 ≤ j + s4) :
     t4N W0 hs h31 s4 j = .inl (.inl (W0.Vn (j + s4 - (K0 + 5)))) := by
   simp [t4N, show j ≠ 0 by omega, show j ≠ 1 by omega, show j ≠ 2 by omega,
@@ -154,20 +159,24 @@ theorem α_A2_P :
     (W3 W0 hs h31).ins.α (.inl (.inl (W0.Pn s4))) = .inl (.inl (W0.Qn (s4 + 1))) := by
   rw [(W3 W0 hs h31).α_inl (nh3_P W0 hs h31 h41 (by omega)), α_P_lift W0 hs h41]
 
+omit h34 h41 in
 theorem α_A2_V {k : ℕ} (hk : s3 < k) (hk' : k ≤ s1) :
     (W3 W0 hs h31).ins.α (.inl (.inl (W0.Vn k))) = .inl (.inl (W0.Sn k)) := by
   rw [(W3 W0 hs h31).α_inl (nh3_V W0 hs h31 hk hk'), α_V_lift W0 hs hk']
 
+omit h34 h41 in
 theorem φ_A2_S {k : ℕ} (hk : s3 < k) (hk' : k ≤ s1) :
     (W3 W0 hs h31).ins.φ (.inl (.inl (W0.Sn k))) = .inl (.inl (W0.Pn k)) := by
   have h3 := W0.three_le
   rw [(W3 W0 hs h31).φ_inl (nh3_S W0 hs h31 hk (by omega)),
     (W2 W0 hs).φ_inl (nh2_S W0 hs hk'), W0.φ_Sn]
 
+omit h34 h41 in
 theorem φ_A2_P {k : ℕ} (hk : s3 < k) (hk' : k < s1) :
     (W3 W0 hs h31).ins.φ (.inl (.inl (W0.Pn k))) = .inl (.inl (W0.Vn (k + 1))) := by
   rw [(W3 W0 hs h31).φ_inl (nh3_P W0 hs h31 hk' (by omega)), φ_A1_P W0 hs hk']
 
+omit h34 h41 in
 theorem φ_A1_t3N0 : (W2 W0 hs).ins.φ ((W3 W0 hs h31).t ((W3 W0 hs h31).fk (K0 + 3 + 1))) =
     .inl (W0.Vn (s3 + 1)) := by
   have hf : (W3 W0 hs h31).fk (K0 + 3 + 1) = (W3 W0 hs h31).fk 0 := (W3 W0 hs h31).fk_K
@@ -180,39 +189,39 @@ theorem adj4 (i : Fin (K0 + 6)) :
   refine adj_of_nat _ (by omega) (t4N W0 hs h31 s4) (fun j hj => ?_) ?_ i
   · rcases Nat.lt_or_ge j 3 with hj3 | hj3
     · interval_cases j
-      · rw [t4N_0 W0 hs h31 h34 h41, t4N_1 W0 hs h31 h34 h41, α_A2_P W0 hs h31 h34 h41,
+      · rw [t4N_0 W0 hs h31, t4N_1 W0 hs h31, α_A2_P W0 hs h31 h34 h41,
           cellOf_A2_W2P W0 hs h31 h34 h41]
-      · rw [t4N_1 W0 hs h31 h34 h41, t4N_2 W0 hs h31 h34 h41,
+      · rw [t4N_1 W0 hs h31, t4N_2 W0 hs h31,
           (W3 W0 hs h31).α_inl (nh3_W2P W0 hs h31 (by omega) (by omega) (by omega)),
           (W2 W0 hs).α_Pn, ← (W3 W0 hs h31).cellOf_inl_φt, W3_t_nat W0 hs h31 _ (by omega),
           t3N_D W0 hs (by omega) (by omega), show s4 + 1 - s3 + 1 + s3 = s4 + 1 + 1 by omega,
           (W2 W0 hs).φ_Tn]
-      · rw [t4N_2 W0 hs h31 h34 h41, t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+      · rw [t4N_2 W0 hs h31, t4N_D W0 hs h31 (by omega) (by omega),
           (W3 W0 hs h31).α_Pn, cellOf_Tn, show 2 + 1 + s4 - s3 - 1 = s4 + 1 - s3 + 1 by omega]
     by_cases hD : j + s4 + 1 ≤ K0 + 4 + s3
-    · rw [t4N_D W0 hs h31 h34 h41 hj3 (by omega), t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+    · rw [t4N_D W0 hs h31 hj3 (by omega), t4N_D W0 hs h31 (by omega) (by omega),
         (W3 W0 hs h31).α_Tn, (W3 W0 hs h31).cellOf_Un, cellOf_Tn,
         show j + 1 + s4 - s3 - 1 = j + s4 - s3 - 1 + 1 by omega]
     by_cases hD' : j + s4 = K0 + 4 + s3
     · have hq : (W3 W0 hs h31).Qn (K0 + 3 + 1) = (W3 W0 hs h31).Qn 0 := (W3 W0 hs h31).Qn_K
-      rw [t4N_D W0 hs h31 h34 h41 hj3 (by omega), t4N_Q W0 hs h31 h34 h41 (by omega),
+      rw [t4N_D W0 hs h31 hj3 (by omega), t4N_Q W0 hs h31 h41 (by omega),
         (W3 W0 hs h31).α_Tn, (W3 W0 hs h31).cellOf_Un,
         show j + s4 - s3 - 1 + 1 = K0 + 3 + 1 by omega, hq]
     by_cases hQ : j + s4 = K0 + 5 + s3
     · have hq : (W3 W0 hs h31).Qn 0 = (W3 W0 hs h31).Qn (K0 + 3 + 1) :=
         (W3 W0 hs h31).Qn_K.symm
-      rw [t4N_Q W0 hs h31 h34 h41 hQ, t4N_C W0 hs h31 h34 h41 (by omega), hq,
-        (W3 W0 hs h31).α_Qn, ← (W3 W0 hs h31).cellOf_inl_φt, φ_A1_t3N0 W0 hs h31 h34 h41,
+      rw [t4N_Q W0 hs h31 h41 hQ, t4N_C W0 hs h31 h41 (by omega), hq,
+        (W3 W0 hs h31).α_Qn, ← (W3 W0 hs h31).cellOf_inl_φt, φ_A1_t3N0 W0 hs h31,
         show j + 1 + s4 - (K0 + 5) = s3 + 1 by omega]
-    · rw [t4N_C W0 hs h31 h34 h41 (by omega), t4N_C W0 hs h31 h34 h41 (by omega),
-        α_A2_V W0 hs h31 h34 h41 (by omega) (by omega), ← (W3 W0 hs h31).ins.cellOf_φ,
-        φ_A2_S W0 hs h31 h34 h41 (by omega) (by omega), ← (W3 W0 hs h31).ins.cellOf_φ,
-        φ_A2_P W0 hs h31 h34 h41 (by omega) (by omega),
+    · rw [t4N_C W0 hs h31 h41 (by omega), t4N_C W0 hs h31 h41 (by omega),
+        α_A2_V W0 hs h31 (by omega) (by omega), ← (W3 W0 hs h31).ins.cellOf_φ,
+        φ_A2_S W0 hs h31 (by omega) (by omega), ← (W3 W0 hs h31).ins.cellOf_φ,
+        φ_A2_P W0 hs h31 (by omega) (by omega),
         show j + 1 + s4 - (K0 + 5) = j + s4 - (K0 + 5) + 1 by omega]
-  · rw [show K0 + 6 - 1 = K0 + 5 by omega, t4N_C W0 hs h31 h34 h41 (by omega),
-      t4N_0 W0 hs h31 h34 h41, show K0 + 5 + s4 - (K0 + 5) = s4 by omega,
-      α_A2_V W0 hs h31 h34 h41 h34 (by omega), ← (W3 W0 hs h31).ins.cellOf_φ,
-      φ_A2_S W0 hs h31 h34 h41 h34 (by omega)]
+  · rw [show K0 + 6 - 1 = K0 + 5 by omega, t4N_C W0 hs h31 h41 (by omega),
+      t4N_0 W0 hs h31, show K0 + 5 + s4 - (K0 + 5) = s4 by omega,
+      α_A2_V W0 hs h31 h34 (by omega), ← (W3 W0 hs h31).ins.cellOf_φ,
+      φ_A2_S W0 hs h31 h34 (by omega)]
 
 /-! ## The cells visited by `W4` -/
 
@@ -232,20 +241,20 @@ theorem L3_t4N (j : ℕ) (hj : j < K0 + 6) :
   unfold lab4
   split_ifs with h0 h1 h2 hD hQ hC
   · subst h0
-    rw [t4N_0 W0 hs h31 h34 h41, L3_unvisited W0 hs h31 (unvis3_P W0 hs h31 h34 h41),
+    rw [t4N_0 W0 hs h31, L3_unvisited W0 hs h31 (unvis3_P W0 hs h31 h34 h41),
       L2_unvisited W0 hs (unvis2_P W0 hs h41), W0.Λ_Pn]
   · subst h1
-    rw [t4N_1 W0 hs h31 h34 h41,
+    rw [t4N_1 W0 hs h31,
       L3_unvisited W0 hs h31 (unvis3_W2P W0 hs h31 (by omega) (by omega) (by omega)), L2_W2Pn]
-  · subst h2; rw [t4N_2 W0 hs h31 h34 h41]; rfl
-  · rw [t4N_D W0 hs h31 h34 h41 (by omega) hD, L3_Tn W0 hs h31 (by omega)]
-  · rw [t4N_Q W0 hs h31 h34 h41 hQ, ← L3_Tn W0 hs h31 (i := 0) (by omega)]
+  · subst h2; rw [t4N_2 W0 hs h31]; rfl
+  · rw [t4N_D W0 hs h31 (by omega) hD, L3_Tn W0 hs h31 (by omega)]
+  · rw [t4N_Q W0 hs h31 h41 hQ, ← L3_Tn W0 hs h31 (i := 0) (by omega)]
     apply L3_eq; rw [cellOf_Tn]
-  · rw [t4N_C W0 hs h31 h34 h41 (by omega), show j + s4 - (K0 + 5) = s3 + 1 by omega,
-      ← φ_A1_t3N0 W0 hs h31 h34 h41]
+  · rw [t4N_C W0 hs h31 h41 (by omega), show j + s4 - (K0 + 5) = s3 + 1 by omega,
+      ← φ_A1_t3N0 W0 hs h31]
     unfold L3
     rw [(W3 W0 hs h31).Λ_inl_φt]; rfl
-  · rw [t4N_C W0 hs h31 h34 h41 (by omega),
+  · rw [t4N_C W0 hs h31 h41 (by omega),
       show j + s4 - (K0 + 5) = (j + s4 - (K0 + 6)) + 1 by omega,
       L3_unvisited W0 hs h31 (unvis3_V W0 hs h31 (by omega) (by omega)),
       L2_unvisited W0 hs (unvis2_V W0 hs (by omega)), W0.Λ_Vn]
@@ -274,7 +283,6 @@ theorem lab4_inj {a b : ℕ} (ha : a < K0 + 6) (hb : b < K0 + 6)
     first
     | omega
     | (have := e3 _ _ (by omega) (by omega) h; omega)
-    | (have := e2 _ _ (by omega) (by omega) h; omega)
     | (have := e0 _ _ (by omega) (by omega) h; omega)
     | (have := l3 _ _ (by omega) (by omega) h; omega)
     | exact (l3a _ _ (by omega) (by omega) (by omega) h).elim
@@ -304,23 +312,23 @@ noncomputable def W4 : InsWalk (W3 W0 hs h31).ins (K0 + 6) where
       exact Fin.ext (by split_ifs at h <;> omega)
     · intro i
       have hi := i.isLt
-      simp only [W3_t, Fin.val_mk]
+      simp only [W3_t]
       split_ifs with h0 h1
       · rcases Nat.lt_or_ge i.val 1 with h0' | h0'
-        · rw [show i.val = 0 by omega, t4N_0 W0 hs h31 h34 h41, t3N_0]
+        · rw [show i.val = 0 by omega, t4N_0 W0 hs h31, t3N_0]
           simp only [curve_inl, W0.curve_Pn]
-        · rw [show i.val = 1 by omega, t4N_1 W0 hs h31 h34 h41, t3N_1, curve_inl,
+        · rw [show i.val = 1 by omega, t4N_1 W0 hs h31, t3N_1, curve_inl,
             (W2 W0 hs).curve_Pn, (W2 W0 hs).curve_Pn]
-      · rw [t4N_C W0 hs h31 h34 h41 (by omega), t3N_D W0 hs (by omega) (by omega),
+      · rw [t4N_C W0 hs h31 h41 (by omega), t3N_D W0 hs (by omega) (by omega),
           W2_Tn W0 hs (by omega), t2N_T (s1 := s1) (by omega) (by omega), curve_inl, curve_inl,
           curve_inl, W0.curve_Vn, W0.curve_Tn,
           show K0 + 4 - s4 + s3 + i.val + s4 - (K0 + 5) = i.val + s3 - 1 by omega]
-      · rw [t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+      · rw [t4N_D W0 hs h31 (by omega) (by omega),
           show i.val + s3 + 1 - s4 + s4 - s3 - 1 = i.val by omega, Tn, curve_inl,
           (W3 W0 hs h31).fk_fin]
         rfl
-    · simp only; rw [t4N_2 W0 hs h31 h34 h41]; exact (W3 W0 hs h31).curve_Pn _
-    · simp only; rw [t4N_Q W0 hs h31 h34 h41 (by omega)]; exact (W3 W0 hs h31).curve_Qn _
+    · simp only; rw [t4N_2 W0 hs h31]; exact (W3 W0 hs h31).curve_Pn _
+    · simp only; rw [t4N_Q W0 hs h31 h41 (by omega)]; exact (W3 W0 hs h31).curve_Qn _
     · intro j hja hjb
       have hja' : j.val ≠ 2 := fun h => hja (Fin.ext h)
       have hjb' : j.val ≠ K0 + 5 + s3 - s4 := fun h => hjb (Fin.ext h)

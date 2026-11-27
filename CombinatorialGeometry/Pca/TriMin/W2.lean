@@ -97,7 +97,7 @@ theorem lab2_inj {a b : ℕ} (ha : a < K0 + 2) (hb : b < K0 + 2)
     fun x y hx hy he => (W0.fk_inj hx hy).1 (W0.cell_inj he)
   unfold lab2 at h
   split_ifs at h with h0 h1 h2 h0' h1' h2' h0' h1' h2' h0' h1' h2' <;>
-    simp only [Sum.inr.injEq, Sum.inl.injEq, reduceCtorEq] at h <;>
+    simp only [Sum.inr.injEq, Sum.inl.injEq] at h <;>
     first
     | omega
     | (have := (W0.fk_inj (by omega) (by omega)).1 h; omega)
@@ -174,7 +174,6 @@ theorem nh2_P {k : ℕ} (hk : k < s1) : ¬ (W2 W0 hs).Hit (W0.Pn k) := by
     simp only [Pn, Qn, Un, Vn, Tn, Sn, Sum.inr.injEq, Prod.mk.injEq, reduceCtorEq] at h <;>
     first
     | (simp at h; done)
-    | exact absurd (W0.fk_eq h (by omega) (by omega)) (by omega)
     | exact absurd (W0.fk_eq h.1 (by omega) (by omega)) (by omega)
 
 theorem nh2_V {k : ℕ} (hk : k ≤ s1) : ¬ (W2 W0 hs).Hit (W0.Vn k) := by
@@ -183,7 +182,6 @@ theorem nh2_V {k : ℕ} (hk : k ≤ s1) : ¬ (W2 W0 hs).Hit (W0.Vn k) := by
     simp only [Pn, Qn, Un, Vn, Tn, Sn, Sum.inr.injEq, Prod.mk.injEq, reduceCtorEq] at h <;>
     first
     | (simp at h; done)
-    | exact absurd (W0.fk_eq h (by omega) (by omega)) (by omega)
     | exact absurd (W0.fk_eq h.1 (by omega) (by omega)) (by omega)
 
 theorem nh2_S {k : ℕ} (hk : k ≤ s1) : ¬ (W2 W0 hs).Hit (W0.Sn k) := by
@@ -288,6 +286,7 @@ theorem p3_A1 (hp2 : W0.ins.p 2 = 0) :
 theorem W2_Tn {i : ℕ} (hi : i < K0 + 2) : (W2 W0 hs).Tn i = .inl (t2N W0 s1 i) := by
   rw [Tn, W2_t_nat W0 hs i hi]
 
+omit hs in
 theorem t2N_cases {i : ℕ} (hi : 1 ≤ i) (hi' : i < K0 + 2) :
     (∃ k ≤ s1, t2N W0 s1 i = W0.Tn k) ∨ t2N W0 s1 i = W0.Qn (s1 + 1) ∨
       ∃ k, s1 + 1 ≤ k ∧ k < K0 ∧ t2N W0 s1 i = W0.Vn k := by

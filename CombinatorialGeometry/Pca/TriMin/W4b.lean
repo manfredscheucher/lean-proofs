@@ -36,6 +36,7 @@ theorem φ_A2_W2P :
     (W3 W0 hs h31).ins.φ (.inl ((W2 W0 hs).Pn (s4 + 1))) = .inl ((W2 W0 hs).Vn (s4 + 1 + 1)) := by
   rw [(W3 W0 hs h31).φ_inl (nh3_W2P W0 hs h31 (by omega) (by omega) (by omega)), (W2 W0 hs).φ_Pn]
 
+omit h34 in
 theorem φ_A2_W2V :
     (W3 W0 hs h31).ins.φ (.inl ((W2 W0 hs).Vn (s4 + 1 + 1))) = .inl (.inl (W0.Qn (s4 + 1))) := by
   have h3 := W0.three_le
@@ -49,9 +50,11 @@ theorem φ_A1_t3N_j4 :
   rw [W3_t_nat W0 hs h31 _ (by omega), t3N_D W0 hs (by omega) (by omega),
     show s4 + 1 - s3 + 1 + s3 = s4 + 1 + 1 by omega, (W2 W0 hs).φ_Tn]
 
+omit h34 h41 in
 theorem W3Tn0 : (W3 W0 hs h31).Tn 0 = .inl (.inl (W0.Pn s3)) := by
   rw [Tn, W3_t_nat W0 hs h31 0 (by omega), t3N_0]
 
+omit h34 h41 in
 theorem φ_A2_W3U :
     (W3 W0 hs h31).ins.φ ((W3 W0 hs h31).Un (K0 + 3)) = .inl (.inl (W0.Pn s3)) := by
   have h3 := W0.three_le
@@ -59,10 +62,12 @@ theorem φ_A2_W3U :
     show K0 + 3 + s3 - (K0 + 3) = s3 by omega, α_V_lift W0 hs (by omega),
     (W2 W0 hs).φ_inl (nh2_S W0 hs (by omega)), W0.φ_Sn]
 
+omit h34 h41 in
 theorem α_W3Qn0 : (W3 W0 hs h31).ins.α ((W3 W0 hs h31).Qn 0) = (W3 W0 hs h31).Pn (K0 + 3) := by
   have hq : (W3 W0 hs h31).Qn 0 = (W3 W0 hs h31).Qn (K0 + 3 + 1) := (W3 W0 hs h31).Qn_K.symm
   rw [hq, (W3 W0 hs h31).α_Qn]
 
+omit h34 h41 in
 theorem φ_W3Qn0 : (W3 W0 hs h31).ins.φ ((W3 W0 hs h31).Qn 0) = (W3 W0 hs h31).Un (K0 + 3) := by
   have hq : (W3 W0 hs h31).Qn 0 = (W3 W0 hs h31).Qn (K0 + 3 + 1) := (W3 W0 hs h31).Qn_K.symm
   rw [hq, (W3 W0 hs h31).φ_Qn]
@@ -71,20 +76,20 @@ theorem φ_W3Qn0 : (W3 W0 hs h31).ins.φ ((W3 W0 hs h31).Qn 0) = (W3 W0 hs h31).
 theorem gap4_last : (𝒲).gap ((𝒲).fk (K0 + 4 + s3 - s4)) = 1 := by
   have h3 := W0.three_le
   rw [gap_eq_one_iff, (𝒲).nx_fk, W4_t_nat W0 hs h31 h34 h41 _ (by omega),
-    W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_Q W0 hs h31 h34 h41 (by omega),
-    t4N_D W0 hs h31 h34 h41 (by omega) (by omega), φ_W3Qn0 W0 hs h31 h34 h41, (W3 W0 hs h31).α_Tn,
+    W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_Q W0 hs h31 h41 (by omega),
+    t4N_D W0 hs h31 (by omega) (by omega), φ_W3Qn0 W0 hs h31, (W3 W0 hs h31).α_Tn,
     show K0 + 4 + s3 - s4 + s4 - s3 - 1 = K0 + 3 by omega]
 
 theorem gapQ4_last : (𝒲).gapQ ((𝒲).fk (K0 + 4 + s3 - s4 + 1)) = 2 := by
   have h3 := W0.three_le
   apply gapQ_eq_two <;> rw [← (𝒲).nx_fk, (𝒲).pv_nx, (𝒲).nx_fk,
       W4_t_nat W0 hs h31 h34 h41 _ (by omega), W4_t_nat W0 hs h31 h34 h41 _ (by omega),
-      t4N_Q W0 hs h31 h34 h41 (j := K0 + 4 + s3 - s4 + 1) (by omega),
-      t4N_D W0 hs h31 h34 h41 (j := K0 + 4 + s3 - s4) (by omega) (by omega),
+      t4N_Q W0 hs h31 h41 (j := K0 + 4 + s3 - s4 + 1) (by omega),
+      t4N_D W0 hs h31 (j := K0 + 4 + s3 - s4) (by omega) (by omega),
       show K0 + 4 + s3 - s4 + s4 - s3 - 1 = K0 + 3 by omega, (W3 W0 hs h31).α_Tn,
-      φ_A2_W3U W0 hs h31 h34 h41]
+      φ_A2_W3U W0 hs h31]
   · simp [Qn]
-  · rw [← W3Tn0 W0 hs h31 h34 h41, (W3 W0 hs h31).φ_Tn]
+  · rw [← W3Tn0 W0 hs h31, (W3 W0 hs h31).φ_Tn]
 
 /-! ## Thin quadrilaterals and triangles -/
 
@@ -105,14 +110,14 @@ theorem thin4 (i : Fin (K0 + 6)) (hi : i ∉ J4 W0 hs h31 h34 h41) :
   rw [if_neg (by omega)] at hv
   by_cases h0 : i.val = 0
   · left
-    apply gap_eq_two <;> rw [W4_t, W4_t, hv, h0, zero_add, t4N_0 W0 hs h31 h34 h41,
-      t4N_1 W0 hs h31 h34 h41, α_A2_P W0 hs h31 h34 h41, φ_A2_W2P W0 hs h31 h34 h41]
+    apply gap_eq_two <;> rw [W4_t, W4_t, hv, h0, zero_add, t4N_0 W0 hs h31,
+      t4N_1 W0 hs h31, α_A2_P W0 hs h31 h34 h41, φ_A2_W2P W0 hs h31 h34 h41]
     · simp [Vn]
-    · rw [φ_A2_W2V W0 hs h31 h34 h41]
+    · rw [φ_A2_W2V W0 hs h31 h41]
   by_cases h1 : i.val = 1
   · left
-    apply gap_eq_two <;> rw [W4_t, W4_t, hv, h1, t4N_1 W0 hs h31 h34 h41,
-      t4N_2 W0 hs h31 h34 h41,
+    apply gap_eq_two <;> rw [W4_t, W4_t, hv, h1, t4N_1 W0 hs h31,
+      t4N_2 W0 hs h31,
       (W3 W0 hs h31).α_inl (nh3_W2P W0 hs h31 (by omega) (by omega) (by omega)),
       (W2 W0 hs).α_Pn, (W3 W0 hs h31).φ_Pn]
     · simp [Vn]
@@ -120,31 +125,31 @@ theorem thin4 (i : Fin (K0 + 6)) (hi : i ∉ J4 W0 hs h31 h34 h41) :
   by_cases hD : i.val + 1 + s4 ≤ K0 + 4 + s3
   · left
     exact gap_two_of_Tn (W3 W0 hs h31) (𝒲) (k := i.val + s4 - s3 - 1)
-      (by rw [W4_t, t4N_D W0 hs h31 h34 h41 (by omega) (by omega)])
-      (by rw [W4_t, hv, t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+      (by rw [W4_t, t4N_D W0 hs h31 (by omega) (by omega)])
+      (by rw [W4_t, hv, t4N_D W0 hs h31 (by omega) (by omega),
         show i.val + 1 + s4 - s3 - 1 = i.val + s4 - s3 - 1 + 1 by omega])
   right
   by_cases hD' : i.val + s4 = K0 + 4 + s3
   · have := gapQ4_last W0 hs h31 h34 h41
     rwa [← (𝒲).nx_fk, show K0 + 4 + s3 - s4 = i.val by omega, (𝒲).fk_fin] at this
   by_cases hQ : i.val + s4 = K0 + 5 + s3
-  · apply gapQ_eq_two <;> rw [hpv, W4_t, W4_t, hv, t4N_Q W0 hs h31 h34 h41 hQ,
-      t4N_C W0 hs h31 h34 h41 (by omega), α_W3Qn0 W0 hs h31 h34 h41, (W3 W0 hs h31).φ_Pn]
+  · apply gapQ_eq_two <;> rw [hpv, W4_t, W4_t, hv, t4N_Q W0 hs h31 h41 hQ,
+      t4N_C W0 hs h31 h41 (by omega), α_W3Qn0 W0 hs h31, (W3 W0 hs h31).φ_Pn]
     · simp [Vn]
-    · rw [(W3 W0 hs h31).φ_Vn, φ_A1_t3N0 W0 hs h31 h34 h41,
+    · rw [(W3 W0 hs h31).φ_Vn, φ_A1_t3N0 W0 hs h31,
         show i.val + 1 + s4 - (K0 + 5) = s3 + 1 by omega]
-  · apply gapQ_eq_two <;> rw [hpv, W4_t, W4_t, hv, t4N_C W0 hs h31 h34 h41 (by omega),
-      t4N_C W0 hs h31 h34 h41 (by omega), α_A2_V W0 hs h31 h34 h41 (by omega) (by omega),
-      φ_A2_S W0 hs h31 h34 h41 (by omega) (by omega)]
+  · apply gapQ_eq_two <;> rw [hpv, W4_t, W4_t, hv, t4N_C W0 hs h31 h41 (by omega),
+      t4N_C W0 hs h31 h41 (by omega), α_A2_V W0 hs h31 (by omega) (by omega),
+      φ_A2_S W0 hs h31 (by omega) (by omega)]
     · simp [Pn, Vn]
-    · rw [φ_A2_P W0 hs h31 h34 h41 (by omega) (by omega),
+    · rw [φ_A2_P W0 hs h31 (by omega) (by omega),
         show i.val + 1 + s4 - (K0 + 5) = i.val + s4 - (K0 + 5) + 1 by omega]
 
 theorem gap4_two : (𝒲).gap ((𝒲).fk 2) = 1 := by
   have h3 := W0.three_le
   rw [gap_eq_one_iff, (𝒲).nx_fk, W4_t_nat W0 hs h31 h34 h41 _ (by omega),
-    W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_2 W0 hs h31 h34 h41,
-    t4N_D W0 hs h31 h34 h41 (by omega) (by omega), (W3 W0 hs h31).φ_Tn, (W3 W0 hs h31).α_Pn,
+    W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_2 W0 hs h31,
+    t4N_D W0 hs h31 (by omega) (by omega), (W3 W0 hs h31).φ_Tn, (W3 W0 hs h31).α_Pn,
     show 2 + 1 + s4 - s3 - 1 = s4 + 1 - s3 + 1 by omega]
 
 theorem gapQ4_zero : (𝒲).gapQ ((𝒲).fk 0) = 1 := by
@@ -152,9 +157,9 @@ theorem gapQ4_zero : (𝒲).gapQ ((𝒲).fk 0) = 1 := by
   have hp : (𝒲).pv ((𝒲).fk 0) = (𝒲).fk (K0 + 5) := by
     rw [show (𝒲).fk 0 = (𝒲).fk (K0 + 5 + 1) from (𝒲).fk_K.symm, (𝒲).pv_fk]
   rw [gapQ_eq_one_iff, hp, W4_t_nat W0 hs h31 h34 h41 (K0 + 5) (by omega),
-    W4_t_nat W0 hs h31 h34 h41 0 (by omega), t4N_0 W0 hs h31 h34 h41,
-    t4N_C W0 hs h31 h34 h41 (by omega), show K0 + 5 + s4 - (K0 + 5) = s4 by omega,
-    α_A2_V W0 hs h31 h34 h41 h34 (by omega), φ_A2_S W0 hs h31 h34 h41 h34 (by omega)]
+    W4_t_nat W0 hs h31 h34 h41 0 (by omega), t4N_0 W0 hs h31,
+    t4N_C W0 hs h31 h41 (by omega), show K0 + 5 + s4 - (K0 + 5) = s4 by omega,
+    α_A2_V W0 hs h31 h34 (by omega), φ_A2_S W0 hs h31 h34 (by omega)]
 
 theorem tri4 (i : Fin (K0 + 6)) (hi : i ∈ J4 W0 hs h31 h34 h41) :
     (𝒲).gap i = 1 ∨ (𝒲).gapQ ((𝒲).nx i) = 1 := by
@@ -198,8 +203,8 @@ theorem p3_A3 (hp2 : W0.ins.p 2 = 0) :
   simp only [ite_ne_three]
   have hf : (𝒲).fk (K0 + 5 + 1) = (𝒲).fk 0 := (𝒲).fk_K
   rw [(𝒲).nx_fk, (𝒲).nx_fk, hf, W4_t_nat W0 hs h31 h34 h41 _ (by omega),
-    W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_0 W0 hs h31 h34 h41,
-    t4N_D W0 hs h31 h34 h41 (by omega) (by omega), cellOf_Tn, size_A2_unvisited W0 hs h31 h34 h41,
+    W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_0 W0 hs h31,
+    t4N_D W0 hs h31 (by omega) (by omega), cellOf_Tn, size_A2_unvisited W0 hs h31 h34 h41,
     show 2 + 1 + s4 - s3 - 1 = (s4 + 1 - s3) + 1 by omega]
   have e1 := qsz_W3 W0 hs h31 (j := s4 + 1 - s3) (by omega) (by omega)
   have e2 := qsz_W2 W0 hs (i := s4 + 1) (by omega) (by omega)
@@ -262,10 +267,10 @@ theorem gapQ2_s1 : (W2 W0 hs).gapQ ((W2 W0 hs).fk (s1 + 3)) = 1 := by
 theorem W4_qsz_s4 : (𝒲).qsz (s1 + 3 - s4 + 1) = 3 := by
   have h3 := W0.three_le
   have e4 := qsz_of_Tn (W3 W0 hs h31) (𝒲) (i := (𝒲).fk (s1 + 3 - s4)) (k := s1 + 2 - s3)
-    (by rw [W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+    (by rw [W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_D W0 hs h31 (by omega) (by omega),
       show s1 + 3 - s4 + s4 - s3 - 1 = s1 + 2 - s3 by omega])
     (by rw [(𝒲).nx_fk, W4_t_nat W0 hs h31 h34 h41 _ (by omega),
-      t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+      t4N_D W0 hs h31 (by omega) (by omega),
       show s1 + 3 - s4 + 1 + s4 - s3 - 1 = s1 + 2 - s3 + 1 by omega])
   rw [(𝒲).fk_of_lt (by omega)] at e4
   have e3 := qsz_W3 W0 hs h31 (j := s1 + 2 - s3) (by omega) (by omega)
@@ -275,10 +280,10 @@ theorem W4_qsz_s4 : (𝒲).qsz (s1 + 3 - s4 + 1) = 3 := by
 theorem W4_psz_s4 : (𝒲).psz (s1 + 3 - s4) ≠ 3 := by
   have h3 := W0.three_le
   have := gap_two_of_Tn (W3 W0 hs h31) (𝒲) (i := (𝒲).fk (s1 + 3 - s4)) (k := s1 + 2 - s3)
-    (by rw [W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+    (by rw [W4_t_nat W0 hs h31 h34 h41 _ (by omega), t4N_D W0 hs h31 (by omega) (by omega),
       show s1 + 3 - s4 + s4 - s3 - 1 = s1 + 2 - s3 by omega])
     (by rw [(𝒲).nx_fk, W4_t_nat W0 hs h31 h34 h41 _ (by omega),
-      t4N_D W0 hs h31 h34 h41 (by omega) (by omega),
+      t4N_D W0 hs h31 (by omega) (by omega),
       show s1 + 3 - s4 + 1 + s4 - s3 - 1 = s1 + 2 - s3 + 1 by omega])
   rw [psz_eq, this]; omega
 

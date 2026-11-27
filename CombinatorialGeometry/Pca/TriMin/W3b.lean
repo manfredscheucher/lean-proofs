@@ -21,6 +21,7 @@ variable {D0 : Type*} [Fintype D0] [DecidableEq D0] {m : ℕ} {A0 : Arrangement 
 variable (W0 : InsWalk A0 K0) {s1 : ℕ} (hs : s1 + 2 ≤ K0) {s3 : ℕ} (h31 : s3 < s1)
 include hs h31
 
+omit h31 in
 theorem α_W2Qn0 : (W2 W0 hs).ins.α ((W2 W0 hs).Qn 0) = (W2 W0 hs).Pn (K0 + 1) := by
   have hq : (W2 W0 hs).Qn 0 = (W2 W0 hs).Qn (K0 + 1 + 1) := (W2 W0 hs).Qn_K.symm
   rw [hq, (W2 W0 hs).α_Qn]
@@ -63,27 +64,30 @@ theorem hit3 {x : (D0 ⊕ (Fin K0 × Fin 4)) ⊕ (Fin (K0 + 2) × Fin 4)} (h : (
     · rw [t3N_D W0 hs (by omega) hD, (W2 W0 hs).α_Tn]
       exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨_, by omega, hD, Or.inr rfl⟩))))
     by_cases hQ : i.val + s3 = K0 + 2
-    · rw [t3N_Q W0 hs h31 hQ, α_W2Qn0 W0 hs h31]
+    · rw [t3N_Q W0 hs h31 hQ, α_W2Qn0 W0 hs]
       right; right; right; right; right; right; left; rfl
     · rw [t3N_C W0 hs h31 (by omega), α_V_lift W0 hs (by omega)]
       exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
         ⟨_, by omega, Or.inr rfl⟩))))))
 
+omit hs h31 in
 /-- The darts `t2N i` for `i ≥ 1` are old darts `Tn`, or new darts of `W0` other than `Pn`. -/
 theorem t2N_ne_P {i k : ℕ} (hi : 1 ≤ i) (hi' : i < K0 + 2) : t2N W0 s1 i ≠ W0.Pn k := by
-  rcases t2N_cases W0 hs hi hi' with ⟨k', -, h⟩ | h | ⟨k', -, -, h⟩ <;> rw [h] <;>
+  rcases t2N_cases W0 (s1 := s1) hi hi' with ⟨k', -, h⟩ | h | ⟨k', -, -, h⟩ <;> rw [h] <;>
     simp [Tn, Pn, Qn, Vn]
 
+omit hs h31 in
 theorem t2N_ne_V {i k : ℕ} (hi : 1 ≤ i) (hi' : i < K0 + 2) (hk : k ≤ s1) :
     t2N W0 s1 i ≠ W0.Vn k := by
-  rcases t2N_cases W0 hs hi hi' with ⟨k', -, h⟩ | h | ⟨k', h1, h2, h⟩ <;> rw [h] <;>
+  rcases t2N_cases W0 (s1 := s1) hi hi' with ⟨k', -, h⟩ | h | ⟨k', h1, h2, h⟩ <;> rw [h] <;>
     simp only [Tn, Qn, Vn, ne_eq, reduceCtorEq, not_false_eq_true, Sum.inr.injEq,
       Prod.mk.injEq]
   · simp
   · intro h'; have := W0.fk_eq h'.1 h2 (by omega); omega
 
+omit hs h31 in
 theorem t2N_ne_S {i k : ℕ} (hi : 1 ≤ i) (hi' : i < K0 + 2) : t2N W0 s1 i ≠ W0.Sn k := by
-  rcases t2N_cases W0 hs hi hi' with ⟨k', -, h⟩ | h | ⟨k', -, -, h⟩ <;> rw [h]
+  rcases t2N_cases W0 (s1 := s1) hi hi' with ⟨k', -, h⟩ | h | ⟨k', -, -, h⟩ <;> rw [h]
   · exact W0.Tn_ne_Sn _ _
   · simp [Qn, Sn]
   · simp [Vn, Sn]
@@ -97,7 +101,7 @@ theorem nh3_P {k : ℕ} (hk : k < s1) (hk3 : k ≠ s3) :
   all_goals first
     | (simp [Pn, Qn, Un, Vn, Sn] at h; done)
     | (rw [W2_Tn W0 hs (by omega), Sum.inl.injEq] at h
-       exact t2N_ne_P W0 hs h31 (by omega) (by omega) h.symm)
+       exact t2N_ne_P W0 (by omega) (by omega) h.symm)
 
 theorem nh3_V {k : ℕ} (hk : s3 < k) (hk' : k ≤ s1) :
     ¬ (W3 W0 hs h31).Hit (.inl (W0.Vn k)) := by
@@ -106,7 +110,7 @@ theorem nh3_V {k : ℕ} (hk : s3 < k) (hk' : k ≤ s1) :
   all_goals first
     | (simp [Pn, Qn, Un, Vn, Sn] at h; done)
     | (rw [W2_Tn W0 hs (by omega), Sum.inl.injEq] at h
-       exact t2N_ne_V W0 hs h31 (by omega) (by omega) hk' h.symm)
+       exact t2N_ne_V W0 (by omega) (by omega) hk' h.symm)
     | (simp only [Sum.inl.injEq, Vn, Sum.inr.injEq, Prod.mk.injEq] at h
        have := W0.fk_eq h.1 (by omega) (by omega); omega)
 
@@ -117,7 +121,7 @@ theorem nh3_S {k : ℕ} (hk : s3 < k) (hk' : k < K0) :
   all_goals first
     | (simp [Pn, Qn, Un, Vn, Sn] at h; done)
     | (rw [W2_Tn W0 hs (by omega), Sum.inl.injEq] at h
-       exact t2N_ne_S W0 hs h31 (by omega) (by omega) h.symm)
+       exact t2N_ne_S W0 (by omega) (by omega) h.symm)
     | (rw [Sum.inl.injEq] at h
        have := (W0.Sn_inj (by omega) (by omega)).1 h; omega)
 
@@ -129,7 +133,6 @@ theorem nh3_W2P {i : ℕ} (hi : i < K0 + 2) (h1 : i ≠ s3 + 1) (h2 : i ≠ K0 +
     simp only [Pn, Qn, Un, Tn, Sum.inr.injEq, Prod.mk.injEq, reduceCtorEq] at h <;>
     first
     | (simp at h; done)
-    | exact absurd ((W2 W0 hs).fk_eq h (by omega) (by omega)) (by omega)
     | exact absurd ((W2 W0 hs).fk_eq h.1 (by omega) (by omega)) (by omega)
 
 theorem nh3_W2V (i : ℕ) : ¬ (W3 W0 hs h31).Hit ((W2 W0 hs).Vn i) := by
@@ -180,7 +183,7 @@ theorem thin3 (i : Fin (K0 + 4)) (hi : i ∉ J3 W0 hs h31) :
   by_cases hQ : i.val + s3 = K0 + 2
   · have hf : (W2 W0 hs).fk (K0 + 1 + 1) = (W2 W0 hs).fk 0 := (W2 W0 hs).fk_K
     apply gapQ_eq_two <;> rw [hpv, W3_t, W3_t, hv, t3N_Q W0 hs h31 hQ, t3N_C W0 hs h31 (by omega),
-      α_W2Qn0 W0 hs h31, (W2 W0 hs).φ_Pn]
+      α_W2Qn0 W0 hs, (W2 W0 hs).φ_Pn]
     · simp [Vn]
     · rw [(W2 W0 hs).φ_Vn, hf, W2_t_nat W0 hs 0 (by omega), φ_t2N_0 W0 (s1 := s1),
         show i.val + 1 + s3 - (K0 + 3) = 0 by omega]

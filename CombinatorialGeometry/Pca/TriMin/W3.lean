@@ -47,7 +47,7 @@ include h31
 
 theorem t3N_Q {j : ℕ} (h : j + s3 = K0 + 2) : t3N W0 hs s3 j = (W2 W0 hs).Qn 0 := by
   have := W0.three_le
-  simp [t3N, show j ≠ 0 by omega, show j ≠ 1 by omega, show ¬ j + s3 ≤ K0 + 1 by omega, h]
+  simp [t3N, show j ≠ 0 by omega, show j ≠ 1 by omega, h]
 theorem t3N_C {j : ℕ} (h : K0 + 3 ≤ j + s3) :
     t3N W0 hs s3 j = .inl (W0.Vn (j + s3 - (K0 + 3))) := by
   have := W0.three_le
@@ -168,7 +168,7 @@ theorem lab3_inj {a b : ℕ} (ha : a < K0 + 4) (hb : b < K0 + 4)
     fun κ x hκ hx h => lab2_ne_inr W0 hs hκ hx h
   unfold lab3 at h
   split_ifs at h <;>
-    simp only [Sum.inr.injEq, Sum.inl.injEq, reduceCtorEq] at h <;>
+    simp only [Sum.inr.injEq, Sum.inl.injEq] at h <;>
     first
     | omega
     | (have := e2 _ _ (by omega) (by omega) h; omega)
@@ -199,7 +199,7 @@ noncomputable def W3 : InsWalk (W2 W0 hs).ins (K0 + 4) where
       exact Fin.ext (by split_ifs at h <;> omega)
     · intro i
       have hi := i.isLt
-      simp only [W2_t, Fin.val_mk]
+      simp only [W2_t]
       split_ifs with h0 h1
       · rw [t3N_0, h0, t2N_0, curve_inl, W0.curve_Pn, W0.curve_Pn]
       · rw [t3N_C W0 hs h31 (by omega), t2N_T (s1 := s1) (by omega) (by omega), curve_inl,
