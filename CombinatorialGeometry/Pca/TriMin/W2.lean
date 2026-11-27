@@ -51,20 +51,7 @@ variable (W0 : InsWalk A0 K0) {s1 : ℕ} (hs : s1 + 2 ≤ K0)
 include hs
 
 theorem Qn_K0 : W0.Qn (K0 - 1 + 1) = W0.Qn 0 := by
-  rw [show K0 - 1 + 1 = K0 by omega, Qn, Qn, W0.fk_K]
-
-theorem cellOf_Vn_succ (k : ℕ) : W0.ins.cellOf (W0.Vn (k + 1)) = W0.ins.cellOf (W0.Pn k) := by
-  rw [← W0.ins.cellOf_φ (W0.Pn k), W0.φ_Pn]
-
-theorem cellOf_Un (k : ℕ) : W0.ins.cellOf (W0.Un k) = W0.ins.cellOf (W0.Qn (k + 1)) := by
-  rw [← W0.ins.cellOf_φ (W0.Qn (k + 1)), W0.φ_Qn]
-
-theorem cellOf_Sn (k : ℕ) : W0.ins.cellOf (W0.Sn k) = W0.ins.cellOf (W0.Pn k) := by
-  rw [← W0.ins.cellOf_φ (W0.Sn k), W0.φ_Sn]
-
-omit hs in
-theorem cellOf_Vn_succ' (k : ℕ) : W0.ins.cellOf (W0.Vn (k + 1)) = W0.ins.cellOf (W0.Pn k) := by
-  rw [← W0.ins.cellOf_φ (W0.Pn k), W0.φ_Pn]
+  rw [show K0 - 1 + 1 = K0 by omega, W0.Qn_K]
 
 theorem adj2 (i : Fin (K0 + 2)) :
     W0.ins.cellOf (W0.ins.α (t2N W0 s1 i.val)) =
@@ -74,18 +61,18 @@ theorem adj2 (i : Fin (K0 + 2)) :
   · rcases Nat.eq_zero_or_pos j with rfl | hj0
     · rw [t2N_0, t2N_T (by omega) (by omega), W0.α_Pn, Qn_K0 W0 hs, cellOf_Tn]
     by_cases hj1 : j ≤ s1 + 1
-    · rw [t2N_T hj0 hj1, W0.α_Tn, cellOf_Un W0 hs]
+    · rw [t2N_T hj0 hj1, W0.α_Tn, W0.cellOf_Un]
       by_cases hj2 : j ≤ s1
       · rw [t2N_T (by omega) (by omega), cellOf_Tn, show j - 1 + 1 = j + 1 - 1 by omega]
       · rw [show j = s1 + 1 by omega, t2N_Q, show s1 + 1 - 1 + 1 = s1 + 1 by omega]
     by_cases hj2 : j = s1 + 2
     · subst hj2
       rw [t2N_Q, W0.α_Qn, t2N_V (by omega), show s1 + 2 + 1 - 2 = s1 + 1 by omega,
-        cellOf_Vn_succ W0 hs]
-    · rw [t2N_V (by omega), t2N_V (by omega), W0.α_Vn, cellOf_Sn W0 hs,
-        show j + 1 - 2 = (j - 2) + 1 by omega, cellOf_Vn_succ W0 hs]
+        W0.cellOf_Vn_succ]
+    · rw [t2N_V (by omega), t2N_V (by omega), W0.α_Vn, W0.cellOf_Sn,
+        show j + 1 - 2 = (j - 2) + 1 by omega, W0.cellOf_Vn_succ]
   · rw [show K0 + 2 - 1 = K0 + 1 by omega, t2N_V (by omega), t2N_0, W0.α_Vn,
-      cellOf_Sn W0 hs, show K0 + 1 - 2 = K0 - 1 by omega]
+      W0.cellOf_Sn, show K0 + 1 - 2 = K0 - 1 by omega]
 
 /-- The labels (cells of `A0` or crossings of `c`) of the cells visited by `W2`. -/
 def lab2 (j : ℕ) : A0.Cell ⊕ Fin K0 :=
@@ -292,8 +279,39 @@ theorem p3_A1 (hp2 : W0.ins.p 2 = 0) :
     if_neg (show ¬ (0 + 1 = K0 + 2) by omega), if_neg (show ¬ (s1 + 1 + 1 = K0 + 2) by omega),
     if_neg (show ¬ (s1 + 2 + 1 = K0 + 2) by omega), if_pos (show K0 + 1 + 1 = K0 + 2 by omega),
     t2N_T (by omega) (by omega), show s1 + 1 + 1 = s1 + 2 by omega, t2N_Q, t2N_V (by omega),
-    t2N_0, cellOf_Tn, show s1 + 2 + 1 - 2 = s1 + 1 by omega, cellOf_Vn_succ W0 hs]
+    t2N_0, cellOf_Tn, show s1 + 2 + 1 - 2 = s1 + 1 by omega, W0.cellOf_Vn_succ]
   simp only [qsz, psz, Nat.sub_self]
   ring
+
+/-! ## Facts used by the later steps -/
+
+theorem W2_Tn {i : ℕ} (hi : i < K0 + 2) : (W2 W0 hs).Tn i = .inl (t2N W0 s1 i) := by
+  rw [Tn, W2_t_nat W0 hs i hi]
+
+theorem t2N_cases {i : ℕ} (hi : 1 ≤ i) (hi' : i < K0 + 2) :
+    (∃ k ≤ s1, t2N W0 s1 i = W0.Tn k) ∨ t2N W0 s1 i = W0.Qn (s1 + 1) ∨
+      ∃ k, s1 + 1 ≤ k ∧ k < K0 ∧ t2N W0 s1 i = W0.Vn k := by
+  by_cases h1 : i ≤ s1 + 1
+  · exact Or.inl ⟨i - 1, by omega, t2N_T hi h1⟩
+  by_cases h2 : i = s1 + 2
+  · subst h2; exact Or.inr (Or.inl t2N_Q)
+  · exact Or.inr (Or.inr ⟨i - 2, by omega, by omega, t2N_V (by omega)⟩)
+
+theorem lab2_ne_inr {κ i : ℕ} (hκ : κ < s1) (hi : i < K0 + 2) :
+    lab2 W0 (s1 := s1) i ≠ .inr (W0.fk κ) := by
+  unfold lab2
+  split_ifs with h0 h1 h2 <;> simp only [Sum.inr.injEq, reduceCtorEq, ne_eq, not_false_eq_true]
+  · intro h; have := W0.fk_eq h (by omega) (by omega); omega
+  · intro h; have := W0.fk_eq h (by omega) (by omega); omega
+
+theorem unvis2 {x : D0 ⊕ (Fin K0 × Fin 4)} (h : ∀ j < K0 + 2, W0.Λ x ≠ lab2 W0 (s1 := s1) j) :
+    (W2 W0 hs).Unvisited x :=
+  unvisited_of_Λ W0 (W2 W0 hs) fun i => by rw [W2_t, Λ_t2N]; exact h _ i.isLt
+
+theorem unvis2_P {k : ℕ} (hk : k < s1) : (W2 W0 hs).Unvisited (W0.Pn k) :=
+  unvis2 W0 hs fun j hj => by rw [W0.Λ_Pn]; exact (lab2_ne_inr W0 hs hk hj).symm
+
+theorem unvis2_V {k : ℕ} (hk : k < s1) : (W2 W0 hs).Unvisited (W0.Vn (k + 1)) :=
+  unvis2 W0 hs fun j hj => by rw [W0.Λ_Vn]; exact (lab2_ne_inr W0 hs hk hj).symm
 
 end Pca.TriMin

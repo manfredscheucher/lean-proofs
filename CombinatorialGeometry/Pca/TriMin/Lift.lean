@@ -105,9 +105,40 @@ theorem inr_inj {a b : ℕ} (ha : a < K) (hb : b < K) (r r' : Fin 4) :
     (Sum.inr (W.fk a, r) : D ⊕ (Fin K × Fin 4)) = .inr (W.fk b, r') ↔ a = b ∧ r = r' := by
   rw [Sum.inr.injEq, Prod.mk.injEq, W.fk_inj ha hb]
 
+/-! ## More cells of `W.ins` -/
+
+theorem Qn_K : W.Qn K = W.Qn 0 := by rw [Qn, Qn, W.fk_K]
+theorem Vn_K : W.Vn K = W.Vn 0 := by rw [Vn, Vn, W.fk_K]
+theorem Pn_K : W.Pn K = W.Pn 0 := by rw [Pn, Pn, W.fk_K]
+
+theorem cellOf_Vn_succ (k : ℕ) : W.ins.cellOf (W.Vn (k + 1)) = W.ins.cellOf (W.Pn k) := by
+  rw [← W.ins.cellOf_φ (W.Pn k), W.φ_Pn]
+
+theorem cellOf_Un (k : ℕ) : W.ins.cellOf (W.Un k) = W.ins.cellOf (W.Qn (k + 1)) := by
+  rw [← W.ins.cellOf_φ (W.Qn (k + 1)), W.φ_Qn]
+
+theorem cellOf_Sn (k : ℕ) : W.ins.cellOf (W.Sn k) = W.ins.cellOf (W.Pn k) := by
+  rw [← W.ins.cellOf_φ (W.Sn k), W.φ_Sn]
+
+theorem cellOf_inl_φt (k : ℕ) :
+    W.ins.cellOf (.inl (A.φ (W.t (W.fk (k + 1))))) = W.ins.cellOf (W.Pn k) := by
+  rw [← W.φ_Vn, W.ins.cellOf_φ, W.cellOf_Vn_succ]
+
+theorem Λ_inl_φt (k : ℕ) : W.Λ (.inl (A.φ (W.t (W.fk (k + 1))))) = .inr (W.fk k) := by
+  rw [← W.Λ_Pn]; exact (W.cellOf_eq_iff_Λ).1 (W.cellOf_inl_φt k)
+
+theorem Λ_Vn_zero : W.Λ (W.Vn 0) = .inr (W.fk (K - 1)) := by
+  have := W.three_le
+  have h := W.Λ_Vn (K - 1)
+  rw [show K - 1 + 1 = K by omega, W.Vn_K] at h
+  exact h
+
 /-! ## Running along the new curve on the side of the old darts -/
 
 variable {K' : ℕ} (W' : InsWalk W.ins K')
+
+theorem unvisited_of_Λ {x : D ⊕ (Fin K × Fin 4)} (h : ∀ i, W.Λ x ≠ W.Λ (W'.t i)) :
+    W'.Unvisited x := fun i hi => h i ((W.cellOf_eq_iff_Λ).1 hi)
 
 theorem gap_two_of_Tn {i : Fin K'} {k : ℕ} (h1 : W'.t i = W.Tn k)
     (h2 : W'.t (W'.nx i) = W.Tn (k + 1)) : W'.gap i = 2 := by
