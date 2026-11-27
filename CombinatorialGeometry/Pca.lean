@@ -22,6 +22,7 @@ import Pca.LowerBound
 import Pca.TriMin.Bound
 import Pca.TriMin.InsSize
 import Pca.TriMin.Newest
+import Pca.TriMin.Main
 
 /-!
 # Sources
