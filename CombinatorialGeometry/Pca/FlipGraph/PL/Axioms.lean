@@ -8,8 +8,8 @@ Authors: Manfred Scheucher
 FROS = Y. Alves Radtke, S. Felsner, J. Obenaus, S. Roch, M. Scheucher, B. Vogtenhuber, *Flip Graph
 Connectivity for Arrangements of Pseudolines and Pseudocircles*, https://arxiv.org/abs/2310.19711.
 
-The two results that FROS cite without proof for Theorem 1 (`n ≤ 7`), taken as axioms in the form
-FROS use them. Both are on the TODO list to be proved.
+The three results that FROS cite without proof for Theorem 1, taken as axioms in the form FROS use
+them. All are on the TODO list to be proved.
 -/
 import Pca.FlipGraph.PL.Defs
 
@@ -37,9 +37,23 @@ pseudolines can be realized." In the signotope model: every 3-signotope on `n �
 realized by lines (`Realizes`, the marked cell on top).
 
 J. E. Goodman, R. Pollack, *Proof of Grünbaum's conjecture on the stretchability of certain
-arrangements of pseudolines*, Journal of Combinatorial Theory, Series A 29 (1980), 385–390.
+arrangements of pseudolines*, Journal of Combinatorial Theory, Series A 29 (1980).
 
 Taken as an axiom. TODO: prove. -/
 axiom stretchable_le_seven {n : ℕ} (hn : n ≤ 7) (σ : Sigs n) : ∃ s t : Fin n → ℝ, Realizes s t σ.1
+
+/-- **Felsner–Kriegel**: every simple Euclidean arrangement of `n` pseudolines has at least `n - 2`
+triangles. FROS section 1: "The degree of a 3-signotope in the flip graph equals the number of
+triangles in the corresponding arrangement. As already noted, this number is at least `n − 2`"
+(citing [FeKri99]); used in the proof of Theorem 1 for the `n - 2` triangles `t₁, …, t_{n-2}`.
+In the signotope model triangles are fliples (`Pca.Great.Sig.IsFliple`). For `n ≤ 2` the bound
+is trivial.
+
+S. Felsner, K. Kriegel, *Triangles in Euclidean arrangements*, Discrete & Computational Geometry
+22 (1999), 429–438.
+
+Taken as an axiom. TODO: prove. -/
+axiom felsner_kriegel {n : ℕ} (σ : Finset (Fin n) → Bool) (hσ : Pca.Great.Sig.IsSig σ) :
+    ∃ F : Finset (Finset (Fin n)), n - 2 ≤ F.card ∧ ∀ T ∈ F, Pca.Great.Sig.IsFliple σ T
 
 end Pca.FlipGraph.PL
