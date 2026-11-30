@@ -349,7 +349,7 @@ theorem sweep_false {σ : Finset (Fin n) → Bool} (hσ : IsSig σ) {W : Finset 
       · exact n13 h
       · exact n14 h
   · -- the fourth element `z ∉ W` is extreme
-    push_neg at hYW
+    push Not at hYW
     obtain ⟨z, hzY, hze, hzW⟩ := hYW
     obtain ⟨dz, hdz⟩ := hout z hzW
     have hzX : z ∉ insert e P := fun h => hzW (hXW h)
@@ -440,11 +440,11 @@ theorem isExtreme_of_unique {σ : Finset (Fin n) → Bool} (hσ : IsSig σ) {e :
     (h : ∀ X Y, IsFliple σ X → e ∈ X → IsFliple σ Y → e ∈ Y → X = Y) :
     ∃ d, IsExtreme σ e d := by
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have get : ∀ d : Bool, ∃ X, IsFliple σ X ∧ e ∈ X ∧ σ X ≠ extVal d e X := fun d => by
     have := hne d
     unfold IsExtreme at this
-    push_neg at this
+    push Not at this
     obtain ⟨T, hT, heT, hTw⟩ := this
     exact sweep_univ hσ d ⟨T, hT, heT, hTw⟩
   obtain ⟨X, hX, heX, hXw⟩ := get true

@@ -16,32 +16,59 @@ arrangements of pseudocircles (`model.md`), all in namespace `Pca.FlipGraph`:
   pseudocircles is connected.
 * `sphere_connected`: the same on the sphere, where every triangle may be flipped.
 
-## Pseudolines: FROS Theorem 1 for `n ≤ 7` (`PL/`)
+## Pseudolines: FROS Theorem 1 (`PL/`)
 
 FROS Theorem 1: for `n ≤ 7` and `n ≥ 24` the triangle flip graph `F_n` of marked arrangements of `n`
-pseudolines is `(n-2)`-connected. Proved here: the case `n ≤ 7`
-(`Pca.FlipGraph.PL.thm1_le_seven`, `PL/Small.lean`).
+pseudolines is `(n-2)`-connected. Proved: `Pca.FlipGraph.PL.thm1 (n) (hn : n ≤ 7 ∨ 24 ≤ n)`
+(`PL/Large.lean`), from `thm1_le_seven` (`PL/Small.lean`) and `thm1_ge_24` (`PL/Large.lean`).
 
 * Model (`PL/Defs.lean`): `F_n` is the flip graph of 3-signotopes (`flipGraph n` on `Sigs n`,
   adjacent = differ on one 3-subset), as in FROS section 1. `IsKConnected G k`: more than `k`
   vertices, connected after removing fewer than `k`. Lines `y = s i * x + t i` with increasing
   slopes realize a signotope (`Realizes`); `lineSigs s` is `F_Λ`. `IsShellable`: a shelling order
   in which every element is extreme among the later ones.
-* FROS Lemma 9 is proved (`shellable_realizes`, `PL/Shell.lean`).
-* Proof as in FROS 3.2.1 and the combinatorial part of Proposition 2: every arrangement lies in
+* FROS Lemma 9: `shellable_realizes` (`PL/Shell.lean`).
+* `n ≤ 7`: as in FROS 3.2.1 and the combinatorial part of Proposition 2: every arrangement lies in
   some `F_Λ`, each `F_Λ` is `(n-2)`-connected and contains all shellable signotopes, and `n - 1`
   shellable signotopes are fixed, so one of them survives any deletion of `n - 3` vertices.
+* `n ≥ 24` (FROS 3.2):
+  * sweeping lemma for signotopes, relative to a set `W` (`sweep`, `PL/Sweep.lean`); every line
+    lies in a fliple, a line in only one fliple is extreme;
+  * FROS Lemma 12 (`mono_path`, `PL/Mono.lean`): a flip path to any shellable signotope that only
+    flips triples on which the two differ, each once;
+  * FROS Lemmas 15, 16 (`exists_good`, `PL/Good.lean`): a good set of `k` fliples with `5k ≥ 2n`;
+  * FROS Lemma 17 (`card_conflicts_le`, `PL/Conflict.lean`): a fliple shares two lines with at most
+    three other fliples;
+  * the pairs `T_i` (`exists_pairs`, `PL/Count.lean`) and the paths (`escape`, `PL/Large.lean`).
 
-Axioms (`PL/Axioms.lean`, both TODO: prove):
+Axioms (`PL/Axioms.lean`), all three from the literature, cited by FROS without proof, TODO: prove:
 
-* `fz_balinski`: FROS Corollary 11 (Felsner–Ziegler 2001 + Balinski 1961), `F_Λ` is
-  `(n-2)`-connected.
-* `stretchable_le_seven`: Goodman–Pollack 1980 (FROS [28]), every signotope on `n ≤ 7` elements
-  is realized by lines.
+* `fz_balinski`: `F_Λ` is `(n-2)`-connected (FROS Corollary 11: Felsner–Ziegler 2001, `F_Λ` is the
+  graph of an `(n-2)`-dimensional zonotope, and Balinski 1961).
+* `stretchable_le_seven`: every signotope on `n ≤ 7` elements is realized by lines
+  (Goodman–Pollack 1980, FROS [28]). Used for `n ≤ 7` only.
+* `felsner_kriegel`: every signotope on `n` elements has at least `n - 2` fliples, i.e. every
+  arrangement of `n` pseudolines has at least `n - 2` triangles (Felsner–Kriegel 1999). Used for
+  `n ≥ 24` only.
 
-The case `n ≥ 24` is open here. It needs that every Euclidean arrangement of `n` pseudolines has at
-least `n - 2` triangles (Felsner–Kriegel 1999, used in FROS without proof); this is not among the
-allowed axioms.
+`#print axioms Pca.FlipGraph.PL.thm1`: `propext`, `Classical.choice`, `Quot.sound`,
+`felsner_kriegel`, `fz_balinski`, `stretchable_le_seven`.
+
+Deviations from FROS 3.2 (the route for `n ≥ 24`):
+
+* The sweeping lemma is proved for signotopes (not taken from Snoeyink–Hershberger): rotate the
+  swept line to the first position; a wrong pair that is minimal for the order `≺` of
+  Bergold–Felsner–Scheucher gives a fliple. Lemma 12 flips such fliples one at a time instead of
+  recursing on `A - ℓ`.
+* FROS reach `n ≥ 24` with `k ≥ 3n/7` (no components of 3 or 5 lines in `H_A`; the 5-line case
+  with the star arrangement is only sketched) and a set `B` of triangles with three conflicts
+  whose argument has gaps (a flip can create triangles; `B` need not be compatible). Here only
+  components with 3 lines are excluded, giving `5k ≥ 2n`, and the pairs `T_i` are chosen with
+  Hall's theorem instead of greedily. Hall's condition holds if `k ≥ 10` and `k(k-4) ≥ 2(n-2)`,
+  both true for `n ≥ 24`.
+* Instead of `n - 2` internally disjoint paths and Lemma 18, the vertices of each path are
+  described by the triples on which they differ from `A`; these sets are disjoint for different
+  paths, so fewer than `n - 2` removed vertices miss one path.
 
 ## Main definitions (`Basic.lean`)
 
@@ -57,8 +84,8 @@ allowed axioms.
 
 ## Axioms
 
-Theorems 3, 4: none beyond `propext`, `Classical.choice`, `Quot.sound`. Theorem 1 (`n ≤ 7`): in
-addition `fz_balinski` and `stretchable_le_seven` (see above). The sweeping lemma is used as a theorem
+Theorems 3, 4: none beyond `propext`, `Classical.choice`, `Quot.sound`. Theorem 1: in addition
+`fz_balinski`, `stretchable_le_seven` and `felsner_kriegel` (see above). The sweeping lemma is used as a theorem
 (`Pca.Arrangement.sweepFirstMove`, proved in `PcaSweep`).
 
 ## Source
