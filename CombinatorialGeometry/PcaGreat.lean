@@ -21,6 +21,6 @@ import Pca.Great.Tri.Levi
   lemma, triangle theorem.
 * G. Ringel, *Teilungen der Ebene durch Geraden oder topologische Geraden*, Math. Z. 64 (1956):
   flip connectivity.
-* E. Bergold, S. Felsner, M. Scheucher, *An extension theorem for signotopes*,
+* H. Bergold, S. Felsner, M. Scheucher, *An extension theorem for signotopes*,
   https://arxiv.org/abs/2303.04079: Levi via signotopes.
 -/

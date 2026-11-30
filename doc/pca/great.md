@@ -48,7 +48,7 @@ None beyond `propext`, `Classical.choice`, `Quot.sound`.
 * Y. Alves Radtke, S. Felsner, J. Obenaus, S. Roch, M. Scheucher, B. Vogtenhuber, *Flip Graph
   Connectivity for Arrangements of Pseudolines and Pseudocircles*,
   https://arxiv.org/abs/2310.19711: great-pseudocircle setting, antipodal flips.
-* E. Bergold, S. Felsner, M. Scheucher, *An extension theorem for signotopes*,
+* H. Bergold, S. Felsner, M. Scheucher, *An extension theorem for signotopes*,
   https://arxiv.org/abs/2303.04079.
 
 ## Proof routes and deviations
