@@ -45,6 +45,10 @@ def star (S : Finset β) (a : β) : Finset (Finset β) := (compPairs comp S).fil
 
 variable {comp}
 
+lemma mem_compPairs {S : Finset β} {Q : Finset β} :
+    Q ∈ compPairs comp S ↔ Q ∈ S.powersetCard 2 ∧ ∀ u ∈ Q, ∀ v ∈ Q, u ≠ v → comp u v :=
+  mem_filter
+
 /-- Double counting: each pair lies in at most two stars. -/
 lemma card_sigma_le_two (M : Finset β) (G : β → Finset (Finset β))
     (hG : ∀ a ∈ M, ∀ Q ∈ G a, a ∈ Q ∧ Q.card = 2) :
