@@ -5,11 +5,13 @@ Authors: Manfred Scheucher
 -/
 /-
 Great-pseudocircle arrangements: antipodal flips, Ringel's flip connectivity, Levi's extension
-lemma (great version and signotope version), Levi's triangle theorem (`Pca/Great/Tri/`).
+lemma (great version and signotope version), the extension theorem for signotopes of odd rank
+(BFS Theorem 1.2), Levi's triangle theorem (`Pca/Great/Tri/`).
 See `doc/pca/great.md`.
 -/
 import Pca.Great.Main
 import Pca.Great.SigLevi
+import Pca.Great.SigRank3
 import Pca.Great.Tri.Levi
 
 /-!

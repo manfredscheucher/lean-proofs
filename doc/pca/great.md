@@ -23,6 +23,13 @@ every three curves form a Krupp arrangement. Everything here is stated for them.
   3-signotope on `[n]` and two disjoint 2-subsets `I, J` there is a 3-signotope on `[n+1]` that
   restricts to it and in which the lifts of `I` and `J` are fliples (Bergold–Felsner–Scheucher,
   Theorem 1.2, rank 3).
+* Extension theorem for signotopes of odd rank (`Pca.Great.Sig.twoExtendable_of_odd`,
+  `SigRank.lean`; Bergold–Felsner–Scheucher, Theorem 1.2): for odd `r ≥ 3` every `r`-signotope
+  (`IsSignotope`) is 2-extendable (`TwoExtendable`): for disjoint `(r-1)`-subsets `I₁, I₂` there
+  is an `r`-signotope on `[n+1]` whose deletion of the new element `k` gives the old one and which
+  has fliples `I₁*, I₂*` with `Iⱼ*↓k = Iⱼ`. Files `SigR_Order`, `SigR_Twist`, `SigR_Ext`,
+  `SigRank`. For `r = 3` the definitions agree with `SigDefs.lean` and `Sig.levi` follows again
+  (`levi_of_twoExtendable`, `SigRank3.lean`). Even rank is not treated.
 * Levi's triangle theorem (`Pca/Great/Tri/Levi.lean`, `n ≥ 3`): every curve has at least six
   triangles with a side on it (`Pca.Great.six_le_tC`), hence `2n ≤ p_3` (`two_mul_le_p3`); for
   `n ≥ 4` there are at least three on each side of every curve (`three_le_side`). Projectively:
@@ -64,6 +71,11 @@ None beyond `propext`, `Classical.choice`, `Quot.sound`.
   partial order; here acyclicity is proved from the paper's own lemmas (`prec_irrefl`). Instead
   of relabelling the elements after each rotation, the order key changes. The signotope version
   is not connected to the dart-model version.
+* Odd rank: same route as the paper. Acyclicity of the relation (cited from Felsner–Weil in the
+  paper) is proved by induction on the rank: a cycle through sets containing the first element is
+  a cycle of the contraction at that element (rank one less), any other cycle survives rotating
+  the first element to the end (`precR_irrefl`). Odd rank is used only in Proposition 3.4 (after
+  `n` rotations all signs are reversed).
 * Triangle theorem: proved with the quarter lemma, not with the Snoeyink–Hershberger sweep, since
   the latter only gives one antipodal pair of triangles and does not say where they are.
 * `Pca.Great.Iso` is orientation preserving; mirror images are not identified.
