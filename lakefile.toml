@@ -96,7 +96,8 @@ name = "NonCircCerts"
 srcDir = "CombinatorialGeometry"
 globs = ["NonCirc.Cert.+"]
 
-# Order types (arXiv:2007.15334); so far only the statement of Warren's bound, with `sorry`.
+# Order types: arXiv:2007.15334 Theorem 1 (upper bound via Warren's bound, `sorry`), Perles
+# configuration (doc/ordertypes/README.md). `lake build OrderTypes`.
 [[lean_lib]]
 name = "OrderTypes"
 srcDir = "CombinatorialGeometry"
