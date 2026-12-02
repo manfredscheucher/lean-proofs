@@ -14,6 +14,8 @@ import OrderTypes.Boxes
 import OrderTypes.Assembly
 import OrderTypes.Theorem1
 import OrderTypes.Perles
+import OrderTypes.Chirotope3
+import OrderTypes.MinNonreal.Main
 
 /-!
 # Order types
@@ -26,4 +28,8 @@ import OrderTypes.Perles
   derived from Warren's bound `OrderTypes.warren_bound` (`Warren`), whose proof is `sorry`.
 * `Perles`: the Perles configuration (Grünbaum, *Convex Polytopes*, pp. 93–94), a degenerate
   order type of 9 points that is realizable but not with rational coordinates.
+* `Chirotope3`, `MinNonreal`: abstract rank-3 chirotopes; the Bokowski–Sturmfels chirotopes
+  `χ_l` (Math. Z. 200 (1989) 583–589), for odd `l ≥ 5` uniform, not realizable by points, with
+  all proper restrictions realizable (`MinNonreal.bsChirotope_minimal`,
+  `MinNonreal.infinite_minimal_nonrealizable`).
 -/
