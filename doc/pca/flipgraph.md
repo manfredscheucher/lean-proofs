@@ -41,18 +41,24 @@ pseudolines is `(n-2)`-connected. Proved: `Pca.FlipGraph.PL.thm1 (n) (hn : n ≤
     three other fliples;
   * the pairs `T_i` (`exists_pairs`, `PL/Count.lean`) and the paths (`escape`, `PL/Large.lean`).
 
-Axioms (`PL/Axioms.lean`), all three from the literature, cited by FROS without proof, TODO: prove:
+Axioms (`PL/Axioms.lean`), both from the literature, cited by FROS without proof, TODO: prove:
 
 * `fz_balinski`: `F_Λ` is `(n-2)`-connected (FROS Corollary 11: Felsner–Ziegler 2001, `F_Λ` is the
   graph of an `(n-2)`-dimensional zonotope, and Balinski 1961).
 * `stretchable_le_seven`: every signotope on `n ≤ 7` elements is realized by lines
   (Goodman–Pollack 1980, FROS [28]). Used for `n ≤ 7` only.
-* `felsner_kriegel`: every signotope on `n` elements has at least `n - 2` fliples, i.e. every
-  arrangement of `n` pseudolines has at least `n - 2` triangles (Felsner–Kriegel 1999). Used for
-  `n ≥ 24` only.
+
+Proved: `felsner_kriegel` (`PL/FK/`): every signotope on `n` elements has at least `n - 2`
+fliples, i.e. every simple Euclidean arrangement of `n` pseudolines has at least `n - 2` triangles
+(Felsner–Kriegel 1999, Proposition 2.1). Used for `n ≥ 24`. FK's proof (edge labels, Lemmas 5
+and 6, Euler) runs in a sweep: a timing of the crossings (a linear extension of the order `≺` of
+Bergold–Felsner–Scheucher) is the wiring diagram, a bounded face is a pair of consecutive crossings
+of the same level, and FK's `⊕` labels become charges on crossings that depend only on the index
+order of three lines. A triangle face is a fliple because its crossings are consecutive on its
+lines.
 
 `#print axioms Pca.FlipGraph.PL.thm1`: `propext`, `Classical.choice`, `Quot.sound`,
-`felsner_kriegel`, `fz_balinski`, `stretchable_le_seven`.
+`fz_balinski`, `stretchable_le_seven`.
 
 Deviations from FROS 3.2 (the route for `n ≥ 24`):
 
@@ -85,7 +91,7 @@ Deviations from FROS 3.2 (the route for `n ≥ 24`):
 ## Axioms
 
 Theorems 3, 4: none beyond `propext`, `Classical.choice`, `Quot.sound`. Theorem 1: in addition
-`fz_balinski`, `stretchable_le_seven` and `felsner_kriegel` (see above). The sweeping lemma is used as a theorem
+`fz_balinski` and `stretchable_le_seven` (see above). The sweeping lemma is used as a theorem
 (`Pca.Arrangement.sweepFirstMove`, proved in `PcaSweep`).
 
 ## Source

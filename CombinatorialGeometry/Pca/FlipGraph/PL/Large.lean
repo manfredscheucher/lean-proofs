@@ -17,7 +17,7 @@ FROS section 3.2: for every arrangement `A` there are `n - 2` internally disjoin
 from `A` to `n - 2` distinct shellable arrangements; shellable arrangements are vertices of the
 `(n-2)`-connected graph `F_Λ` (Lemma 9 and Corollary 11, axiom `fz_balinski`), and FROS Lemma 18
 gives the connectivity of `F_n`. The path `P_i` for the triangle `t_i` (from the at least `n - 2`
-triangles of `A`, axiom `felsner_kriegel`) flips `t_i` and the triangles of a compatible pair
+triangles of `A`, `felsner_kriegel`, proved in `Pca/FlipGraph/PL/FK/Main.lean`) flips `t_i` and the triangles of a compatible pair
 `T_i ⊆ T` of a good set `T` (with `t_i ∈ T_i` if `t_i ∈ T`), and continues by Lemma 12 to a
 shellable arrangement with the signs of `A[{t_i} ∪ T_i]` on `T`.
 
@@ -32,6 +32,7 @@ import Pca.FlipGraph.PL.Mono
 import Pca.FlipGraph.PL.Good
 import Pca.FlipGraph.PL.Conflict
 import Pca.FlipGraph.PL.Count
+import Pca.FlipGraph.PL.FK.Main
 
 open Finset Function Relation Pca.Great.Sig
 
@@ -284,7 +285,7 @@ lemma reachable_of_rtg {U : Finset (Sigs n)} {x y : Sigs n} (hx : x ∉ U)
     exact ⟨hbc.2, hr.trans (SimpleGraph.Adj.reachable (G := (flipGraph n).induce _) hbc.1)⟩
 
 /-- **FROS Theorem 1, case `n ≥ 24`**: the triangle flip graph `F_n` is `(n - 2)`-connected. Uses
-the axioms `fz_balinski` and `felsner_kriegel`. -/
+the axiom `fz_balinski` and the theorem `felsner_kriegel`. -/
 theorem thm1_ge_24 (hn : 24 ≤ n) : IsKConnected (flipGraph n) (n - 2) := by
   classical
   refine ⟨sub_two_lt_card, fun U hU => ?_⟩
@@ -315,7 +316,7 @@ theorem thm1_ge_24 (hn : 24 ≤ n) : IsKConnected (flipGraph n) (n - 2) := by
 
 /-- **FROS Theorem 1**: for `n ≤ 7` and `n ≥ 24`, the triangle flip graph `F_n` on marked
 arrangements of `n` pseudolines (3-signotopes) is `(n - 2)`-connected. Uses the axioms
-`fz_balinski`, `stretchable_le_seven` (`n ≤ 7`) and `felsner_kriegel` (`n ≥ 24`). -/
+`fz_balinski` and `stretchable_le_seven` (`n ≤ 7`); `felsner_kriegel` (`n ≥ 24`) is proved. -/
 theorem thm1 (n : ℕ) (hn : n ≤ 7 ∨ 24 ≤ n) : IsKConnected (flipGraph n) (n - 2) := by
   rcases hn with hn | hn
   · exact thm1_le_seven hn

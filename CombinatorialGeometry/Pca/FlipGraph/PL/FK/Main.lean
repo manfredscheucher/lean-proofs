@@ -18,7 +18,8 @@ face, which receives at most `2` charges, a triangle `3` (`face_charge`, FK Lemm
 and last crossings of a level have no outer charge (`cL_first`, `cR_last`). Every level
 `0, …, n - 2` is used, so `n (n - 2) ≤ 2 (C(n,2) - (n - 1)) + #triangles` (FK: Euler's formula
 `#bounded faces = C(n-1, 2)`). A triangle face is a fliple (`isFliple_of_adj`): its crossings are
-consecutive on its three lines, and reversing them gives a timing of the flipped signotope.
+consecutive on its three lines, so the 4-packets through it still have at most one sign change after
+the flip (`packet₁` … `packet₄`, a check on the six crossing times).
 -/
 import Pca.FlipGraph.PL.FK.Face
 import Pca.FlipGraph.PL.Local
