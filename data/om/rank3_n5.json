@@ -1,0 +1,16 @@
+{
+  "name": "rank3-n5",
+  "n": 5,
+  "rank": 3,
+  "description": "All 4 isomorphism classes (relabeling, reorientation, global sign) of simple rank-3 chirotopes on 5 elements (1 uniform), enumerated by scripts/om/enum_rank3.py. Each class: its canonical chirotope as a string over +-0, the signs chi(a,b,c) of the sorted triples a < b < c of 0..n-1 in colex order (012, 013, 023, 123, 014, ...), and integer vectors v_0, ..., v_{n-1} in Z^3 with sign det(v_a, v_b, v_c) = chi(a,b,c) (rows). The counts agree with the references.",
+  "reference": "L. Finschi, K. Fukuda, Generation of oriented matroids - a graph theoretical approach, Discrete Comput. Geom. 27 (2002) 117-136; K. Fukuda, H. Miyata, S. Moriyama, Complete enumeration of small realizable oriented matroids, Discrete Comput. Geom. 49 (2013) 359-381, arXiv:1204.0645 (Table 1)",
+  "links": [
+    {"title": "arXiv:1204.0645", "url": "https://arxiv.org/abs/1204.0645"}
+  ],
+  "classes": [
+    {"chirotope": "+++++++--+", "vectors": [[1, 0, 0], [4, 1, -3], [0, 1, 0], [0, 0, 1], [3, 3, 1]]},
+    {"chirotope": "0+++++++--", "vectors": [[1, 0, 0], [-1, 1, -1], [-2, 1, -1], [0, 1, 0], [0, 0, 1]]},
+    {"chirotope": "0++++++0++", "vectors": [[1, 0, 0], [0, 1, 0], [-1, 2, 0], [0, 0, 1], [1, 0, 1]]},
+    {"chirotope": "0000+++++-", "vectors": [[2, -1, 0], [1, 0, 0], [-1, 1, 0], [0, 1, 0], [0, 0, 1]]}
+  ]
+}

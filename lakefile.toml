@@ -109,3 +109,11 @@ roots = ["OrderTypes"]
 name = "KHoles"
 srcDir = "StochasticGeometry"
 globs = ["KHoles.+"]
+
+# Oriented matroids / chirotopes of any rank; rank 3, n <= 8: all realizable (own catalog of
+# integer vector configurations, completeness axiom). `lake build OrientedMatroids`.
+[[lean_lib]]
+name = "OrientedMatroids"
+srcDir = "CombinatorialGeometry"
+roots = ["OrientedMatroids"]
+globs = ["OrientedMatroids", "OrientedMatroids.+"]
