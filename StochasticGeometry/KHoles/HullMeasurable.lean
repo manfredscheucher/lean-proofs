@@ -10,10 +10,10 @@ import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
-# Measurability and finiteness of convex hulls (stage 4, wave 1)
+# Measurability and finiteness of convex hulls
 
 Basic topological and measure-theoretic facts about convex hulls of finite point families in
-`ℝ × ℝ`, used throughout stage 4 of `doc/kholes/kholes.md` (Steps 1–5):
+`ℝ × ℝ`, used throughout the proof of Theorem 7 of BSV23 (see `doc/kholes/kholes.md`):
 
 * the hull of `range q` is the image of the standard simplex, and the set
   `{(q, r) | r ∈ convexHull (range q)}` is closed (`isClosed_mem_convexHull_range`);
@@ -168,23 +168,10 @@ theorem measurableSet_isDiamLT {k : ℕ} (c : ℝ) (i j : Fin k) :
     ext q
     simp only [IsDiamLT, mem_iInter, mem_ofPred_eq]
   rw [this]
-  refine MeasurableSet.iInter fun a => MeasurableSet.iInter fun b => ?_
-  by_cases h : a ≠ b ∧ (a, b) ≠ (i, j) ∧ (a, b) ≠ (j, i)
-  · obtain ⟨h1, h2, h3⟩ := h
-    have hs : {q : Fin k → ℝ × ℝ | a ≠ b → (a, b) ≠ (i, j) → (a, b) ≠ (j, i) →
-        sqDist c (q a) (q b) < sqDist c (q i) (q j)} =
-        {q | sqDist c (q a) (q b) < sqDist c (q i) (q j)} := by
-      ext q
-      exact ⟨fun hq => hq h1 h2 h3, fun hq _ _ _ => hq⟩
-    rw [hs]
-    exact measurableSet_lt (continuous_sqDist_apply c a b).measurable
-      (continuous_sqDist_apply c i j).measurable
-  · have hs : {q : Fin k → ℝ × ℝ | a ≠ b → (a, b) ≠ (i, j) → (a, b) ≠ (j, i) →
-        sqDist c (q a) (q b) < sqDist c (q i) (q j)} = univ := by
-      ext q
-      exact ⟨fun _ => trivial, fun _ h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h⟩
-    rw [hs]
-    exact MeasurableSet.univ
+  exact MeasurableSet.iInter fun a => MeasurableSet.iInter fun b =>
+    (MeasurableSet.const _).imp <| (MeasurableSet.const _).imp <| (MeasurableSet.const _).imp <|
+      measurableSet_lt (continuous_sqDist_apply c a b).measurable
+        (continuous_sqDist_apply c i j).measurable
 
 /-! ### The sets `limSet` and `upperSet` are open -/
 

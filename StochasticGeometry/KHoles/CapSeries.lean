@@ -12,7 +12,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
-# Series expansion of the Volterra iteration (stage 3, step ii)
+# Series expansion of the Volterra iteration
 
 For `0 ≤ y ≤ 1`: `F j y = Σ_{n ≥ 0} fc j n · y^(n+1)` (in `ℝ≥0∞`). Proof by induction on
 `j`: expand `1/(1-t)` as a geometric series, integrate termwise (`lintegral_tsum`), use

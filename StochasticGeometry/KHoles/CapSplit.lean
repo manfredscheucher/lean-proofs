@@ -4,13 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Manfred Scheucher
 -/
 import KHoles.HoleDefs
+import KHoles.Symmetrize
 import Mathlib.Analysis.Convex.Join
 import Mathlib.Analysis.Convex.Independent
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
-# Upper and lower caps are independent (Step 5a of `doc/kholes/kholes.md`)
+# Upper and lower caps are independent
+
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`.
 
 Let `B₀ = {(0,0), (1,0)}`, `U` a set of points with `0 < x < 1`, `y > 0` and `L` a set of
 points with `0 < x < 1`, `y < 0`. We prove
@@ -38,16 +41,9 @@ namespace KHoles
 
 lemma convex_strip (e : ℝ) :
     Convex ℝ {p : ℝ × ℝ | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧ 0 ≤ e * p.2} := by
-  intro x hx y hy α β hα hβ hαβ
-  obtain ⟨hx1, hx2, hx3⟩ := hx
-  obtain ⟨hy1, hy2, hy3⟩ := hy
-  refine ⟨?_, ?_, ?_⟩
-  · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
-    exact add_nonneg (mul_nonneg hα hx1) (mul_nonneg hβ hy1)
-  · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
-    nlinarith [mul_le_mul_of_nonneg_left hx2 hα, mul_le_mul_of_nonneg_left hy2 hβ]
-  · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
-    nlinarith [mul_nonneg hα hx3, mul_nonneg hβ hy3]
+  rintro x ⟨hx1, hx2, hx3⟩ y ⟨hy1, hy2, hy3⟩ α β hα hβ hαβ
+  simp only [mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
 lemma convexHull_subset_strip {S : Set (ℝ × ℝ)} {e : ℝ}
     (hS : ∀ p ∈ S, 0 ≤ p.1 ∧ p.1 ≤ 1 ∧ 0 ≤ e * p.2) :
@@ -207,17 +203,10 @@ lemma notMem_convexHull_side {U L : Set (ℝ × ℝ)} {e : ℝ} (he : e ≠ 0)
       insert (0, 0) (insert (1, 0) (U \ {v})) ∪ L := by
     ext y
     simp only [Set.mem_sdiff, mem_insert_iff, mem_union, mem_singleton_iff]
-    constructor
-    · rintro ⟨h | h | h | h, hne⟩
-      · exact Or.inl (Or.inl h)
-      · exact Or.inl (Or.inr (Or.inl h))
-      · exact Or.inl (Or.inr (Or.inr ⟨h, hne⟩))
-      · exact Or.inr h
-    · rintro ((h | h | ⟨h, hne⟩) | h)
-      · exact ⟨Or.inl h, fun hyv => hv0 (hyv.symm.trans h)⟩
-      · exact ⟨Or.inr (Or.inl h), fun hyv => hv1 (hyv.symm.trans h)⟩
-      · exact ⟨Or.inr (Or.inr (Or.inl h)), hne⟩
-      · exact ⟨Or.inr (Or.inr (Or.inr h)), fun hyv => hvL (hyv ▸ h)⟩
+    refine ⟨by tauto, ?_⟩
+    rintro ((rfl | rfl | ⟨h, hne⟩) | h)
+    exacts [⟨Or.inl rfl, hv0.symm⟩, ⟨Or.inr (Or.inl rfl), hv1.symm⟩,
+      ⟨Or.inr (Or.inr (Or.inl h)), hne⟩, ⟨Or.inr (Or.inr (Or.inr h)), fun hyv => hvL (hyv ▸ h)⟩]
   rw [hset] at hmem
   have hside := mem_convexHull_side he
     (fun p hp => ⟨(hU p hp.1).1.le, (hU p hp.1).2.1.le, (hU p hp.1).2.2.le⟩)
@@ -366,11 +355,6 @@ theorem convexIndependent_baseCfg_split {m a b : ℕ} (z : Fin m → ℝ × ℝ)
 
 /-! ### Areas -/
 
-lemma volume_xAxis : volume {p : ℝ × ℝ | p.2 = 0} = 0 := by
-  have : {p : ℝ × ℝ | p.2 = 0} = univ ×ˢ {0} := by
-    ext p; simp
-  rw [this, Measure.volume_eq_prod, Measure.prod_prod, Real.volume_singleton, mul_zero]
-
 theorem hullArea_baseCfg_split {m a b : ℕ} (z : Fin m → ℝ × ℝ) (u : Fin a → ℝ × ℝ)
     (l : Fin b → ℝ × ℝ) (hz : range z = range u ∪ range l)
     (hu : ∀ i, 0 < (u i).1 ∧ (u i).1 < 1 ∧ 0 < (u i).2)
@@ -388,7 +372,7 @@ theorem hullArea_baseCfg_split {m a b : ℕ} (z : Fin m → ℝ × ℝ) (u : Fin
       (((Set.finite_range l).insert _).insert _)).measurableSet
   have hnull : volume (convexHull ℝ (insert ((0 : ℝ), (0 : ℝ)) (insert ((1 : ℝ), (0 : ℝ))
       (range u))) ∩ convexHull ℝ (insert (0, 0) (insert (1, 0) (range l)))) = 0 := by
-    refine measure_mono_null ?_ volume_xAxis
+    refine measure_mono_null ?_ (volume_snd_eq 0)
     rintro p ⟨hpU, hpL⟩
     have h1 := (convexHull_base_subset_strip (e := 1) (fun q hq =>
       ⟨(hU q hq).1.le, (hU q hq).2.1.le, by linarith [(hU q hq).2.2]⟩) hpU).2.2

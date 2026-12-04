@@ -11,9 +11,8 @@ Let `c(s) = Σ Cat_n s^n` be the Catalan generating function (`c = 1 + s c²`) a
 
   (2N + r) · [s^N] c(s)^r = r · C(2N + r, N),
 
-i.e. `[s^N] c^r = r/(2N+r) · C(2N+r, N)` for `r ≥ 1`, and the corollary used in
-the (unpublished) draft on the closed form (Theorem 3.4, "Coefficients", and Section 4):
-for `1 ≤ r ≤ n`,
+and the corollary used in the proof of the theorem on the constants C(k) of the follow-up paper on
+holes in random point sets (in preparation), the Lagrange inversion step: for `1 ≤ r ≤ n`,
 
   [s^n] α(s)^r = (r/n) · C(2n - r - 1, n - 1).
 
@@ -90,16 +89,6 @@ theorem coeff_catalanSeries_pow (r N : ℕ) :
       rw [e3]
       exact ballot_step r N _ _ hx hy
 
-/-- Rational form: for `r ≥ 1`, `[s^N] c^r = r / (2N + r) · C(2N + r, N)`. -/
-theorem coeff_catalanSeries_pow_rat (r N : ℕ) (hr : 1 ≤ r) :
-    ((coeff N (catalanSeries ^ r) : ℕ) : ℚ) =
-      (r : ℚ) / (2 * N + r) * Nat.choose (2 * N + r) N := by
-  have h := coeff_catalanSeries_pow r N
-  have hpos : (0 : ℚ) < 2 * N + r := by positivity
-  rw [div_mul_eq_mul_div, eq_div_iff hpos.ne']
-  rw [mul_comm]
-  exact_mod_cast h
-
 /-- Sanity check: `r = 1` gives the Catalan numbers, `(N+1) · Cat_N = C(2N+1, N)`. -/
 example (N : ℕ) : (2 * N + 1) * catalan N = 1 * Nat.choose (2 * N + 1) N := by
   simpa using coeff_catalanSeries_pow 1 N
@@ -129,12 +118,8 @@ theorem coeff_X_mul_catalanSeries_pow (r n : ℕ) (hr : 1 ≤ r) (hrn : r ≤ n)
   have h' : (2 * N + s + 1) * coeff N (catalanSeries ^ (s + 1)) =
       (s + 1) * Nat.choose (2 * N + s + 1) (N + s + 1) := by
     rw [← hsym, show 2 * N + s + 1 = 2 * N + (s + 1) by ring]; exact h
-  calc (2 * N + s + 1) * ((N + (s + 1)) * coeff N (catalanSeries ^ (s + 1)))
-      = (N + s + 1) * ((2 * N + s + 1) * coeff N (catalanSeries ^ (s + 1))) := by ring
-    _ = (N + s + 1) * ((s + 1) * Nat.choose (2 * N + s + 1) (N + s + 1)) := by rw [h']
-    _ = (s + 1) * (Nat.choose (2 * N + s + 1) (N + s + 1) * (N + s + 1)) := by ring
-    _ = (s + 1) * ((2 * N + s + 1) * Nat.choose (2 * N + s) (N + s)) := by rw [hpas]
-    _ = (2 * N + s + 1) * ((s + 1) * Nat.choose (2 * N + s) (N + s)) := by ring
+  zify at h' hpas ⊢
+  linear_combination ((N : ℤ) + s + 1) * h' - ((s : ℤ) + 1) * hpas
 
 /-- Corollary used in the paper: for `1 ≤ r ≤ n`,
 `[s^n] α(s)^r = (r / n) · C(2n - r - 1, n - 1)` with `α = X · c`. -/
@@ -143,8 +128,7 @@ theorem coeff_X_mul_catalanSeries_pow_rat (r n : ℕ) (hr : 1 ≤ r) (hrn : r �
       (r : ℚ) / n * Nat.choose (2 * n - r - 1) (n - 1) := by
   have h := coeff_X_mul_catalanSeries_pow r n hr hrn
   have hpos : (0 : ℚ) < n := by exact_mod_cast (show 0 < n by omega)
-  rw [div_mul_eq_mul_div, eq_div_iff hpos.ne']
-  rw [mul_comm]
+  rw [div_mul_eq_mul_div, eq_div_iff hpos.ne', mul_comm]
   exact_mod_cast h
 
 end KHoles

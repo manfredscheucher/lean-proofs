@@ -6,7 +6,7 @@ Authors: Manfred Scheucher
 import KHoles.CapDefs
 
 /-!
-# The polynomials `P_n` and the series coefficients `fc` (stage 3, §2.2)
+# The polynomials `P_n` and the series coefficients `fc`
 
 Pure algebra about `pc n j = [s^j] P_n` (with `P_n(s) = ∏_{i<n} (s + i(i+1))`) and
 `fc j n = pc n j / ((n+1)! n!)`: vanishing above the degree, the coefficient expansion of

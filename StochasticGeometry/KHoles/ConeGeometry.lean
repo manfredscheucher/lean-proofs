@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Manfred Scheucher
 -/
 /-
-Cone geometry of concave chains (Lemma 3.1 of the (unpublished) draft on the closed form).
+Cone geometry of concave chains (the part "The cone" of the proof of the cone lemma in the
+follow-up paper on holes in random point sets (in preparation)).
 
 Fix `0 < x 0 < … < x n < 1` (so `m = n + 1` interior abscissae) and pad them with
 `0` and `1`. A height vector `Y : Fin (n+1) → ℝ` (with heights `0` at both ends)
@@ -231,15 +232,6 @@ theorem det_bbCovNorm_ne_zero {x : Fin (n + 1) → ℝ} (hx : StrictMono x) (h0 
   refine div_ne_zero (mul_ne_zero (mul_ne_zero h0.ne' ?_) (sub_pos.mpr h1).ne') ?_
   · exact prod_ne_zero_iff.mpr fun i _ => (sub_pos.mpr (hx Fin.castSucc_lt_succ)).ne'
   · exact prod_ne_zero_iff.mpr fun i _ => (bbCov_diag_pos hx h0 h1 i).ne'
-
-/-- The cone map is injective (the slope drops recover `lam`, by (G1)). -/
-theorem coneMap_injective {x : Fin (n + 1) → ℝ} (hx : StrictMono x) (h0 : 0 < x 0)
-    (h1 : x (Fin.last n) < 1) : Function.Injective (coneMap x) := by
-  intro a b hab
-  funext i
-  have h := slopeDrop_coneMap hx h0 h1 a i
-  rw [hab, slopeDrop_coneMap hx h0 h1 b i] at h
-  exact ((div_left_inj' (bbCov_diag_pos hx h0 h1 i).ne').mp h).symm
 
 /-- The cone map is surjective: `lam = Y ᵥ* W⁻¹` is a preimage of `Y`. -/
 theorem coneMap_surjective {x : Fin (n + 1) → ℝ} (hx : StrictMono x) (h0 : 0 < x 0)

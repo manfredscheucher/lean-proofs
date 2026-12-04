@@ -140,12 +140,13 @@ theorem hasSum_a_div_pow {s : ℝ} (h0 : 0 < s) (h1 : s < 1 / 4) :
     rw [mul_pow]
     ring
   -- summing over `j` first for fixed `n`: a finite sum
-  have hfin : ∀ n : ℕ, ∀ j ∉ range n, f (j, n) = 0 := by
+  have hzero : ∀ n j : ℕ, n < 2 * j + 1 → f (j, n) = 0 := by
     intro n j hj
-    rw [mem_range, not_lt] at hj
     simp only [hf]
-    rw [kappa_eq_zero_of_lt (by omega)]
+    rw [kappa_eq_zero_of_lt hj]
     simp
+  have hfin : ∀ n : ℕ, ∀ j ∉ range n, f (j, n) = 0 := fun n j hj =>
+    hzero n j (by rw [mem_range, not_lt] at hj; omega)
   have hswap : HasSum (fun p : ℕ × ℕ => f p.swap) (Real.sin (π * α)) := by
     rw [← hT]
     exact (Equiv.prodComm ℕ ℕ).hasSum_iff.mpr hfs.hasSum
@@ -156,13 +157,8 @@ theorem hasSum_a_div_pow {s : ℝ} (h0 : 0 < s) (h1 : s < 1 / 4) :
     simp
   have hGs : ∀ m : ℕ, ∑' j, f (j, m + 1) = π * s * (a m / 2 ^ m * s ^ m) := by
     intro m
-    have hz : ∀ j ∉ range (m / 2 + 1), f (j, m + 1) = 0 := by
-      intro j hj
-      rw [mem_range, not_lt] at hj
-      simp only [hf]
-      rw [kappa_eq_zero_of_lt (by omega)]
-      simp
-    rw [tsum_eq_sum hz]
+    rw [tsum_eq_sum (s := range (m / 2 + 1)) fun j hj =>
+      hzero (m + 1) j (by rw [mem_range, not_lt] at hj; omega)]
     simp only [hf, ← mul_assoc]
     rw [← sum_mul, sum_sin_kappa]
     ring

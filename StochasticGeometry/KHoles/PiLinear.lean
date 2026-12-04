@@ -10,18 +10,20 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 /-!
 # Linear changes of variables on `(ℝ × ℝ)^m`
 
-Step 4 of `doc/kholes/kholes.md` (used in `PairScaling`, `PairLimit`, `LimitIntegral`).
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md` (used in `PairScaling`,
+`PairLimit`, `LimitIntegral`).
 
 * `lintegral_comp_pi_linearMap`, `lintegral_comp_pi_affine`: applying the same invertible
   linear (affine) map of `ℝ × ℝ` to each of the `m` points multiplies the Lebesgue integral by
   `|det L|⁻¹ ^ m` (no measurability needed).
-* `det_pairLin`, `det_vscaleLin`, `det_pairLin_pairEps`: determinants of the maps of Step 4.
+* `det_pairLin`, `det_pairLin_pairEps`: determinants of the per-pair maps (`det_vscaleLin`
+  is in `HoleDefs.lean`).
 * `sqDist_one_pos`, `sqDist_pairMap`: the squared distance under `pairMap`.
 * `lintegral_comp_vscale`: vertical scaling of all points.
 
 Convenience forms: `map_pi_linearMap`, `lintegral_comp_pairMap`,
-`lintegral_comp_pairMap_pairEps` (`∫ f (pairMap ∘ z) = n^m ∫ f`), `pairMap_eq_add`,
-`pairLin_injective`, `pairEps_pos`, `pairEps_mul_sqDist`, `sqDist_vscaleLin`.
+`lintegral_comp_pairMap_pairEps` (`∫ f (pairMap ∘ z) = n^m ∫ f`),
+`pairLin_injective`, `pairEps_pos`, `pairEps_mul_sqDist`.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -35,9 +37,6 @@ namespace KHoles
 noncomputable def piLin (m : ℕ) (L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)) :
     (Fin m → ℝ × ℝ) →ₗ[ℝ] (Fin m → ℝ × ℝ) :=
   LinearMap.pi fun i => L.comp (LinearMap.proj i)
-
-@[simp] lemma piLin_apply (m : ℕ) (L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)) (z : Fin m → ℝ × ℝ) :
-    piLin m L z = fun i => L (z i) := rfl
 
 lemma det_piLin (m : ℕ) (L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)) :
     LinearMap.det (piLin m L) = LinearMap.det L ^ m := by
@@ -81,10 +80,6 @@ theorem lintegral_comp_pi_affine (m : ℕ) (L : (ℝ × ℝ) →ₗ[ℝ] (ℝ ×
 
 /-! ### Determinants -/
 
-theorem det_vscaleLin (s : ℝ) : LinearMap.det (vscaleLin s) = s := by
-  rw [vscaleLin, LinearMap.det_prodMap]
-  simp
-
 theorem det_pairLin (p₁ p₂ : ℝ × ℝ) (ε : ℝ) :
     LinearMap.det (pairLin p₁ p₂ ε) = ε * sqDist 1 p₁ p₂ := by
   rw [← LinearMap.det_toMatrix (Module.Basis.finTwoProd ℝ), Matrix.det_fin_two]
@@ -99,16 +94,8 @@ lemma injective_of_det_ne_zero {L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)} (hL :
 /-! ### Squared distances -/
 
 lemma sqDist_one_eq_zero_iff (p₁ p₂ : ℝ × ℝ) : sqDist 1 p₁ p₂ = 0 ↔ p₁ = p₂ := by
-  constructor
-  · intro h
-    simp only [sqDist, one_mul] at h
-    have h1 : (p₁.1 - p₂.1) ^ 2 = 0 := by nlinarith [sq_nonneg (p₁.1 - p₂.1), sq_nonneg (p₁.2 - p₂.2)]
-    have h2 : (p₁.2 - p₂.2) ^ 2 = 0 := by nlinarith [sq_nonneg (p₁.1 - p₂.1), sq_nonneg (p₁.2 - p₂.2)]
-    have h1' := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h1
-    have h2' := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h2
-    exact Prod.ext (sub_eq_zero.mp h1') (sub_eq_zero.mp h2')
-  · rintro rfl
-    exact sqDist_self _ _
+  rw [sqDist, one_mul, add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _), sq_eq_zero_iff,
+    sq_eq_zero_iff, sub_eq_zero, sub_eq_zero, Prod.ext_iff]
 
 theorem sqDist_one_pos {p₁ p₂ : ℝ × ℝ} (h : p₁ ≠ p₂) : 0 < sqDist 1 p₁ p₂ :=
   lt_of_le_of_ne (sqDist_nonneg zero_le_one _ _)
@@ -123,21 +110,7 @@ theorem sqDist_pairMap (p₁ p₂ : ℝ × ℝ) (ε : ℝ) (a b : ℝ × ℝ) :
     Prod.fst_sub, Prod.snd_sub, smul_eq_mul]
   ring
 
-lemma sqDist_vscaleLin (c s : ℝ) (a b : ℝ × ℝ) :
-    sqDist c (vscaleLin s a) (vscaleLin s b) = sqDist (c * s ^ 2) a b := by
-  simp only [vscaleLin_apply, sqDist]
-  ring
-
-lemma sqDist_vscale (c s : ℝ) {m : ℕ} (z : Fin m → ℝ × ℝ) (i j : Fin m) :
-    sqDist c (vscale s z i) (vscale s z j) = sqDist (c * s ^ 2) (z i) (z j) := by
-  simp only [vscale_apply, sqDist]
-  ring
-
 /-! ### `pairMap` and `pairEps` -/
-
-lemma pairMap_eq_add (p₁ p₂ : ℝ × ℝ) (ε : ℝ) :
-    pairMap p₁ p₂ ε = fun w => p₁ + pairLin p₁ p₂ ε w :=
-  funext (pairMap_eq_add_pairLin p₁ p₂ ε)
 
 lemma pairEps_pos {p₁ p₂ : ℝ × ℝ} (h : p₁ ≠ p₂) {n : ℕ} (hn : 0 < n) : 0 < pairEps p₁ p₂ n := by
   unfold pairEps

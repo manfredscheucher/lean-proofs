@@ -13,7 +13,7 @@ import Mathlib.MeasureTheory.Constructions.Pi
 /-!
 # Fubini over the first two points and the per-pair scaling
 
-Step 4a of `doc/kholes/kholes.md` (wave 2, §3.2 `PairScaling.lean`).
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`.
 
 * `diamProb_eq_lintegral_pairSection`: `diamProb K m D N` is the integral over the first two
   points `(p₁, p₂) ∈ K²` of `pairSection K D p₁ p₂ N` (Fubini, splitting off coordinates `0`
@@ -35,9 +35,9 @@ private noncomputable def diamFun {k : ℕ} (D : (Fin k → ℝ × ℝ) → Prop
   {q | q ∈ ciSet (Fin k) ∧ D q}.indicator (fun q => (1 - hullArea q) ^ N)
 
 private lemma measurable_diamFun {k : ℕ} (D : (Fin k → ℝ × ℝ) → Prop)
-    (hDm : MeasurableSet {q | D q}) (N : ℕ) : Measurable (diamFun D N) := by
-  refine Measurable.indicator ?_ ((measurableSet_ciSet _).inter hDm)
-  exact (measurable_const.sub (measurable_hullArea _)).pow_const N
+    (hDm : MeasurableSet {q | D q}) (N : ℕ) : Measurable (diamFun D N) :=
+  ((measurable_const.sub (measurable_hullArea _)).pow_const N).indicator
+    ((measurableSet_ciSet _).inter hDm)
 
 private lemma pairSection_eq (K : Set (ℝ × ℝ)) {m : ℕ} (D : (Fin (m + 2) → ℝ × ℝ) → Prop)
     (p₁ p₂ : ℝ × ℝ) (N : ℕ) :
@@ -60,23 +60,21 @@ private lemma lintegral_ptLaw_succ (K : Set (ℝ × ℝ)) (n : ℕ) (f : (Fin (n
     simp [Fin.insertNth_zero']
   · exact (hf.comp (MeasurableEquiv.measurable _)).aemeasurable
 
-/-- (The hypothesis `MeasurableSet K` of plan §3 is not needed; it is kept, as `_hKm`, so that
-the signature matches the plan.) -/
-theorem measurable_pairSection (K : Set (ℝ × ℝ)) (_hKm : MeasurableSet K) {m : ℕ}
+theorem measurable_pairSection (K : Set (ℝ × ℝ)) {m : ℕ}
     (D : (Fin (m + 2) → ℝ × ℝ) → Prop) (hDm : MeasurableSet {q | D q}) (N : ℕ) :
     Measurable fun p : (ℝ × ℝ) × (ℝ × ℝ) => pairSection K D p.1 p.2 N := by
   simp only [pairSection_eq]
   have hc : Measurable fun x : ((ℝ × ℝ) × (ℝ × ℝ)) × (Fin m → ℝ × ℝ) =>
       cons2 x.1.1 x.1.2 x.2 :=
-    ((continuous_cons2 m).comp ((continuous_fst.comp continuous_fst).prodMk
-      ((continuous_snd.comp continuous_fst).prodMk continuous_snd))).measurable
+    (continuous_cons2 m).measurable.comp
+      (f := fun x : ((ℝ × ℝ) × (ℝ × ℝ)) × (Fin m → ℝ × ℝ) => (x.1.1, x.1.2, x.2)) (by fun_prop)
   exact ((measurable_diamFun D hDm N).comp hc).lintegral_prod_right'
 
 theorem diamProb_eq_lintegral_pairSection (K : Set (ℝ × ℝ)) (hKm : MeasurableSet K) {m : ℕ}
     (D : (Fin (m + 2) → ℝ × ℝ) → Prop) (hDm : MeasurableSet {q | D q}) (N : ℕ) :
     diamProb K m D N = ∫⁻ p : (ℝ × ℝ) × (ℝ × ℝ), pairSection K D p.1 p.2 N
       ∂((volume.restrict K).prod (volume.restrict K)) := by
-  rw [lintegral_prod _ (measurable_pairSection K hKm D hDm N).aemeasurable]
+  rw [lintegral_prod _ (measurable_pairSection K D hDm N).aemeasurable]
   have h0 : diamProb K m D N = ∫⁻ q, diamFun D N q ∂ptLaw K (m + 2) := rfl
   rw [h0, lintegral_ptLaw_succ K (m + 1) _ (measurable_diamFun D hDm N)]
   refine lintegral_congr fun x => ?_
@@ -137,13 +135,8 @@ theorem pow_mul_pairSection_eq (K : Set (ℝ × ℝ)) (hKm : MeasurableSet K) {m
   change F (fun i => pairMap p₁ p₂ ε (z i)) = {z : Fin m → ℝ × ℝ | (∀ i, pairMap p₁ p₂ ε (z i) ∈ K) ∧
       baseCfg z ∈ ciSet (Fin (m + 2)) ∧ D (ε ^ 2) (baseCfg z)}.indicator
     (fun z => (1 - hullArea (baseCfg z) / n) ^ N) z
+  classical
   rw [hF, diamFun]
-  by_cases h : (fun i => pairMap p₁ p₂ ε (z i)) ∈ univ.pi (fun _ => K) ∧
-      cons2 p₁ p₂ (fun i => pairMap p₁ p₂ ε (z i)) ∈ {q | q ∈ ciSet (Fin (m + 2)) ∧ D 1 q}
-  · rw [indicator_of_mem h.1, indicator_of_mem h.2, indicator_of_mem (hS.2 h), hArea]
-  · rw [indicator_of_notMem (fun h' => h (hS.1 h'))]
-    by_cases h1 : (fun i => pairMap p₁ p₂ ε (z i)) ∈ univ.pi (fun _ => K)
-    · rw [indicator_of_mem h1, indicator_of_notMem (fun h2 => h ⟨h1, h2⟩)]
-    · rw [indicator_of_notMem h1]
+  simp only [indicator_apply, hS, ite_and, hArea]
 
 end KHoles

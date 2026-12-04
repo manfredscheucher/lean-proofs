@@ -11,7 +11,7 @@ import KHoles.Symmetrize
 /-!
 # Squeezing `emptyProb` between diameter-restricted integrals
 
-Step 3 of `doc/kholes/kholes.md` (wave 2, §3.2 `DiamSqueeze.lean`). For `k = m + 2`
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`. For `k = m + 2`
 points and `q : Fin k → ℝ × ℝ`, count ordered pairs `(i, j)` with `i ≠ j`:
 
 * at least two of them are weak diameter pairs (`IsDiamLE 1 q i j`): a maximising pair and its
@@ -44,20 +44,12 @@ lemma isDiamLE_comp_perm {k : ℕ} (c : ℝ) (q : Fin k → ℝ × ℝ) (σ : Eq
 
 lemma isDiamLT_comp_perm {k : ℕ} (c : ℝ) (q : Fin k → ℝ × ℝ) (σ : Equiv.Perm (Fin k))
     (i j : Fin k) : IsDiamLT c (q ∘ σ) i j ↔ IsDiamLT c q (σ i) (σ j) := by
-  constructor
-  · intro h a b hab h1 h2
-    have := h (σ.symm a) (σ.symm b) (by simpa using hab)
-      (by intro e; apply h1; simp only [Prod.mk.injEq] at e ⊢
-          exact ⟨by rw [← e.1]; simp, by rw [← e.2]; simp⟩)
-      (by intro e; apply h2; simp only [Prod.mk.injEq] at e ⊢
-          exact ⟨by rw [← e.1]; simp, by rw [← e.2]; simp⟩)
-    simpa using this
-  · intro h a b hab h1 h2
-    exact h (σ a) (σ b) (σ.injective.ne hab)
-      (by intro e; apply h1; simp only [Prod.mk.injEq] at e ⊢
-          exact ⟨σ.injective e.1, σ.injective e.2⟩)
-      (by intro e; apply h2; simp only [Prod.mk.injEq] at e ⊢
-          exact ⟨σ.injective e.1, σ.injective e.2⟩)
+  have key : ∀ (q : Fin k → ℝ × ℝ) (σ : Equiv.Perm (Fin k)) i j,
+      IsDiamLT c q (σ i) (σ j) → IsDiamLT c (q ∘ σ) i j := fun q σ i j h a b hab h1 h2 =>
+    h (σ a) (σ b) (σ.injective.ne hab) (by simpa using h1) (by simpa using h2)
+  refine ⟨fun h => ?_, key q σ i j⟩
+  have := key (q ∘ σ) σ.symm (σ i) (σ j) (by simpa using h)
+  rwa [Function.comp_assoc, Equiv.self_comp_symm, Function.comp_id] at this
 
 /-- A permutation of `Fin (m + 2)` sending `0 ↦ i`, `1 ↦ j` for `i ≠ j`. -/
 lemma exists_perm_zero_one {m : ℕ} {i j : Fin (m + 2)} (hij : i ≠ j) :
@@ -83,10 +75,9 @@ noncomputable def pairIntegrand {k : ℕ} (D : (Fin k → ℝ × ℝ) → Fin k 
 
 lemma measurable_pairIntegrand {k : ℕ} (D : (Fin k → ℝ × ℝ) → Fin k → Fin k → Prop)
     (hD : ∀ i j, MeasurableSet {q | D q i j}) (N : ℕ) (i j : Fin k) :
-    Measurable (pairIntegrand D N i j) := by
-  unfold pairIntegrand
-  refine Measurable.indicator ?_ ((measurableSet_ciSet _).inter (hD i j))
-  exact (measurable_const.sub (measurable_hullArea _)).pow_const N
+    Measurable (pairIntegrand D N i j) :=
+  ((measurable_const.sub (measurable_hullArea _)).pow_const N).indicator
+    ((measurableSet_ciSet _).inter (hD i j))
 
 lemma pairIntegrand_eq_ite {k : ℕ} (D : (Fin k → ℝ × ℝ) → Fin k → Fin k → Prop)
     (N : ℕ) (i j : Fin k) (q : Fin k → ℝ × ℝ) [Decidable (D q i j)] :
@@ -175,17 +166,10 @@ lemma two_le_card_isDiamLE {m : ℕ} (q : Fin (m + 2) → ℝ × ℝ)
     show _ ≤ sqDist 1 (q p.2) (q p.1)
     rw [sqDist_comm 1 (q p.2)]
     exact hdiam a b
-  have hsub : ({p, (p.2, p.1)} : Finset (Fin (m + 2) × Fin (m + 2))) ⊆
-      (Finset.univ : Finset (Fin (m + 2))).offDiag.filter fun p => IsDiamLE 1 q p.1 p.2 := by
-    intro x hx
-    rcases Finset.mem_insert.1 hx with rfl | hx
-    · exact h1
-    · rw [Finset.mem_singleton.1 hx]; exact h2
-  have hcard : ({p, (p.2, p.1)} : Finset (Fin (m + 2) × Fin (m + 2))).card = 2 := by
-    rw [Finset.card_pair]
-    intro e
-    exact hp'.2.2 (Prod.mk.injEq _ _ _ _ ▸ e).1
-  exact hcard.symm.le.trans (Finset.card_le_card hsub)
+  calc 2 = ({p, (p.2, p.1)} : Finset (Fin (m + 2) × Fin (m + 2))).card :=
+        (Finset.card_pair fun e => hp'.2.2 (Prod.ext_iff.1 e).1).symm
+    _ ≤ _ :=
+        Finset.card_le_card (Finset.insert_subset_iff.2 ⟨h1, Finset.singleton_subset_iff.2 h2⟩)
 
 lemma card_isDiamLT_le_two {k : ℕ} (q : Fin k → ℝ × ℝ)
     [DecidablePred fun p : Fin k × Fin k => IsDiamLT 1 q p.1 p.2] :

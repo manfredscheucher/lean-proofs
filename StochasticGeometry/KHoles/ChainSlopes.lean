@@ -9,7 +9,7 @@ import KHoles.ConeGeometry
 /-!
 # Discrete concavity of admissible chains
 
-Step 5b of `doc/kholes/kholes.md` (first part). For sorted abscissae
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`. For sorted abscissae
 `0 < x 0 < … < x n < 1` and heights `Y`, the padded chain is `P_j = (xpad x j, ypad Y j)`,
 `j ≤ n + 2` (`ConeGeometry.lean`), and the `k`-th edge line is
 `ℓ_k(t) = ypad Y k + slope x Y k * (t - xpad x k)` (`k ≤ n + 1`).

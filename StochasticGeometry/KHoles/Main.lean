@@ -17,8 +17,9 @@ Chain of files:
 * `CatalanPower`, `Convolution`: coefficients of powers of the Catalan series; via the formal
   power series `sin(π α)` and `cos(2π α)`, `Cconv k = C k` for all `k` (`Cconv_eq_C_all`).
 * `Determinant`, `ConeGeometry`, `ConeIntegral`, `CapIntegral`: the Poisson cap integral
-  `capIntegral n` (exp(-area) over strictly concave chains with `n+1` interior vertices)
-  reduces to `2^m ∫_simplex ∏ gaps / ∏ x(1-x)` (Proposition 3.3 of the draft).
+  `capIntegral n` (exp(-area) over strictly concave chains with `n+1` interior vertices) reduces to
+  `2^m ∫_simplex ∏ gaps / ∏ x(1-x)` (the lemma in Section "Integrating out the heights" of the
+  follow-up paper on holes in random point sets (in preparation)).
 * `CapDefs`, `Bridge`: the simplex integral `capInt m`, and
   `capIntegral n = 2^(n+1) * capInt (n+1)`.
 * `Volterra`, `CapPoly`, `CapSeries`, `EulerTelescope`, `AlphaSeries`, `SinAlpha`,
@@ -27,8 +28,8 @@ Chain of files:
   `capInt m = a m / 2^m` (`capInt_toReal`).
 * `CapTwo`: independent direct evaluation of `a 1` and `a 2` as integrals.
 
-The probabilistic side (n i.i.d. uniform points, Theorem 2.1 of the draft = Theorem 7 of
-arXiv:2111.12533, and the split into independent upper and lower caps) is in the stage-4 files;
+The probabilistic side (n i.i.d. uniform points, Theorem 7 of BSV23 = arXiv:2111.12533, and the
+split into independent upper and lower caps) is in the files from `HoleDefs` to `Theorem7`;
 the end-to-end statement is `tendsto_EH_div_sq` in `Theorem7.lean`.
 -/
 
@@ -54,8 +55,9 @@ theorem a_eq_capIntegral (m : ℕ) :
   | zero => simp [a_zero]
   | succ m => simp [capIntegral_toReal]
 
-/-- The k-hole constants are the convolution of the cap integrals (Theorem main of the draft,
-analytic side): `C k = ½ Σ_m a m · a (k-2-m)` with each `a m` given by the integral. -/
+/-- The k-hole constants are the convolution of the cap integrals (the theorem on the constants
+`C(k)` of the follow-up paper, analytic side): `C k = ½ Σ_m a m · a (k-2-m)` with each `a m` given
+by the integral. -/
 theorem C_eq_conv_capIntegral (k : ℕ) :
     C k = (1 / 2) * ∑ m ∈ Finset.range (k - 1),
       (if m = 0 then 1 else (capIntegral (m - 1)).toReal) *

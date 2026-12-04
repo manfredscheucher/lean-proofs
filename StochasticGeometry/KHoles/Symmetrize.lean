@@ -11,7 +11,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # Null sets, permutations and sorting of point families
 
-Helper results for Steps 3–5 of `doc/kholes/kholes.md` (file `Symmetrize`, wave 1):
+Helper results for the proof of Theorem 7 of BSV23 (see `doc/kholes/kholes.md`):
 
 * `lintegral_comp_perm_pi`: integrals over `ι → X` w.r.t. a product measure are invariant
   under permuting the coordinates.
@@ -115,12 +115,9 @@ lemma measurableSet_strictMono_fst_comp {m : ℕ} (σ : Equiv.Perm (Fin m)) :
     ext z
     simp [StrictMono]
   rw [this]
-  refine MeasurableSet.iInter fun i => MeasurableSet.iInter fun j => ?_
-  by_cases hij : i < j
-  · simp only [hij, true_imp_iff]
-    exact measurableSet_lt (measurable_fst.comp (measurable_pi_apply _))
+  exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun j => (MeasurableSet.const _).imp <|
+    measurableSet_lt (measurable_fst.comp (measurable_pi_apply _))
       (measurable_fst.comp (measurable_pi_apply _))
-  · simp [hij]
 
 theorem measurableSet_strictMono_fst (m : ℕ) :
     MeasurableSet {z : Fin m → ℝ × ℝ | StrictMono fun i => (z i).1} :=

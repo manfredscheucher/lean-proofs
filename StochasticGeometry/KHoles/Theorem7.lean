@@ -10,11 +10,11 @@ import KHoles.Elementary
 import KHoles.LimitIntegral
 
 /-!
-# Theorem 7: `E[#k-holes] / n^2 → C k`
+# Theorem 7 of BSV23: `E[#k-holes] / n^2 → C k`
 
-Step 6 of `doc/kholes/kholes.md` (wave 5, the final theorem). For a convex set `K` in
-the plane with `volume K = 1` and `n` i.i.d. uniform points in `K`, the expected number of
-`k`-holes satisfies `EH K n k / n^2 → C k`.
+Theorem 7 of BSV23, see `doc/kholes/kholes.md`. For a convex set `K` in the plane with
+`volume K = 1` and `n` i.i.d. uniform points in `K`, the expected number of `k`-holes satisfies
+`EH K n k / n^2 → C k`.
 
 With `k = m + 2`, `2 n^m emptyProb K k (n - k)` is squeezed between
 `k(k-1) n^m diamProb K m (IsDiamLT) (n - k)` and `k(k-1) n^m diamProb K m (IsDiamLE) (n - k)`
@@ -22,9 +22,6 @@ With `k = m + 2`, `2 n^m emptyProb K k (n - k)` is squeezed between
 `EH = choose n k * emptyProb` (Exchange), `choose n k / n^k → 1/k!` (Elementary) and
 `limInt m = m! · 2 · C k` (LimitIntegral) this gives the limit. Measurability of `K` is
 removed by passing to `interior K` (the frontier of a convex set is null).
-
-Source: Theorem 7 of M. Balko, M. Scheucher, P. Valtr, https://arxiv.org/abs/2111.12533. The
-closed form of `C k` is new (M. Scheucher), not yet published.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -32,7 +29,7 @@ open scoped ENNReal
 
 namespace KHoles
 
-/-- The squeeze of Step 6 in `ℝ≥0∞`: `n^m · 2 · emptyProb K (m+2) (n-(m+2)) → k(k-1) limInt m`. -/
+/-- The squeeze in `ℝ≥0∞`: `n^m · 2 · emptyProb K (m+2) (n-(m+2)) → k(k-1) limInt m`. -/
 lemma tendsto_two_mul_emptyProb {K : Set (ℝ × ℝ)} (hK : Convex ℝ K) (hKm : MeasurableSet K)
     (hK1 : volume K = 1) (m : ℕ) :
     Tendsto (fun n : ℕ => (n : ℝ≥0∞) ^ m * (2 * emptyProb K (m + 2) (n - (m + 2)))) atTop

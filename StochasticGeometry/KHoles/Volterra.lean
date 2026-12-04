@@ -6,9 +6,9 @@ Authors: Manfred Scheucher
 import KHoles.CapDefs
 
 /-!
-# Step (i): the simplex integral is the Volterra iteration
+# The simplex integral is the Volterra iteration
 
-`capIntY m y = F m y` for `0 ≤ y ≤ 1` (§2.2 of `doc/kholes/kholes.md`), by induction
+`capIntY m y = F m y` for `0 ≤ y ≤ 1` (see `doc/kholes/kholes.md`), by induction
 on the dimension `m`: the last coordinate `t = x_m` of a point of `simplex (m+1) y` is split
 off with `MeasurableEquiv.piFinSuccAbove (Fin.last m)` and Tonelli (`lintegral_prod`).
 -/
@@ -23,10 +23,7 @@ namespace KHoles
 theorem measurable_xbar (m : ℕ) (y : ℝ) (k : ℕ) :
     Measurable fun x : Fin m → ℝ => xbar m y x k := by
   unfold xbar
-  split_ifs
-  · exact measurable_const
-  · exact measurable_pi_apply _
-  · exact measurable_const
+  split_ifs <;> fun_prop
 
 theorem measurable_capDensity (m : ℕ) (y : ℝ) : Measurable (capDensity m y) := by
   unfold capDensity

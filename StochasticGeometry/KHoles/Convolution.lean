@@ -212,8 +212,7 @@ lemma coeff_succ_S (m : ℕ) :
       g (2 * j + 1) := by
     intro j hj
     have hj' : 2 * j ≤ m := by simp at hj; omega
-    rw [hg]
-    simp only
+    simp only [hg]
     rw [coeff_rescale, coeff_sin_two_mul_add_one, coeff_α_pow _ _ (by omega) (by omega),
       show 2 * (m + 1) - (2 * j + 1) - 1 = 2 * m - 2 * j by omega, Nat.add_sub_cancel,
       Nat.factorial_succ]
@@ -228,8 +227,7 @@ lemma coeff_succ_S (m : ℕ) :
     simp only [mem_image, mem_range] at hd ⊢
     omega
   · intro d hd hdn
-    rw [hg]
-    simp only
+    simp only [hg]
     rcases Nat.even_or_odd' d with ⟨t, rfl | rfl⟩
     · rw [coeff_rescale, coeff_sin_two_mul, mul_zero, zero_mul]
     · exfalso
@@ -252,8 +250,7 @@ lemma coeff_K (k : ℕ) (hk : 1 ≤ k) :
     intro j hj
     obtain ⟨t, rfl⟩ : ∃ t, j = t + 1 := ⟨j - 1, by simp at hj; omega⟩
     have hj' : 2 * (t + 1) ≤ k := by simp at hj; omega
-    rw [hg]
-    simp only
+    simp only [hg]
     rw [coeff_rescale, coeff_cos_two_mul, coeff_α_pow _ _ (by omega) hj',
       show 2 * (t + 1) - 2 = 2 * t by omega, show 2 * (t + 1) - 1 = 2 * t + 1 by omega,
       show 2 * (t + 1) = 2 * t + 1 + 1 by ring, Nat.factorial_succ (2 * t + 1)]
@@ -269,8 +266,7 @@ lemma coeff_K (k : ℕ) (hk : 1 ≤ k) :
     simp only [mem_image, mem_range, mem_Icc] at hd ⊢
     omega
   · intro d hd hdn
-    rw [hg]
-    simp only
+    simp only [hg]
     rcases Nat.even_or_odd' d with ⟨t, rfl | rfl⟩
     · rcases Nat.eq_zero_or_pos t with rfl | ht
       · rw [mul_zero, coeff_α_pow_zero k hk, mul_zero]

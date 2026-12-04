@@ -14,7 +14,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 /-!
 # Area of the convex hull of an admissible chain
 
-Step 5b of `doc/kholes/kholes.md` (area part). For sorted abscissae
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`. For sorted abscissae
 `0 < x 0 < … < x n < 1` and admissible heights `Y`, the convex hull of the padded chain
 `P_j = (xpad x j, ypad Y j)`, `j ≤ n + 2`, is the region
 `R = {(t, y) | 0 ≤ t ≤ 1, 0 ≤ y, ∀ k ≤ n + 1, y ≤ ℓ_k t}` below all edge lines, and its area
@@ -232,9 +232,7 @@ lemma volume_slice_of_notMem {t : ℝ} (ht : t ∉ Ioc 0 1) :
     have := hy 0 h.pos
     simp only [e] at this
     exact le_antisymm this hy0
-  · have h1 : 1 < t := by
-      by_contra hc
-      exact ht ⟨ht0, not_lt.mp hc⟩
+  · have h1 : 1 < t := lt_of_not_ge fun hc => ht ⟨ht0, hc⟩
     have e : Prod.mk t ⁻¹' chainAreaRegion X Y N = ∅ := eq_empty_of_forall_notMem fun y hy =>
       absurd (show t ≤ 1 from hy.2.1) (not_le.2 h1)
     rw [e, measure_empty]

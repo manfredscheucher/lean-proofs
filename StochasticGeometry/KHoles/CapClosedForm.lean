@@ -16,10 +16,11 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 /-!
-# Closed form of the simplex integrals (stage 3, step vi: assembly)
+# Closed form of the simplex integrals (assembly)
 
-This file completes the analytic side of Theorem 3.4 / Proposition 3.3 of the draft: the cap
-numbers defined by the simplex integral
+This file completes the analytic side of the cone lemma and the proposition on the generating
+function of the cap numbers of the follow-up paper on holes in random point sets (in
+preparation): the cap numbers defined by the simplex integral
 
     capInt m = ∫_{0<x_1<…<x_m<1} ∏_{j=0}^{m} (x̄_{j+1} - x̄_j) / ∏_i x_i (1 - x_i) dx
 
@@ -27,7 +28,7 @@ satisfy `a m = 2^m · capInt m`, where `a m` is the finite-sum closed form of `C
 Together with `Convolution.lean` (`Cconv_eq_C_all`) the k-hole constants `C k` are therefore
 the convolution of these integrals.
 
-Proof (plan `doc/kholes/kholes.md`, §1 (vi)). By `capInt_eq_F` and `F_one_eq_tsum`,
+Proof. By `capInt_eq_F` and `F_one_eq_tsum`,
 `capInt m = Σ_n fc m n`. For `s ≥ 0`, Tonelli in `ℝ≥0∞` gives
 `Σ_m capInt m · s^m = Σ_n P_n(s)/((n+1)! n!)` (`tsum_capInt_mul_pow`), and for `0 < s < 1/4`
 the right-hand side is `sin(π α(s))/(π s)` (`hasSum_capPoly` with `α = alphaFn s`). At
@@ -135,10 +136,6 @@ theorem capInt_toReal (m : ℕ) : (capInt m).toReal = a m / 2 ^ m := by
     rw [(hasSum_capInt_toReal hs.1 (by linarith [hs.2])).tsum_eq,
       (hasSum_a_div_pow hs.1 (by linarith [hs.2])).tsum_eq]
 
-theorem a_eq_two_pow_mul_capInt (m : ℕ) : a m = 2 ^ m * (capInt m).toReal := by
-  rw [capInt_toReal]
-  field_simp
-
 /-- `x̄` is monotone on the simplex below `1`. -/
 theorem xbar_le_succ {m : ℕ} {x : Fin m → ℝ} (hx : x ∈ simplex m 1) (k : ℕ) :
     xbar m 1 x k ≤ xbar m 1 x (k + 1) := by
@@ -170,7 +167,8 @@ theorem a_eq_simplex_integral (m : ℕ) :
   rw [integral_eq_lintegral_of_nonneg_ae
       (ae_restrict_of_forall_mem (measurableSet_simplex m 1) fun x hx => capDensity_nonneg hx)
       (measurable_capDensity m 1).aestronglyMeasurable,
-    ← capInt_eq, a_eq_two_pow_mul_capInt]
+    ← capInt_eq, capInt_toReal]
+  field_simp
 
 theorem hasSum_a_gf {s : ℝ} (h0 : 0 < s) (h1 : s < 1 / 4) :
     HasSum (fun m => a m * (s / 2) ^ m) (Real.sin (π * alphaFn s) / (π * s)) := by

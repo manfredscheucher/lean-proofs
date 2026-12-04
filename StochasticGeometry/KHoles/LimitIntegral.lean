@@ -13,9 +13,9 @@ import KHoles.Main
 import Mathlib.Data.Nat.Choose.Sum
 
 /-!
-# Step 5d: the limit integral `limInt m = m! · 2 · C (m+2)`
+# The limit integral `limInt m = m! · 2 · C (m+2)`
 
-Step 5d of `doc/kholes/kholes.md`. The limit integral
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`. The limit integral
 `limInt m = ∫_{limSet m} exp(-area conv(baseCfg z)) dz` splits into upper and lower caps:
 
 * `limInt_eq_sum`: `limInt m = Σ_j choose(m, j) · upperInt j · upperInt (m - j)`;
@@ -49,10 +49,8 @@ namespace KHoles
 private noncomputable def expW {m : ℕ} (z : Fin m → ℝ × ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (-(hullArea (baseCfg z)).toReal))
 
-private lemma measurable_expW (m : ℕ) :
-    Measurable (expW : (Fin m → ℝ × ℝ) → ℝ≥0∞) :=
-  ENNReal.measurable_ofReal.comp
-    (Real.continuous_exp.measurable.comp (measurable_hullArea_baseCfg m).ennreal_toReal.neg)
+private lemma measurable_expW (m : ℕ) : Measurable (expW : (Fin m → ℝ × ℝ) → ℝ≥0∞) :=
+  measurable_expHull m
 
 /-- Sign pattern: the points indexed by `M` are above the base, the others below. -/
 private def sgnPat {m : ℕ} (M : Finset (Fin m)) : Set (Fin m → ℝ × ℝ) :=
@@ -94,9 +92,7 @@ private lemma limInt_eq_sum_pat (m : ℕ) :
   have hterm : ∀ M, (limSet m ∩ sgnPat M).indicator expW z =
       if M = M0 then (limSet m).indicator expW z else 0 := by
     intro M
-    by_cases h : M = M0
-    · simp [indicator, mem_inter_iff, hM, h]
-    · simp [indicator, mem_inter_iff, hM, h]
+    by_cases h : M = M0 <;> simp [indicator, mem_inter_iff, hM, h]
   simp_rw [hterm]
   rw [Finset.sum_ite_eq' Finset.univ M0, if_pos (Finset.mem_univ _)]
   rfl
@@ -137,52 +133,33 @@ private lemma indicator_pat_eq {m na nb : ℕ} (M : Finset (Fin m))
   have hci_l :
       ConvexIndependent ℝ (baseCfg (vscale (-1) l)) ↔ ConvexIndependent ℝ (baseCfg l) :=
     convexIndependent_baseCfg_vscale (by norm_num) l
-  by_cases hP : (∀ i, 0 < (u i).2) ∧ (∀ i, (l i).2 < 0)
-  · by_cases hX : (∀ i, 0 < (u i).1 ∧ (u i).1 < 1) ∧ (∀ i, 0 < (l i).1 ∧ (l i).1 < 1)
-    · have hu : ∀ i, 0 < (u i).1 ∧ (u i).1 < 1 ∧ 0 < (u i).2 :=
-        fun i => ⟨(hX.1 i).1, (hX.1 i).2, hP.1 i⟩
-      have hl : ∀ i, 0 < (l i).1 ∧ (l i).1 < 1 ∧ (l i).2 < 0 :=
-        fun i => ⟨(hX.2 i).1, (hX.2 i).2, hP.2 i⟩
-      have hci := convexIndependent_baseCfg_split z u l hm hz hu hl
-      by_cases hc : ConvexIndependent ℝ (baseCfg u) ∧ ConvexIndependent ℝ (baseCfg l)
-      · have hzm : z ∈ limSet m ∩ sgnPat M := ⟨⟨hci.2 hc, hx.2 hX⟩, hpat.2 hP⟩
-        have hum : u ∈ upperSet na := ⟨hc.1, hu⟩
-        have hlm : vscale (-1) l ∈ upperSet nb :=
-          ⟨hci_l.2 hc.2, fun i => ⟨(hl i).1, (hl i).2.1, by simpa using (hl i).2.2⟩⟩
-        rw [indicator_of_mem hzm, indicator_of_mem hum, indicator_of_mem hlm, expW, expW, expW,
-          hullArea_baseCfg_split z u l hz hu hl, hullArea_baseCfg_vscale]
-        rw [ENNReal.toReal_add (hullArea_lt_top _).ne (hullArea_lt_top _).ne]
-        simp only [abs_neg, abs_one, ENNReal.ofReal_one, one_mul, neg_add, Real.exp_add]
-        rw [ENNReal.ofReal_mul (Real.exp_pos _).le]
-      · have hzm : z ∉ limSet m ∩ sgnPat M := fun h => hc (hci.1 h.1.1)
-        rw [indicator_of_notMem hzm]
-        by_cases hcu : ConvexIndependent ℝ (baseCfg u)
-        · have hlm : vscale (-1) l ∉ upperSet nb := fun h => hc ⟨hcu, hci_l.1 h.1⟩
-          rw [indicator_of_notMem hlm, mul_zero]
-        · have hum : u ∉ upperSet na := fun h => hcu h.1
-          rw [indicator_of_notMem hum, zero_mul]
-    · have hzm : z ∉ limSet m ∩ sgnPat M := fun h => hX (hx.1 h.1.2)
-      rw [indicator_of_notMem hzm]
-      by_cases hXu : ∀ i, 0 < (u i).1 ∧ (u i).1 < 1
-      · have hlm : vscale (-1) l ∉ upperSet nb := fun h =>
-          hX ⟨hXu, fun i => ⟨(h.2 i).1, by simpa using (h.2 i).2.1⟩⟩
-        rw [indicator_of_notMem hlm, mul_zero]
-      · have hum : u ∉ upperSet na := fun h => hXu fun i => ⟨(h.2 i).1, (h.2 i).2.1⟩
-        rw [indicator_of_notMem hum, zero_mul]
-  · have hzm : z ∉ limSet m ∩ sgnPat M := fun h => hP (hpat.1 h.2)
-    rw [indicator_of_notMem hzm]
-    by_cases hPu : ∀ i, 0 < (u i).2
-    · have hlm : vscale (-1) l ∉ upperSet nb := fun h =>
-        hP ⟨hPu, fun i => by simpa using (h.2 i).2.2⟩
-      rw [indicator_of_notMem hlm, mul_zero]
-    · have hum : u ∉ upperSet na := fun h => hPu fun i => (h.2 i).2.2
-      rw [indicator_of_notMem hum, zero_mul]
-
-
-private lemma measurable_vscale (k : ℕ) (s : ℝ) :
-    Measurable (vscale s : (Fin k → ℝ × ℝ) → Fin k → ℝ × ℝ) :=
-  measurable_pi_lambda _ fun i =>
-    (measurable_pi_apply i).fst.prodMk (measurable_const.mul (measurable_pi_apply i).snd)
+  have key : ((∀ i, 0 < (u i).1 ∧ (u i).1 < 1 ∧ 0 < (u i).2) ∧
+      ∀ i, 0 < (l i).1 ∧ (l i).1 < 1 ∧ (l i).2 < 0) ↔
+      (∀ i, 0 < (z i).1 ∧ (z i).1 < 1) ∧ z ∈ sgnPat M := by
+    rw [hx, hpat]
+    simp only [forall_and]
+    tauto
+  have hmem : z ∈ limSet m ∩ sgnPat M ↔ u ∈ upperSet na ∧ vscale (-1) l ∈ upperSet nb := by
+    constructor
+    · rintro ⟨⟨hc, hX⟩, hP⟩
+      obtain ⟨hu, hl⟩ := key.2 ⟨hX, hP⟩
+      have hc' := (convexIndependent_baseCfg_split z u l hm hz hu hl).1 hc
+      exact ⟨⟨hc'.1, hu⟩, hci_l.2 hc'.2, fun i => by simpa using hl i⟩
+    · rintro ⟨⟨hcu, hu⟩, hcl, hl⟩
+      have hl' : ∀ i, 0 < (l i).1 ∧ (l i).1 < 1 ∧ (l i).2 < 0 := fun i => by simpa using hl i
+      obtain ⟨hX, hP⟩ := key.1 ⟨hu, hl'⟩
+      exact ⟨⟨(convexIndependent_baseCfg_split z u l hm hz hu hl').2 ⟨hcu, hci_l.1 hcl⟩, hX⟩, hP⟩
+  by_cases h : u ∈ upperSet na ∧ vscale (-1) l ∈ upperSet nb
+  · have hl : ∀ i, 0 < (l i).1 ∧ (l i).1 < 1 ∧ (l i).2 < 0 := fun i => by simpa using h.2.2 i
+    rw [indicator_of_mem (hmem.2 h), indicator_of_mem h.1, indicator_of_mem h.2, expW, expW, expW,
+      hullArea_baseCfg_split z u l hz h.1.2 hl, hullArea_baseCfg_vscale,
+      ENNReal.toReal_add (hullArea_lt_top _).ne (hullArea_lt_top _).ne]
+    simp only [abs_neg, abs_one, ENNReal.ofReal_one, one_mul, neg_add, Real.exp_add]
+    rw [ENNReal.ofReal_mul (Real.exp_pos _).le]
+  · rw [indicator_of_notMem (mt hmem.1 h)]
+    by_cases hu : u ∈ upperSet na
+    · rw [indicator_of_notMem fun hl => h ⟨hu, hl⟩, mul_zero]
+    · rw [indicator_of_notMem hu, zero_mul]
 
 private lemma lintegral_pat {m na nb : ℕ} (M : Finset (Fin m)) (e : Fin na ⊕ Fin nb ≃ Fin m)
     (heu : ∀ i, e (.inl i) ∈ M) (hel : ∀ i, e (.inr i) ∉ M) :
@@ -194,11 +171,9 @@ private lemma lintegral_pat {m na nb : ℕ} (M : Finset (Fin m)) (e : Fin na ⊕
     (measurePreserving_sumPiEquivProdPi_symm
       (fun _ : Fin na ⊕ Fin nb => (volume : Measure (ℝ × ℝ)))).trans
       (measurePreserving_piCongrLeft (fun _ : Fin m => (volume : Measure (ℝ × ℝ))) e)
-  have hΦu : ∀ p i, Φ p (e (.inl i)) = p.1 i := by
-    intro p i
+  have hΦu : ∀ p i, Φ p (e (.inl i)) = p.1 i := fun p i => by
     simp [Φ, MeasurableEquiv.piCongrLeft_apply_apply, MeasurableEquiv.coe_sumPiEquivProdPi_symm]
-  have hΦl : ∀ p i, Φ p (e (.inr i)) = p.2 i := by
-    intro p i
+  have hΦl : ∀ p i, Φ p (e (.inr i)) = p.2 i := fun p i => by
     simp [Φ, MeasurableEquiv.piCongrLeft_apply_apply, MeasurableEquiv.coe_sumPiEquivProdPi_symm]
   rw [← hΦ.lintegral_comp_emb Φ.measurableEmbedding]
   simp_rw [fun p => indicator_pat_eq M e heu hel (Φ p) p.1 p.2 (hΦu p) (hΦl p)]
@@ -207,7 +182,7 @@ private lemma lintegral_pat {m na nb : ℕ} (M : Finset (Fin m)) (e : Fin na ⊕
     fun k => (measurable_expW k).indicator (measurableSet_upperSet k)
   rw [lintegral_prod_mul (f := (upperSet na).indicator expW)
     (g := fun l => (upperSet nb).indicator expW (vscale (-1) l)) (hmeas na).aemeasurable
-    ((hmeas nb).comp (measurable_vscale nb (-1))).aemeasurable,
+    ((hmeas nb).comp (by unfold vscale; fun_prop)).aemeasurable,
     lintegral_comp_vscale nb (by norm_num : (-1 : ℝ) ≠ 0) ((upperSet nb).indicator expW)]
   simp only [inv_neg, inv_one, abs_neg, abs_one, ENNReal.ofReal_one, one_pow, one_mul]
   rw [lintegral_indicator (measurableSet_upperSet na),

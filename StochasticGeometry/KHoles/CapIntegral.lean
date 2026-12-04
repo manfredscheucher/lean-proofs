@@ -5,7 +5,8 @@ Authors: Manfred Scheucher
 -/
 /-
 The cap-number integral as an iterated integral over the simplex
-(Proposition 3.3 of the (unpublished) draft on the closed form).
+(the formula for `a_m` in the cone lemma of the follow-up paper on holes in random point sets
+(in preparation), Section "Integrating out the heights").
 
 For fixed abscissae `0 < x 0 < … < x n < 1` (`m = n + 1` points), the cone lemma
 (`lintegral_cone_matrix`) together with the cone geometry (`admissible_eq_image`,
@@ -18,8 +19,8 @@ Integrating this over the open simplex of abscissae gives
 
   a_m = 2^m ∫_{simplex} ∏ gaps / ∏ i, x i (1 - x i) dx,
 
-which is Proposition 3.3 (the identification of the limit with these cap integrals is done in
-`UpperCap.lean` and `LimitIntegral.lean`).
+which is the formula for `a_m` in the cone lemma (the identification of the limit with these cap
+integrals is done in `UpperCap.lean` and `LimitIntegral.lean`).
 -/
 import KHoles.Determinant
 import KHoles.ConeGeometry
@@ -34,7 +35,7 @@ variable {n : ℕ}
 /-- **Inner integral (pointwise in `x`).** For `0 < x 0 < … < x n < 1`, the integral of
 `exp (-area)` over the strictly concave chains with abscissae `x` equals
 `2 ^ (n+1) * (product of the n + 2 gaps) / ∏ i, x i * (1 - x i)`.
-Cone lemma plus Lemma 3.2 (determinant of the normalised bridge covariance). -/
+Cone lemma plus the determinant of the normalised bridge covariance (`Determinant.lean`). -/
 theorem lintegral_admissible (x : Fin (n + 1) → ℝ) (hx : StrictMono x) (h0 : 0 < x 0)
     (h1 : x (Fin.last n) < 1) :
     ∫⁻ Y in Admissible x, ENNReal.ofReal (Real.exp (-areaUnder x Y)) =
@@ -63,7 +64,7 @@ reduction, see `UpperCap.lean`). -/
 noncomputable def capIntegral (n : ℕ) : ENNReal :=
   ∫⁻ x in simplexFin n, ∫⁻ Y in Admissible x, ENNReal.ofReal (Real.exp (-areaUnder x Y))
 
-/-- The integrand of Proposition 3.3:
+/-- The integrand of the formula for `a_m`:
 `2 ^ (n+1) * (product of the n + 2 gaps) / ∏ i, x i * (1 - x i)`. -/
 noncomputable def gapIntegrand (x : Fin (n + 1) → ℝ) : ℝ :=
   2 ^ (n + 1) * (x 0 * (∏ i : Fin n, (x i.succ - x i.castSucc)) * (1 - x (Fin.last n))) /
@@ -82,7 +83,7 @@ theorem measurableSet_simplexFin (n : ℕ) : MeasurableSet (simplexFin n) := by
   · exact measurableSet_lt measurable_const (measurable_pi_apply _)
   · exact measurableSet_lt (measurable_pi_apply _) measurable_const
 
-/-- **Proposition 3.3 (integral form).** The cap-number integral equals
+/-- **Formula for `a_m` (integral form).** The cap-number integral equals
 `∫_{simplex} 2 ^ (n+1) * ∏ gaps / ∏ i, x i * (1 - x i)`, i.e.
 `a_m = 2^m ∫_{simplex} ∏ gaps / ∏ x_i (1 - x_i)` with `m = n + 1`, modulo the Poisson
 reduction. -/

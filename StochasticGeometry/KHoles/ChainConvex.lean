@@ -8,7 +8,7 @@ import KHoles.ChainSlopes
 /-!
 # Convex position of padded chains
 
-Step 5b of `doc/kholes/kholes.md` (second part). For sorted abscissae
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`. For sorted abscissae
 `0 < x 0 < … < x n < 1` and positive heights `Y`, the configuration
 `baseCfg (zip2 x Y) = (0,0), (1,0), (x 0, Y 0), …, (x n, Y n)` is in convex position iff the
 chain `P_0 = (0,0), P_1, …, P_{n+1}, P_{n+2} = (1,0)` (`P_j = (xpad x j, ypad Y j)`) is
@@ -30,16 +30,13 @@ namespace KHoles
 
 /-- An open half-plane `{p | a p.1 + b p.2 + c < 0}` is convex. -/
 private lemma convex_affHalf (a b c : ℝ) : Convex ℝ {p : ℝ × ℝ | a * p.1 + b * p.2 + c < 0} := by
-  intro p hp q hq s t hs ht hst
-  simp only [mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
-    smul_eq_mul] at hp hq ⊢
-  have e : a * (s * p.1 + t * q.1) + b * (s * p.2 + t * q.2) + c =
-      s * (a * p.1 + b * p.2 + c) + t * (a * q.1 + b * q.2 + c) := by
-    linear_combination (-c) * hst
+  have e : {p : ℝ × ℝ | a * p.1 + b * p.2 + c < 0} = {p | a * p.1 + b * p.2 < -c} := by
+    ext p
+    simp only [mem_ofPred_eq]
+    constructor <;> intro h <;> linarith
   rw [e]
-  rcases hs.lt_or_eq with hs | rfl
-  · nlinarith [mul_neg_of_pos_of_neg hs hp, mul_nonpos_of_nonneg_of_nonpos ht hq.le]
-  · simp only [zero_add] at hst; subst hst; simpa using hq
+  exact convex_halfSpace_lt ⟨fun p q => by simp only [Prod.fst_add, Prod.snd_add]; ring,
+    fun r p => by simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring⟩ (-c)
 
 /-- Convex independence from strict separating affine functionals. -/
 private lemma convexIndependent_of_separating {ι : Type*} (q : ι → ℝ × ℝ)

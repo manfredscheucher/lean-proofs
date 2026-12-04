@@ -21,20 +21,20 @@ open MeasureTheory Set
 
 namespace KHoles
 
+private lemma orthant_eq_pi (m : ℕ) :
+    {l : Fin m → ℝ | ∀ i, 0 < l i} = Set.univ.pi (fun _ => Set.Ioi (0 : ℝ)) := by
+  ext l; simp
+
 /-- The open positive orthant of `ℝ^m` is measurable. -/
 theorem measurableSet_orthant (m : ℕ) :
     MeasurableSet {l : Fin m → ℝ | ∀ i, 0 < l i} := by
-  have : {l : Fin m → ℝ | ∀ i, 0 < l i} = Set.univ.pi (fun _ => Set.Ioi (0 : ℝ)) := by
-    ext l; simp
-  rw [this]
+  rw [orthant_eq_pi]
   exact MeasurableSet.univ_pi (fun _ => measurableSet_Ioi)
 
 /-- The orthant integral: `∫_{l > 0} exp (-(∑ l_i) / 2) dl = 2 ^ m`. -/
 theorem lintegral_orthant_exp (m : ℕ) :
     ∫⁻ l in {l : Fin m → ℝ | ∀ i, 0 < l i}, ENNReal.ofReal (Real.exp (-(∑ i, l i) / 2))
       = ENNReal.ofReal (2 ^ m) := by
-  have hset : {l : Fin m → ℝ | ∀ i, 0 < l i} = Set.univ.pi (fun _ => Set.Ioi (0 : ℝ)) := by
-    ext l; simp
   have hfun : ∀ l : Fin m → ℝ,
       Real.exp (-(∑ i, l i) / 2) = ∏ i, Real.exp (-1 / 2 * l i) := by
     intro l
@@ -47,7 +47,7 @@ theorem lintegral_orthant_exp (m : ℕ) :
   have hint : ∀ _ : Fin m,
       Integrable (fun t : ℝ => Real.exp (-1 / 2 * t)) (volume.restrict (Set.Ioi 0)) :=
     fun _ => integrableOn_exp_mul_Ioi (by norm_num) 0
-  rw [hset, volume_pi, Measure.restrict_pi_pi]
+  rw [orthant_eq_pi, volume_pi, Measure.restrict_pi_pi]
   simp_rw [hfun]
   rw [← ofReal_integral_eq_lintegral_ofReal
       (Integrable.fintype_prod (f := fun _ t => Real.exp (-1 / 2 * t)) hint)

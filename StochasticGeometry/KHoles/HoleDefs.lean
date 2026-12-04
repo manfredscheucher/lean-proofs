@@ -9,11 +9,11 @@ import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
-# Stage 4 shared definitions: k-holes of uniform random points
+# Shared definitions: k-holes of uniform random points
 
-Shared definitions for the formalisation of Theorem 7 of arXiv:2111.12533 (Theorem 2.1 of the draft)
+Shared definitions for the formalisation of Theorem 7 of BSV23 (arXiv:2111.12533)
 (`lim n^{-2} E[#k-holes] = C k`), see `doc/kholes/kholes.md`. This file contains only
-definitions and trivial lemmas, so that the stage-4 files can be written in parallel.
+definitions and trivial lemmas.
 
 The plane is `ℝ × ℝ` with `volume` (product Lebesgue measure, an additive Haar measure).
 `n` points are i.i.d. uniform in `K` (`volume K = 1`), i.e. distributed by `ptLaw K n`.
@@ -23,16 +23,16 @@ The plane is `ℝ × ℝ` with `volume` (product Lebesgue measure, an additive H
 * `hullArea q`: area of the convex hull of a finite family of points; `ciSet ι`: convex
   independent families.
 * `emptyProb K k N = ∫_{K^k} 1[q convex independent] (1 - area conv q)^N`: probability that
-  `k` given points form a hole among `k + N` points (Step 2 of the plan).
+  `k` given points form a hole among `k + N` points.
 * `sqDist c a b = (a.1-b.1)^2 + c (a.2-b.2)^2`; `IsDiamLE`, `IsDiamLT`: weak and strict
-  diameter pair; `diamProb K m D N`: `emptyProb` restricted to the event `D` (Step 3).
+  diameter pair; `diamProb K m D N`: `emptyProb` restricted to the event `D`.
 * `cons2 p₁ p₂ r = (p₁, p₂, r 0, …)`, `baseCfg z = cons2 (0,0) (1,0) z`, `vscale s z`,
   `zip2 x Y`.
-* `pairMap p₁ p₂ ε w = p₁ + w.1 (p₂-p₁) + ε w.2 (p₂-p₁)^⊥` (Step 4 change of variables),
+* `pairMap p₁ p₂ ε w = p₁ + w.1 (p₂-p₁) + ε w.2 (p₂-p₁)^⊥` (per-pair change of variables),
   `pairEps p₁ p₂ n = 1 / (n |p₂-p₁|^2)`, `pairSection` (inner integral in the original
   coordinates), `scaledIntegrand` (its integrand in the scaled coordinates).
-* `limSet m`, `limInt m` (the limit integral `J` of Step 4); `upperSet m`, `upperInt m`
-  (labelled upper caps, Step 5).
+* `limSet m`, `limInt m` (the limit integral `J`); `upperSet m`, `upperInt m`
+  (labelled upper caps).
 -/
 
 open MeasureTheory Set
@@ -77,7 +77,7 @@ def ciSet (ι : Type*) : Set (ι → ℝ × ℝ) :=
   {q | ConvexIndependent ℝ q}
 
 /-- `∫_{K^k} 1[q convex independent] (1 - area conv q)^N dq`: the probability that `k` given
-points of a sample of `k + N` uniform points form a `k`-hole (Step 2 of the plan). -/
+points of a sample of `k + N` uniform points form a `k`-hole. -/
 noncomputable def emptyProb (K : Set (ℝ × ℝ)) (k N : ℕ) : ℝ≥0∞ :=
   ∫⁻ q, (ciSet (Fin k)).indicator (fun q => (1 - hullArea q) ^ N) q ∂ptLaw K k
 
@@ -122,7 +122,7 @@ def vscale {m : ℕ} (s : ℝ) (z : Fin m → ℝ × ℝ) : Fin m → ℝ × ℝ
 def zip2 {m : ℕ} (x Y : Fin m → ℝ) : Fin m → ℝ × ℝ :=
   fun i => (x i, Y i)
 
-/-! ### The per-pair change of variables (Steps 3 and 4) -/
+/-! ### The per-pair change of variables -/
 
 /-- Rotation by `+90°`: `perp (a, b) = (-b, a)`. -/
 def perp (u : ℝ × ℝ) : ℝ × ℝ :=
@@ -141,7 +141,7 @@ noncomputable def pairLin (p₁ p₂ : ℝ × ℝ) (ε : ℝ) : (ℝ × ℝ) →
 noncomputable def vscaleLin (s : ℝ) : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) :=
   LinearMap.prodMap LinearMap.id (s • LinearMap.id)
 
-/-- The vertical scale of Step 4: `1 / (n * |p₂ - p₁|^2)`. -/
+/-- The vertical scale of the per-pair change of variables: `1 / (n * |p₂ - p₁|^2)`. -/
 noncomputable def pairEps (p₁ p₂ : ℝ × ℝ) (n : ℕ) : ℝ :=
   1 / (n * sqDist 1 p₁ p₂)
 
@@ -164,7 +164,7 @@ noncomputable def scaledIntegrand (K : Set (ℝ × ℝ)) {m : ℕ}
 
 /-! ### The limit integral and the cap integrals -/
 
-/-- Event `C₁` of the plan: `(0,0), (1,0), z i` in convex position and `0 < (z i).1 < 1`. -/
+/-- The limit event: `(0,0), (1,0), z i` in convex position and `0 < (z i).1 < 1`. -/
 def limSet (m : ℕ) : Set (Fin m → ℝ × ℝ) :=
   {z | ConvexIndependent ℝ (baseCfg z) ∧ ∀ i, 0 < (z i).1 ∧ (z i).1 < 1}
 
@@ -176,7 +176,7 @@ noncomputable def limInt (m : ℕ) : ℝ≥0∞ :=
 def upperSet (m : ℕ) : Set (Fin m → ℝ × ℝ) :=
   {w | ConvexIndependent ℝ (baseCfg w) ∧ ∀ i, 0 < (w i).1 ∧ (w i).1 < 1 ∧ 0 < (w i).2}
 
-/-- The labelled upper-cap integral (`m! a_m` by Step 5). -/
+/-- The labelled upper-cap integral (equal to `m! a_m`, see `UpperCap`). -/
 noncomputable def upperInt (m : ℕ) : ℝ≥0∞ :=
   ∫⁻ w in upperSet m, ENNReal.ofReal (Real.exp (-(hullArea (baseCfg w)).toReal))
 
@@ -235,18 +235,16 @@ lemma pairMap_eq_add_pairLin (p₁ p₂ : ℝ × ℝ) (ε : ℝ) (w : ℝ × ℝ
 lemma vscaleLin_apply (s : ℝ) (w : ℝ × ℝ) : vscaleLin s w = (w.1, s * w.2) := by
   simp [vscaleLin]
 
-lemma vscale_eq (s : ℝ) {m : ℕ} (z : Fin m → ℝ × ℝ) : vscale s z = fun i => vscaleLin s (z i) := by
-  funext i
-  rw [vscaleLin_apply]
-  rfl
+theorem det_vscaleLin (s : ℝ) : LinearMap.det (vscaleLin s) = s := by
+  simp [vscaleLin, LinearMap.det_prodMap]
+
+lemma vscale_eq (s : ℝ) {m : ℕ} (z : Fin m → ℝ × ℝ) : vscale s z = fun i => vscaleLin s (z i) :=
+  funext fun i => (vscaleLin_apply s (z i)).symm
 
 @[simp] lemma zip2_apply {m : ℕ} (x Y : Fin m → ℝ) (i : Fin m) : zip2 x Y i = (x i, Y i) := rfl
 
 @[simp] lemma vscale_apply {m : ℕ} (s : ℝ) (z : Fin m → ℝ × ℝ) (i : Fin m) :
     vscale s z i = ((z i).1, s * (z i).2) := rfl
-
-example (ι : Type*) [Fintype ι] : Measure.IsAddHaarMeasure (volume : Measure (ι → ℝ × ℝ)) :=
-  inferInstance
 
 lemma ptLaw_def (K : Set (ℝ × ℝ)) (n : ℕ) :
     ptLaw K n = Measure.pi fun _ => volume.restrict K := rfl

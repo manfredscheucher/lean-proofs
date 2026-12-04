@@ -24,8 +24,7 @@ theorem simplexFin_eq_simplex (n : ℕ) : simplexFin n = simplex (n + 1) 1 := by
   simp only [simplexFin, simplex, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hx, h0, h1⟩
-    exact ⟨hx, fun i => h0.trans_le (hx.monotone (Fin.zero_le i)),
-      fun i => (hx.monotone (Fin.le_last i)).trans_lt h1⟩
+    exact ⟨hx, x_pos hx h0, x_lt_one hx h1⟩
   · rintro ⟨hx, h0, h1⟩
     exact ⟨hx, h0 0, h1 _⟩
 

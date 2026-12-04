@@ -9,17 +9,16 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 /-!
-# Elementary limits and diameter inequalities (stage 4)
+# Elementary limits and diameter inequalities
 
-Auxiliary real-analysis facts and elementary properties of diameter pairs used in Steps 3,
-4 and 6 of `doc/kholes/kholes.md`:
+Auxiliary real-analysis facts and elementary properties of diameter pairs used in the proof of
+Theorem 7 of BSV23 (see `doc/kholes/kholes.md`):
 
 * `tendsto_one_sub_div_pow`: `(1 - B/n)^(n-k) → exp(-B)` in `ℝ≥0∞` (`B ≠ ⊤`);
 * `one_sub_div_pow_le`: the uniform bound `(1 - B/n)^(n-k) ≤ exp(-B/2)` for `2k ≤ n`;
 * `tendsto_choose_div_pow`: `choose n k / n^k → 1/k!`;
 * `IsDiamLT.isDiamLE`, `fst_mem_Icc_of_isDiamLE`, `eventually_isDiamLT`,
-  `isDiamLE_iff_of_sqDist`, `isDiamLT_iff_of_sqDist`: diameter pairs;
-* `tendsto_pairEps_sq`: `pairEps p₁ p₂ n ^ 2 → 0`.
+  `isDiamLE_iff_of_sqDist`, `isDiamLT_iff_of_sqDist`: diameter pairs.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -88,18 +87,13 @@ theorem one_sub_div_pow_le (B : ℝ≥0∞) {n k : ℕ} (hn0 : 0 < n) (hn : 2 * 
     _ = ENNReal.ofReal (Real.exp ((n - k : ℕ) * (-b / n))) := by
         rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, Real.exp_nat_mul]
     _ ≤ ENNReal.ofReal (Real.exp (-b / 2)) := by
-        apply ENNReal.ofReal_le_ofReal
-        apply Real.exp_le_exp.2
+        gcongr
         have hc : (n : ℝ) ≤ 2 * ((n - k : ℕ) : ℝ) := by
           rw [Nat.cast_sub (by omega)]
           have : (2 * k : ℝ) ≤ n := by exact_mod_cast hn
           linarith
-        have hkey : b / 2 ≤ ((n - k : ℕ) : ℝ) * b / n := by
-          rw [le_div_iff₀ hnr]
-          nlinarith
-        have : ((n - k : ℕ) : ℝ) * (-b / n) = -(((n - k : ℕ) : ℝ) * b / n) := by ring
-        rw [this, neg_div]
-        linarith
+        rw [mul_div_assoc', div_le_div_iff₀ hnr two_pos]
+        nlinarith
 
 theorem tendsto_choose_div_pow (k : ℕ) :
     Tendsto (fun n : ℕ => (n.choose k : ℝ) / (n : ℝ) ^ k) atTop
@@ -116,7 +110,7 @@ theorem tendsto_choose_div_pow (k : ℕ) :
 /-! ### Diameter pairs -/
 
 theorem IsDiamLT.isDiamLE {k : ℕ} {c : ℝ} (hc : 0 ≤ c) {q : Fin k → ℝ × ℝ} {i j : Fin k}
-    (_hij : i ≠ j) (h : IsDiamLT c q i j) : IsDiamLE c q i j := by
+    (h : IsDiamLT c q i j) : IsDiamLE c q i j := by
   intro a b
   by_cases hab : a = b
   · subst hab
@@ -191,16 +185,5 @@ theorem isDiamLT_iff_of_sqDist {k : ℕ} {c c' s : ℝ} (hs : 0 < s) {q q' : Fin
     (h : ∀ a b, sqDist c (q a) (q b) = s * sqDist c' (q' a) (q' b)) (i j : Fin k) :
     IsDiamLT c q i j ↔ IsDiamLT c' q' i j := by
   simp only [IsDiamLT, h, mul_lt_mul_iff_right₀ hs]
-
-theorem tendsto_pairEps_sq (p₁ p₂ : ℝ × ℝ) :
-    Tendsto (fun n : ℕ => pairEps p₁ p₂ n ^ 2) atTop (𝓝 0) := by
-  have h : Tendsto (fun n : ℕ => (sqDist 1 p₁ p₂)⁻¹ * ((n : ℝ))⁻¹) atTop
-      (𝓝 ((sqDist 1 p₁ p₂)⁻¹ * 0)) :=
-    tendsto_const_nhds.mul (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ))
-  rw [mul_zero] at h
-  have h2 := h.pow 2
-  rw [zero_pow two_ne_zero] at h2
-  refine h2.congr fun n => ?_
-  rw [pairEps, one_div, mul_inv, mul_comm]
 
 end KHoles

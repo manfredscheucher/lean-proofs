@@ -11,9 +11,9 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Data.Real.Basic
 
 /-!
-# Shared definitions for stage 3 (closed form of `a m` from the simplex integral)
+# Shared definitions for the closed form of `a m` from the simplex integral
 
-Definitions of §2.1 of `doc/kholes/kholes.md`, used by all stage-3 files:
+Definitions used by the files on the closed form of the cap numbers:
 the open ordered simplex, the cap density and the simplex integral `capInt`, the Volterra
 iteration `F`, the polynomials `P_n(s) = ∏_{i<n} (s + i(i+1))` with coefficients `pc`,
 the series coefficients `fc`, the Catalan power coefficients `kappa` and the analytic
@@ -41,7 +41,7 @@ noncomputable def capDensity (m : ℕ) (y : ℝ) (x : Fin m → ℝ) : ℝ :=
 noncomputable def capIntY (m : ℕ) (y : ℝ) : ℝ≥0∞ :=
   ∫⁻ x in simplex m y, ENNReal.ofReal (capDensity m y x)
 
-/-- The simplex integral of Proposition `prop:am` (without the factor `2^m`). -/
+/-- The simplex integral of the cone lemma (without the factor `2^m`). -/
 noncomputable def capInt (m : ℕ) : ℝ≥0∞ := capIntY m 1
 
 /-- Volterra iteration `F_0 y = y`, `F_{j+1} y = ∫_0^y F_j t (y-t)/(t(1-t)) dt`. -/
@@ -85,8 +85,6 @@ theorem xbar_of_ge {m : ℕ} (y : ℝ) (x : Fin m → ℝ) {k : ℕ} (hk : m ≤
     xbar m y x (k + 1) = y := by
   simp [xbar, not_lt.mpr hk]
 
-theorem capInt_def (m : ℕ) : capInt m = capIntY m 1 := rfl
-
 theorem capIntY_def (m : ℕ) (y : ℝ) :
     capIntY m y = ∫⁻ x in simplex m y, ENNReal.ofReal (capDensity m y x) := rfl
 
@@ -107,8 +105,6 @@ theorem capPoly_succ (n : ℕ) (s : ℝ) :
 
 @[simp] theorem pc_zero (j : ℕ) : pc 0 j = if j = 0 then 1 else 0 := by rw [pc]
 
-@[simp] theorem pc_zero_zero : pc 0 0 = 1 := by simp
-
 @[simp] theorem pc_succ_zero (n : ℕ) : pc (n + 1) 0 = n * (n + 1) * pc n 0 := by rw [pc]
 
 @[simp] theorem pc_succ_succ (n j : ℕ) :
@@ -118,7 +114,5 @@ theorem fc_def (j n : ℕ) : fc j n = pc n j / ((n + 1).factorial * n.factorial)
 
 theorem kappa_def (r n : ℕ) :
     kappa r n = PowerSeries.coeff n ((PowerSeries.X * PowerSeries.catalanSeries) ^ r) := rfl
-
-theorem alphaFn_def (s : ℝ) : alphaFn s = ∑' n, (kappa 1 n : ℝ) * s ^ n := rfl
 
 end KHoles

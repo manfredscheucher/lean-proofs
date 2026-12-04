@@ -7,12 +7,11 @@ import KHoles.HullMeasurable
 import KHoles.ConvexInvariance
 
 /-!
-# Steps 1+2: the expected number of `k`-holes as `choose n k * emptyProb`
+# The expected number of `k`-holes as `choose n k * emptyProb`
 
-Step 1+2 of `doc/kholes/kholes.md`. For `n` i.i.d. uniform points in a convex measurable
-set `K` with `volume K = 1` (law `ptLaw K n`):
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`. For `n` i.i.d. uniform
+points in a convex measurable set `K` with `volume K = 1` (law `ptLaw K n`):
 
-* `isProbabilityMeasure_ptLaw`: `ptLaw K n` is a probability measure;
 * `measurableSet_isHole`: `{p | IsHole k p T}` is measurable;
 * `ptLaw_isHole`: for `#T = k`, `P(T is a k-hole) = emptyProb K k (n - k)`;
 * `EH_eq_choose_mul`: `EH K n k = n.choose k * emptyProb K k (n - k)`.
@@ -33,12 +32,6 @@ namespace KHoles
 lemma isProbabilityMeasure_restrict_of_volume_eq_one {K : Set (ℝ × ℝ)} (hK1 : volume K = 1) :
     IsProbabilityMeasure (volume.restrict K) :=
   ⟨by rw [Measure.restrict_apply_univ, hK1]⟩
-
-theorem isProbabilityMeasure_ptLaw {K : Set (ℝ × ℝ)} (hK1 : volume K = 1) (n : ℕ) :
-    IsProbabilityMeasure (ptLaw K n) := by
-  have := isProbabilityMeasure_restrict_of_volume_eq_one hK1
-  rw [ptLaw_def]
-  infer_instance
 
 theorem measurableSet_isHole {n : ℕ} (k : ℕ) (T : Finset (Fin n)) :
     MeasurableSet {p : Fin n → ℝ × ℝ | IsHole k p T} := by

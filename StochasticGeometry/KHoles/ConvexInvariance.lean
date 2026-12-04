@@ -11,8 +11,8 @@ import Mathlib.GroupTheory.Perm.Fin
 /-!
 # Invariance of convex independence and hull area
 
-Step 1 support of `doc/kholes/kholes.md` (wave 1, §3.1 `ConvexInvariance.lean`):
-convex independence (`ConvexIndependent ℝ`) and the hull area `hullArea` of a finite family of
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`.
+Convex independence (`ConvexIndependent ℝ`) and the hull area `hullArea` of a finite family of
 points are invariant under reindexing by an equivalence, and behave as expected under
 injective affine maps `x ↦ c + L x` (convex independence is preserved, the area is multiplied
 by `|det L|`). Specialisations to the base configuration `baseCfg z = ((0,0), (1,0), z …)`:
@@ -29,8 +29,7 @@ namespace KHoles
 theorem convexIndependent_comp_equiv_iff {ι ι' : Type*} (e : ι' ≃ ι) (q : ι → ℝ × ℝ) :
     ConvexIndependent ℝ (q ∘ e) ↔ ConvexIndependent ℝ q := by
   refine ⟨fun h => ?_, fun h => h.comp_embedding e.toEmbedding⟩
-  have := h.comp_embedding e.symm.toEmbedding
-  convert this using 1
+  convert h.comp_embedding e.symm.toEmbedding using 1
   funext i
   simp
 
@@ -38,24 +37,12 @@ theorem hullArea_comp_equiv {ι ι' : Type*} (e : ι' ≃ ι) (q : ι → ℝ ×
     hullArea (q ∘ e) = hullArea q := by
   simp only [hullArea, EquivLike.range_comp]
 
-theorem convexIndependent_iff_set {ι : Type*} (q : ι → ℝ × ℝ) :
-    ConvexIndependent ℝ q ↔
-      Function.Injective q ∧ ∀ x ∈ range q, x ∉ convexHull ℝ (range q \ {x}) := by
-  constructor
-  · intro h
-    exact ⟨h.injective, convexIndependent_set_iff_notMem_convexHull_sdiff.mp h.range⟩
-  · rintro ⟨hi, h⟩
-    exact hi.convexIndependent_iff_set.mp (convexIndependent_set_iff_notMem_convexHull_sdiff.mpr h)
-
 /-! ### Affine maps -/
 
 /-- The affine map `x ↦ c + L x`. -/
 private noncomputable def affOf (L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)) (c : ℝ × ℝ) :
     (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ) :=
   (AffineEquiv.constVAdd ℝ (ℝ × ℝ) c).toAffineMap.comp L.toAffineMap
-
-private lemma affOf_apply (L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)) (c x : ℝ × ℝ) :
-    affOf L c x = c + L x := rfl
 
 theorem convexIndependent_affine_iff {ι : Type*} (L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ))
     (hL : Function.Injective L) (c : ℝ × ℝ) (q : ι → ℝ × ℝ) :
@@ -113,11 +100,6 @@ theorem hullArea_baseCfg_comp_perm {m : ℕ} (σ : Equiv.Perm (Fin m)) (z : Fin 
   rw [baseCfg_comp_perm]
   exact hullArea_comp_equiv _ _
 
-/-- Local copy of `det_vscaleLin` (the exported one lives in `PiLinear.lean`). -/
-private lemma det_vscaleLin_local (s : ℝ) : LinearMap.det (vscaleLin s) = s := by
-  rw [vscaleLin, LinearMap.det_prodMap]
-  simp
-
 private lemma baseCfg_vscale {m : ℕ} (s : ℝ) (z : Fin m → ℝ × ℝ) :
     baseCfg (vscale s z) = fun i => 0 + vscaleLin s (baseCfg z i) := by
   funext i
@@ -134,6 +116,6 @@ theorem convexIndependent_baseCfg_vscale {m : ℕ} {s : ℝ} (hs : s ≠ 0) (z :
 
 theorem hullArea_baseCfg_vscale {m : ℕ} (s : ℝ) (z : Fin m → ℝ × ℝ) :
     hullArea (baseCfg (vscale s z)) = ENNReal.ofReal |s| * hullArea (baseCfg z) := by
-  rw [baseCfg_vscale, hullArea_affine, det_vscaleLin_local]
+  rw [baseCfg_vscale, hullArea_affine, det_vscaleLin]
 
 end KHoles

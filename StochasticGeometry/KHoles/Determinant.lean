@@ -5,7 +5,8 @@ Authors: Manfred Scheucher
 -/
 /-
 Determinants of the Brownian-motion and Brownian-bridge covariance matrices
-(Lemma 3.2 of the (unpublished) draft on the closed form).
+(the part "The determinant" of the proof of the cone lemma in the follow-up paper on holes in
+random point sets (in preparation)).
 
 Let `x : Fin (n+1) → ℝ` be strictly increasing with `0 < x 0` (so `m = n+1` points,
 `Fin.last n` is the last index). With
@@ -113,12 +114,6 @@ lemma det_bmCov_pos (x : Fin (n + 1) → ℝ) (hx : StrictMono x) (h0 : 0 < x 0)
     0 < (bmCov x).det := by
   rw [det_bmCov x hx.monotone]
   exact mul_pos h0 (prod_pos fun i _ => sub_pos.mpr (hx Fin.castSucc_lt_succ))
-
-/-- The last column of `M` is `x`: `M * e_last = x` (as column matrices). -/
-lemma bmCov_mul_single_last (x : Fin (n + 1) → ℝ) (hx : Monotone x) :
-    bmCov x * replicateCol Unit (Pi.single (Fin.last n) (1 : ℝ)) = replicateCol Unit x := by
-  ext i u
-  simp [mul_apply, bmCov, replicateCol_apply, Pi.single_apply, min_eq_left (hx (Fin.le_last i))]
 
 /-- **(T2)** `det [min (x i) (x j) - x i x j] = det M * (1 - x last)`. -/
 theorem det_bbCov (x : Fin (n + 1) → ℝ) (hx : StrictMono x) (h0 : 0 < x 0) :

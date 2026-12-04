@@ -5,7 +5,8 @@ Authors: Manfred Scheucher
 -/
 /-
 Closed-form constants for the expected number of k-holes in random planar
-point sets (see the unpublished draft on the closed form).
+point sets (see the theorem on the constants C(k) of the follow-up paper on holes in random
+point sets (in preparation)).
 
   a m  = 2^m/(m+1) * Σ_{j ≤ m/2} (-1)^j π^{2j}/(2j)! * C(2m-2j, m)       (cap numbers)
   C k  = 2^{k-2}/k * Σ_{1 ≤ j ≤ k/2} (-1)^{j+1} (2π)^{2j-2}/(2j-1)! * C(2k-2j-1, k-1)
@@ -122,22 +123,9 @@ lemma C_ten : C 10 = 622336 - 256256 / 3 * π ^ 2 + 36608 / 15 * π ^ 4 - 5632 /
 theorem Cconv_eq_C : ∀ k ∈ Icc 3 10, Cconv k = C k := by
   intro k hk
   obtain ⟨h3, h10⟩ := mem_Icc.mp hk
-  interval_cases k
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, C_three]
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, C_four]
+  interval_cases k <;>
+    norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, a_three, a_four, a_five, a_six, a_seven,
+      a_eight, C_three, C_four, C_five, C_six, C_seven, C_eight, C_nine, C_ten] <;>
     ring
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, a_three, C_five]
-    ring
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, a_three, a_four, C_six]
-    ring
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, a_three, a_four, a_five, C_seven]
-    ring
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, a_three, a_four, a_five, a_six, C_eight]
-    ring
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, a_three, a_four, a_five, a_six, a_seven, C_nine]
-    ring
-  · norm_num [Cconv, sum_range_succ, a_zero, a_one, a_two, a_three, a_four, a_five, a_six, a_seven, a_eight, C_ten]
-    ring
-
 
 end KHoles

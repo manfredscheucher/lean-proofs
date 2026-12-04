@@ -14,7 +14,7 @@ import KHoles.CapIntegral
 import KHoles.Main
 
 /-!
-# The labelled upper-cap integral (Step 5c of doc/kholes/kholes.md)
+# The labelled upper-cap integral
 
 We show `upperInt 0 = 1`, `upperInt (n + 1) = (n + 1)! · capIntegral n`, and hence
 `upperInt m = m! · a m`.

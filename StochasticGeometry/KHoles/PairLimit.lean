@@ -15,9 +15,9 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Prod
 
 /-!
-# The limit of the diameter probabilities (stage 4, Step 4b)
+# The limit of the diameter probabilities
 
-Step 4b of `doc/kholes/kholes.md`: for `k = m + 2` points,
+Part of the proof of Theorem 7 of BSV23, see `doc/kholes/kholes.md`: for `k = m + 2` points,
 `n^m · diamProb K m (D 1) (n - k) → limInt m`, for the weak and the strict diameter event.
 
 * `lintegral_limSet_exp_half`: `∫_{limSet} exp(-B/2) = 2^m · limInt m` (vertical scaling by 2);
@@ -65,8 +65,7 @@ theorem lintegral_limSet_exp_half (m : ℕ) :
 lemma tendsto_pairEps (p₁ p₂ : ℝ × ℝ) :
     Tendsto (fun n : ℕ => pairEps p₁ p₂ n) atTop (𝓝 0) := by
   refine (tendsto_const_div_atTop_nhds_zero_nat (1 / sqDist 1 p₁ p₂)).congr fun n => ?_
-  show 1 / sqDist 1 p₁ p₂ / (n : ℝ) = 1 / ((n : ℝ) * sqDist 1 p₁ p₂)
-  rw [div_div, mul_comm]
+  rw [pairEps, div_div, mul_comm]
 
 lemma measurable_scaledIntegrand (K : Set (ℝ × ℝ)) (hKm : MeasurableSet K) {m : ℕ}
     (D : ℝ → (Fin (m + 2) → ℝ × ℝ) → Prop) (hDm : ∀ c, MeasurableSet {q | D c q})
@@ -140,7 +139,7 @@ lemma tendsto_scaledIntegrand {K : Set (ℝ × ℝ)} (hK : Convex ℝ K) {m : �
       have ht := (hc.tendsto 0).comp (tendsto_pairEps p₁ p₂)
       exact (ht.eventually (isOpen_interior.mem_nhds hseg)).mono fun n hn => interior_subset hn
     have hDev := hD_ev (fun n => pairEps p₁ p₂ n ^ 2) (fun n => sq_nonneg _)
-      (tendsto_pairEps_sq p₁ p₂) z hz.2
+      (by simpa using (tendsto_pairEps p₁ p₂).pow 2) z hz.2
     refine (tendsto_one_sub_div_pow (hullArea (baseCfg z)) (hullArea_lt_top _).ne
       (m + 2)).congr' ?_
     filter_upwards [hK', hDev] with n hn hd
@@ -229,7 +228,7 @@ theorem tendsto_diamProb (K : Set (ℝ × ℝ)) (hK : Convex ℝ K) (hKm : Measu
       ∫⁻ p, (n : ℝ≥0∞) ^ m * pairSection K (D 1) p.1 p.2 (n - (m + 2)) ∂μ := by
     intro n
     rw [diamProb_eq_lintegral_pairSection K hKm (D 1) (hDm 1),
-      lintegral_const_mul _ (measurable_pairSection K hKm (D 1) (hDm 1) _)]
+      lintegral_const_mul _ (measurable_pairSection K (D 1) (hDm 1) _)]
   simp_rw [hrw]
   have hint := ae_restrict_mem_interior hK hKm
   have hgood : ∀ᵐ p ∂μ, p.1 ∈ interior K ∧ p.2 ∈ interior K ∧ p.1 ≠ p.2 := by
@@ -241,7 +240,7 @@ theorem tendsto_diamProb (K : Set (ℝ × ℝ)) (hK : Convex ℝ K) (hKm : Measu
       (𝓝 (∫⁻ _, limInt m ∂μ)) := by
     refine tendsto_lintegral_filter_of_dominated_convergence (fun _ => 2 ^ m * limInt m)
       (Eventually.of_forall fun n =>
-        (measurable_pairSection K hKm (D 1) (hDm 1) _).const_mul _) ?_ ?_ ?_
+        (measurable_pairSection K (D 1) (hDm 1) _).const_mul _) ?_ ?_ ?_
     · filter_upwards [eventually_ge_atTop (2 * (m + 2))] with n hn
       filter_upwards [hgood] with p hp
       rw [pow_mul_pairSection_eq K hKm D hD hp.2.2 (by omega : 0 < n)]
@@ -263,7 +262,7 @@ theorem tendsto_diamProb_le (K : Set (ℝ × ℝ)) (hK : Convex ℝ K) (hKm : Me
     (fun c => measurableSet_isDiamLE c 0 1)
     (fun _ _ _ h => h)
     (fun _ hc0 hc _ hz => (eventually_isDiamLT hc hz).mono fun n hn =>
-      hn.isDiamLE (hc0 n) (by simp))
+      hn.isDiamLE (hc0 n))
     hJ
 
 theorem tendsto_diamProb_lt (K : Set (ℝ × ℝ)) (hK : Convex ℝ K) (hKm : MeasurableSet K)
@@ -273,7 +272,7 @@ theorem tendsto_diamProb_lt (K : Set (ℝ × ℝ)) (hK : Convex ℝ K) (hKm : Me
   tendsto_diamProb K hK hKm hK1 (fun c q => IsDiamLT c q 0 1)
     (fun _ _ _ hs _ _ h => isDiamLT_iff_of_sqDist hs h 0 1)
     (fun c => measurableSet_isDiamLT c 0 1)
-    (fun _ hc _ h => h.isDiamLE hc (by simp))
+    (fun _ hc _ h => h.isDiamLE hc)
     (fun _ _ hc _ hz => eventually_isDiamLT hc hz)
     hJ
 

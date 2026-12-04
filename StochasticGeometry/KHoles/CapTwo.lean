@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Manfred Scheucher
 -/
 /-
-The first two cap numbers as integrals (see the (unpublished) draft on the closed form):
+The first two cap numbers as integrals (see the cone lemma of the follow-up paper on holes in
+random point sets (in preparation)):
 
   a_1 = 2 ∫_0^1 x(1-x) / (x(1-x)) dx = 2,
   a_2 = 4 ∫_0^1 ∫_0^y (y - x) / ((1 - x) y) dx dy = 8 - 2π²/3.
