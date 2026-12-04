@@ -41,12 +41,19 @@ pseudolines is `(n-2)`-connected. Proved: `Pca.FlipGraph.PL.thm1 (n) (hn : n ≤
     three other fliples;
   * the pairs `T_i` (`exists_pairs`, `PL/Count.lean`) and the paths (`escape`, `PL/Large.lean`).
 
-Axioms (`PL/Axioms.lean`), both from the literature, cited by FROS without proof, TODO: prove:
+Literature results cited by FROS without proof (`PL/Axioms.lean`):
 
-* `fz_balinski`: `F_Λ` is `(n-2)`-connected (FROS Corollary 11: Felsner–Ziegler 2001, `F_Λ` is the
-  graph of an `(n-2)`-dimensional zonotope, and Balinski 1961).
-* `stretchable_le_seven`: every signotope on `n ≤ 7` elements is realized by lines
-  (Goodman–Pollack 1980, FROS [28]). Used for `n ≤ 7` only.
+* `fz_balinski` (axiom, TODO: prove): `F_Λ` is `(n-2)`-connected (FROS Corollary 11:
+  Felsner–Ziegler 2001, `F_Λ` is the graph of an `(n-2)`-dimensional zonotope, and Balinski 1961).
+* `stretchable_le_seven` (theorem): every signotope on `n ≤ 7` elements is realized by lines
+  (Goodman–Pollack 1980, FROS [28]). Used for `n ≤ 7` only. Proved from
+  `OrientedMatroids.realizable_rank3_of_simple` (simple rank-3 chirotopes on `≤ 8` elements are
+  realizable; uses the catalog axiom `OrientedMatroids.finschi_rank3_complete`) via the library
+  `Translate`: the signotope plus the line at infinity is a simple rank-3 chirotope on `n + 1`
+  elements (`Translate/SigChirotope.lean`, Grassmann–Plücker on 5 elements checked by the kernel
+  in `Translate/Fin5Check.lean`), and vectors realizing it give lines
+  (`Translate/SigLines.lean`: an explicit linear map of positive determinant, dehomogenize,
+  dualize).
 
 Proved: `felsner_kriegel` (`PL/FK/`): every signotope on `n` elements has at least `n - 2`
 fliples, i.e. every simple Euclidean arrangement of `n` pseudolines has at least `n - 2` triangles
@@ -58,7 +65,7 @@ order of three lines. A triangle face is a fliple because its crossings are cons
 lines.
 
 `#print axioms Pca.FlipGraph.PL.thm1`: `propext`, `Classical.choice`, `Quot.sound`,
-`fz_balinski`, `stretchable_le_seven`.
+`fz_balinski`, `OrientedMatroids.finschi_rank3_complete`.
 
 Deviations from FROS 3.2 (the route for `n ≥ 24`):
 
@@ -91,7 +98,7 @@ Deviations from FROS 3.2 (the route for `n ≥ 24`):
 ## Axioms
 
 Theorems 3, 4: none beyond `propext`, `Classical.choice`, `Quot.sound`. Theorem 1: in addition
-`fz_balinski` and `stretchable_le_seven` (see above). The sweeping lemma is used as a theorem
+`fz_balinski` and `OrientedMatroids.finschi_rank3_complete` (see above). The sweeping lemma is used as a theorem
 (`Pca.Arrangement.sweepFirstMove`, proved in `PcaSweep`).
 
 ## Source

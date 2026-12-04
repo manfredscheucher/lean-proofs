@@ -316,7 +316,8 @@ theorem thm1_ge_24 (hn : 24 ≤ n) : IsKConnected (flipGraph n) (n - 2) := by
 
 /-- **FROS Theorem 1**: for `n ≤ 7` and `n ≥ 24`, the triangle flip graph `F_n` on marked
 arrangements of `n` pseudolines (3-signotopes) is `(n - 2)`-connected. Uses the axioms
-`fz_balinski` and `stretchable_le_seven` (`n ≤ 7`); `felsner_kriegel` (`n ≥ 24`) is proved. -/
+`fz_balinski` and (through `stretchable_le_seven`, `n ≤ 7`)
+`OrientedMatroids.finschi_rank3_complete`; `felsner_kriegel` (`n ≥ 24`) is proved. -/
 theorem thm1 (n : ℕ) (hn : n ≤ 7 ∨ 24 ≤ n) : IsKConnected (flipGraph n) (n - 2) := by
   rcases hn with hn | hn
   · exact thm1_le_seven hn

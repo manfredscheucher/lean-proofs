@@ -11,8 +11,9 @@ Connectivity for Arrangements of Pseudolines and Pseudocircles*, https://arxiv.o
 FROS Theorem 1: "For `n ≤ 7` and `n ≥ 24`, the triangle flip graph `F_n` on marked arrangements of
 `n` pseudolines is `(n−2)`-connected." This file proves the case `n ≤ 7` (`thm1_le_seven`).
 
-FROS section 3.2.1: for `n ≤ 7` all arrangements are realizable [28] (axiom
-`stretchable_le_seven`), so `F_n = FL_n`, and FROS Proposition 2 applies. The combinatorial part
+FROS section 3.2.1: for `n ≤ 7` all arrangements are realizable [28] (`stretchable_le_seven`,
+proved from the catalog axiom `OrientedMatroids.finschi_rank3_complete`), so `F_n = FL_n`, and
+FROS Proposition 2 applies. The combinatorial part
 of the proof of Proposition 2: "After deleting `n−3` arrangements in this graph, each of `F_Λ` and
 `F_Λ'` is still connected, by Corollary 11 [axiom `fz_balinski`]. They also share at least one
 shellable arrangement `S`, by Lemma 9 [`shellable_realizes`]." The continuous-motion part of
@@ -116,7 +117,8 @@ lemma notMem_subtype {U : Finset (Sigs n)} {L : Set (Sigs n)} [DecidablePred (·
     (h : x.1 ∉ U) : x ∉ U.subtype (· ∈ L) := fun h' => h (mem_subtype.1 h')
 
 /-- **FROS Theorem 1, case `n ≤ 7`**: the triangle flip graph `F_n` on marked arrangements of `n`
-pseudolines is `(n - 2)`-connected. Uses the axioms `stretchable_le_seven` and `fz_balinski`. -/
+pseudolines is `(n - 2)`-connected. Uses the axioms `fz_balinski` and (through
+`stretchable_le_seven`) `OrientedMatroids.finschi_rank3_complete`. -/
 theorem thm1_le_seven (hn : n ≤ 7) : IsKConnected (flipGraph n) (n - 2) := by
   classical
   refine ⟨sub_two_lt_card, fun U hU => ?_⟩

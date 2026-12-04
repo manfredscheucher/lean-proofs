@@ -118,6 +118,13 @@ srcDir = "CombinatorialGeometry"
 roots = ["OrientedMatroids"]
 globs = ["OrientedMatroids", "OrientedMatroids.+"]
 
+# Translations between the encodings (signotopes, chirotopes, lines, ...). `lake build Translate`.
+[[lean_lib]]
+name = "Translate"
+srcDir = "CombinatorialGeometry"
+roots = ["Translate"]
+globs = ["Translate", "Translate.+"]
+
 # Erdős–Szekeres: monotone paths, cups and caps, convex position (doc/erdos-szekeres/README.md).
 # `lake build ErdosSzekeres`.
 [[lean_lib]]
