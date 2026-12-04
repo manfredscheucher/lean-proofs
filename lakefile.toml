@@ -117,3 +117,11 @@ name = "OrientedMatroids"
 srcDir = "CombinatorialGeometry"
 roots = ["OrientedMatroids"]
 globs = ["OrientedMatroids", "OrientedMatroids.+"]
+
+# Erdős–Szekeres: monotone paths, cups and caps, convex position (doc/erdos-szekeres/README.md).
+# `lake build ErdosSzekeres`.
+[[lean_lib]]
+name = "ErdosSzekeres"
+srcDir = "CombinatorialGeometry"
+roots = ["ErdosSzekeres"]
+globs = ["ErdosSzekeres", "ErdosSzekeres.+"]
