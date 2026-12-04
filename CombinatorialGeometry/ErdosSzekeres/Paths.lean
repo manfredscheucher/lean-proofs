@@ -24,7 +24,7 @@ The edges `{i < j}` of the complete graph on a linearly ordered set are coloured
 
 * `edgePath`: if `r * s < N`, every 2-colouring of the edges of the ordered complete graph on
   `Fin N` has a monotone path of colour `true` with `r + 1` vertices or of colour `false` with
-  `s + 1` vertices (FPSS (1), asymmetric form; proof: label every vertex by the numbers of vertices
+  `s + 1` vertices (the 2-colour case of FPSS (1), asymmetric form; proof: label every vertex by the numbers of vertices
   of the longest paths of both colours ending there, as in Erdős–Szekeres).
 * `edgePath_tight`: the bound is tight, a colouring of `r * s` vertices without such paths.
 * `erdosSzekeres_seq`: Erdős–Szekeres for sequences, the special case `c i j = (f i < f j)`: a

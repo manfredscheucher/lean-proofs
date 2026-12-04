@@ -11,11 +11,12 @@ import Mathlib.Order.Filter.Finite
 /-!
 # Tightness of the cup–cap theorem
 
-Source: P. Erdős, G. Szekeres, *A combinatorial problem in geometry*, Compositio Math. 2 (1935).
+Source: P. Erdős, G. Szekeres, *On some extremum problems in elementary geometry*, Ann. Univ.
+Sci. Budapest. Eötvös Sect. Math. 3–4 (1960/61) (the construction; the upper bound is from 1935).
 
 `cupCap_tight`: for all `k, l` there is a set of `C(k + l, k)` points in general position, sorted
 by `x`, without a `(k+2)`-cup and without an `(l+2)`-cap. So the bound of `cupCap_points` (and of
-`cupCap` for colourings of triples) is exact. Construction as in ES: `T(k+1, l+1)` is `T(k, l+1)`
+`cupCap` for colourings of triples) is exact. Construction as in ES 1961: `T(k+1, l+1)` is `T(k, l+1)`
 followed by a copy of `T(k+1, l)` moved far to the right and very high up, so that every triple
 with two points in the left part is a cup and every triple with two points in the right part is
 a cap (`glue`, `exists_shift`).
@@ -380,7 +381,7 @@ lemma tight_step {kc kp : ℕ} (PL : Fin a → ℝ × ℝ) (PR : Fin b' → ℝ 
 
 end Step
 
-/-- **Tightness of the cup–cap theorem** (Erdős–Szekeres 1935): a set of `C(k + l, k)` points in
+/-- **Tightness of the cup–cap theorem** (Erdős–Szekeres 1960/61): a set of `C(k + l, k)` points in
 general position, sorted by `x`, with no cup of `k + 2` points and no cap of `l + 2` points. -/
 theorem cupCap_tight (k l : ℕ) :
     ∃ P : Fin ((k + l).choose k) → ℝ × ℝ, StrictMono (fun i => (P i).1) ∧ Nondegenerate P ∧

@@ -33,7 +33,7 @@ set sorted by `x`-coordinate (colour `true` = positively oriented) the monotone 
 * `IsMonoPath.all_triples`: if `c` satisfies the rule `abc, bcd ⇒ abd, acd` (which holds for
   signotopes and for point sets sorted by `x`), every triple of a monotone path has colour `b`.
 
-Tightness (a point set with `C(k+l, k)` points and no such cup or cap) is in `Points.lean`.
+Tightness (a point set with `C(k+l, k)` points and no such cup or cap) is in `Tight.lean`.
 -/
 
 namespace ErdosSzekeres
