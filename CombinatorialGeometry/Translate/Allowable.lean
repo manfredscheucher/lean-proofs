@@ -8,9 +8,9 @@ import Pca.FlipGraph.PL.FK.Time
 /-!
 # Simple allowable sequences and 3-signotopes
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 6.1: sweeping a marked
-arrangement of `n` pseudolines (lines `0, …, n-1` from top to bottom on the left) from left to
-right yields a sequence of permutations `π₀, …, π_r` with
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 6.1: sweeping a marked arrangement of `n` pseudolines (lines `0, …, n-1` from
+top to bottom on the left) from left to right yields a sequence of permutations `π₀, …, π_r` with
 
 1. `π₀` the identity and `π_r` the reverse permutation,
 2. each `π_k` obtained from `π_{k-1}` by reversing a block of consecutive elements (a *move*),
@@ -237,7 +237,12 @@ lemma inv_iff_tw (hw : IsAllowable n w) {x y : Fin n} (hxy : x < y) (s : ℕ) :
     exact ⟨_, h, moves_tw hw hxy⟩
 
 /-- The triangle-sign function of an allowable word: for `a < b < c` the sign is `+` iff `ab` is
-swapped before `ac` (equivalently, the crossing of `a` and `c` lies below `b`). -/
+swapped before `ac` (equivalently, the crossing of `a` and `c` lies below `b`).
+
+This is the complement of Felsner's triangle-sign function `f` (Section 6.5), because here line `0`
+is the top line on the left, while the book's line 1 is the bottom wire. Thms 6.3, 6.16 and 6.17
+are invariant under complementing all signs. The level `lvl` (lines above a crossing in this
+picture) is nevertheless exactly Felsner's level (lines below it in his picture). -/
 noncomputable def sigW (n : ℕ) (w : List ℕ) : Finset (Fin n) → Bool := fun S => by
   classical
   exact decide (∃ a b c : Fin n, a < b ∧ b < c ∧ S = {a, b, c} ∧ tw n w a b < tw n w a c)

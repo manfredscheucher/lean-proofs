@@ -8,12 +8,13 @@ import Translate.Allowable
 /-!
 # From 3-signotopes to simple allowable sequences
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Thm 6.16 and Prop 6.19 for `r = 3`:
-every 3-signotope (monotone triangle-sign function) is the triangle-sign function of a simple
-allowable sequence. The proof in the book takes a topological sorting of the acyclic relation `→`
-on the pairs (Lemma 6.18); here this is `FK.exists_timing`, whose times are then compressed to
-`0, …, C(n,2) - 1` (`rk`). The word reads off the level (`FK.lev`) of the crossing at each time;
-its positions are the wiring-diagram positions `FK.pos` (`wpos_word`).
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Thm 6.16 and Prop 6.19 for `r = 3`: every 3-signotope (monotone triangle-sign
+function) is the triangle-sign function of a simple allowable sequence. The proof in the book takes
+a topological sorting of the acyclic relation `→` on the pairs (Lemma 6.18); here this is
+`FK.exists_timing`, whose times are then compressed to `0, …, C(n,2) - 1` (`rk`). The word reads off
+the level (`FK.lev`) of the crossing at each time; its positions are the wiring-diagram positions
+`FK.pos` (`wpos_word`).
 
 Main results:
 * `exists_allowable`: a 3-signotope has a simple allowable sequence with this triangle-sign

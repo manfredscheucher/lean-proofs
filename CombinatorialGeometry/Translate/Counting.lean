@@ -9,12 +9,12 @@ import Mathlib.Order.Interval.Finset.Fin
 /-!
 # Sweeping with local up/down information
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 6.3 ("Application of local
-sequences: counting arrangements"). A simple marked arrangement of `n` pseudolines is determined by
-much less than its local sequences: for every line it suffices to know, crossing by crossing,
-whether the line crosses a line with a larger or a smaller label (Felsner Thm 6.6), or, for every
-crossing, which kind of crossing comes next on each of the two lines (Felsner Lemma 6.8, replace
-matrices; see `Translate.CountingBound`).
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 6.3 ("Application of local sequences: counting arrangements"). A simple marked
+arrangement of `n` pseudolines is determined by much less than its local sequences: for every line
+it suffices to know, crossing by crossing, whether the line crosses a line with a larger or a
+smaller label (Felsner Thm 6.6), or, for every crossing, which kind of crossing comes next on each
+of the two lines (Felsner Lemma 6.8, replace matrices; see `Translate.CountingBound`).
 
 The book proves this with the *bit-sweep* algorithm, which reconstructs the canonical sweep. Here
 the uniqueness argument is done once, for any information that tells, at every point of a sweep,

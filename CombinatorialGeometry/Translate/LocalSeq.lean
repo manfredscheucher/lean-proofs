@@ -8,11 +8,11 @@ import Translate.AllowableSig
 /-!
 # Local sequences
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Thm 6.17 (Streinu, *Clusters of
-stars*, SoCG 1997; Felsner–Weil, *Sweeps, arrangements and signotopes*, Discrete Appl. Math. 109
-(2001), Thm 8). The **local sequence** `αᵢ` of line `i` in a simple marked arrangement is the order
-in which the other lines cross `i` from left to right. For an allowable word `w` it is the order
-of the lines `j ≠ i` by the move times `tw n w i j`.
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Thm 6.17 (Streinu, *Clusters of stars*, SoCG 1997; Felsner–Weil, *Sweeps, arrangements
+and signotopes*, Discrete Appl. Math. 109 (2001), Thm 8). The **local sequence** `αᵢ` of line `i` in
+a simple marked arrangement is the order in which the other lines cross `i` from left to right. For
+an allowable word `w` it is the order of the lines `j ≠ i` by the move times `tw n w i j`.
 
 A family of permutations `αᵢ` of `[n] \ {i}` is given here by rankings `r i : Fin n → ℕ`
 (`j` comes before `k` in `αᵢ` iff `r i j < r i k`), injective on `[n] \ {i}`. Felsner's condition:
@@ -21,9 +21,11 @@ respectively, or all three are non-inversions (`IsLocalFamily`).
 
 Main result, `isLocalFamily_iff` (Felsner Thm 6.17): a family is the family of local sequences of a
 simple allowable sequence (equivalently, of a simple marked arrangement) iff it satisfies the
-triple condition. As in the book, the proof goes through the triangle-sign function
-`σ(a,b,c) = +` iff `a` crosses `c` before `b` does, which is shown to be monotone on 4-sets
-(`isSig_sigL`), and then uses `exists_allowable`.
+triple condition. The proof goes through the triangle-sign function `σ(a,b,c) = +` iff `a`
+crosses `c` before `b` does, which is shown to be monotone on 4-sets (`isSig_sigL`), and then uses
+`exists_allowable`. This is the book's triangle-sign function `f` up to complementing all signs:
+the book numbers the lines from the bottom (line 1 is the lowest wire on the left), here line `0`
+is the top one. Thm 6.17 is invariant under complementing all signs.
 -/
 
 open Finset
@@ -57,7 +59,9 @@ theorem isLocalFamily_tw {w : List ℕ} (hw : IsAllowable n w) : IsLocalFamily (
     rcases m with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> constructor <;> constructor <;> intro <;> omega
 
 /-- The triangle-sign function of a family of local sequences: `σ(a,b,c) = +` iff `a` comes
-before `b` in `α_c`. -/
+before `b` in `α_c`. This is the complement of Felsner's `f` (Section 6.5: `f(i,j,k) = +` iff
+`(i,j)` is an inversion of `α_k`), because the book numbers the lines from the bottom and here
+line `0` is on top; see `sigW`. -/
 noncomputable def sigL (r : Fin n → Fin n → ℕ) : Finset (Fin n) → Bool := fun S => by
   classical
   exact decide (∃ a b c : Fin n, a < b ∧ b < c ∧ S = {a, b, c} ∧ r c a < r c b)

@@ -9,13 +9,13 @@ import Translate.SigChirotope
 /-!
 # Levels of pseudoline arrangements and `j`-edges
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Sections 4.3 and 6.4. In a simple
-arrangement of `n` pseudolines given by a 3-signotope `σ` (lines `0, …, n-1` from top to bottom on
-the left), the **level** `lvl σ a b` of the crossing of `a` and `b` is the number of lines above
-it. In the dual reading (points sorted by `x`, `σ` the orientation of sorted triples) it is the
-number of points on the negative side of the directed line `ab`, measured with the alternating
-sign map `sgn3` of `Translate.SigChirotope`; so `{a, b}` is a `j`-edge iff its level is `j` or
-`n - 2 - j`.
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Sections 4.3 and 6.4. In a simple arrangement of `n` pseudolines given by a
+3-signotope `σ` (lines `0, …, n-1` from top to bottom on the left), the **level** `lvl σ a b` of the
+crossing of `a` and `b` is the number of lines above it. In the dual reading (points sorted by `x`,
+`σ` the orientation of sorted triples) it is the number of points on the negative side of the
+directed line `ab`, measured with the alternating sign map `sgn3` of `Translate.SigChirotope`; so
+`{a, b}` is a `j`-edge iff its level is `j` or `n - 2 - j`.
 
 The level depends only on `σ`; for every timing (wiring diagram) it is the position `FK.lev` of
 the crossing (`lev_eq_lvl`), and in a simple allowable sequence it is the position of the adjacent
@@ -28,14 +28,15 @@ transpositions at positions `j` or `n - 2 - j`) in signotope form: `isJEdge_iff_
 intervals); here the same packing argument is phrased with the potential
 `Σ {labels of the top j+1 lines}`: a crossing of `a < b` on level `j` raises it by `b - a`, so the
 widths `b - a` of the crossings on level `j` add up to a number that does not depend on the
-arrangement (`sum_width_level`). The bound is due to Alon and Győri (*The number of small
-semispaces of a finite set of points in the plane*, JCTA 41 (1986)) for lines, and holds for
-pseudolines by the same argument.
+arrangement (`sum_width_level`). The book relates the bound to the one of Alon and Győri (*The
+number of small semispaces of a finite set of points in the plane*, JCTA 41 (1986)) for `≤ k`-sets;
+that bound counts the top and the bottom `k` levels together, so neither statement implies the
+other.
 
 **Felsner Thm 6.14** (`card_lvl_eq_le`), the same packing argument for a single level, in the
 form "if the `m` smallest widths suffice, at most `m n - C(m+1, 2)` crossings lie on level `k`";
-the book's closed form `√(2(k+1)) n - (k+1)` and the better bound `O(n k^{1/3})` (Dey) are not
-formalized.
+the book's closed form `√(2(k+1)) n - (k+1)` and the asymptotically better bound `O(n k^{1/3})`
+(Dey) are not formalized.
 -/
 
 open Finset
@@ -176,7 +177,13 @@ theorem getElem_tw (hw : IsAllowable n w) {x y : Fin n} (hxy : x < y) :
   getElem_tw_of_isTiming hw (isTiming_tw hw) hxy
 
 /-- `{a, b}` is a **`j`-edge** of `σ`: one of the two sides of the directed pair has exactly `j`
-elements (for point sets: one open half-plane of the line `ab` contains exactly `j` points). -/
+elements (for point sets: one open half-plane of the line `ab` contains exactly `j` points).
+
+The book (Section 4.1) uses directed `k`-edges (exactly `k` points on the left side). The
+undirected version is taken on purpose: with directed edges Lemma 4.13 is not a bijection for even
+`n` and `j = (n-2)/2`, where a halving pair gives two directed `j`-edges but only one
+transposition. For `2k < n` the pairs with `min` side `< k` (`card_le_kEdges`) are exactly the
+book's directed `≤ (k-1)`-edges, counted once each. -/
 def IsJEdge (σ : Finset (Fin n) → Bool) (j : ℕ) (a b : Fin n) : Prop :=
   a ≠ b ∧ (lvl σ a b = j ∨ lvl σ b a = j)
 
@@ -463,9 +470,10 @@ lemma filter_lvl_const_lt (k : ℕ) :
   have := Fin.lt_def.1 (mem_pairs.1 hp)
   omega
 
-/-- **Felsner Prop 6.15** (Alon–Győri for pseudolines): a simple arrangement of `n` pseudolines
-has at most `k n - C(k+1, 2)` crossings on the levels `0, …, k-1` (`k ≤ n`). Here the level counts
-the lines above the crossing; by symmetry the same holds for the lines below. -/
+/-- **Felsner Prop 6.15** (related to the `≤ k`-set bound of Alon and Győri): a simple
+arrangement of `n` pseudolines has at most `k n - C(k+1, 2)` crossings on the levels `0, …, k-1`
+(`k ≤ n`). Here the level counts the lines above the crossing, which is Felsner's level (he numbers
+the lines from the bottom; see `sigW`). -/
 theorem card_lvl_lt_le {σ : Finset (Fin n) → Bool} (hσ : IsSig σ) {k : ℕ} (hk : k ≤ n) :
     ((pairs n).filter fun p => lvl σ p.1 p.2 < k).card ≤ k * n - (k + 1).choose 2 := by
   rw [← card_width_le hk]
@@ -518,7 +526,7 @@ lemma sum_width_le (m : ℕ) :
 /-- **Felsner Thm 6.14** (packing form): if the widths `1, …, m` of the `m n - C(m+1, 2)`
 narrowest pairs add up to at least `(k+1)(n-1-k)`, then at most `m n - C(m+1, 2)` crossings lie on
 level `k`. The book derives the bound `√(2(k+1)) n - (k+1)` from this by an estimate; that bound
-is superseded by Dey's `O(n k^{1/3})` (*Improved bounds for planar k-sets and related problems*,
+is asymptotically improved by Dey's `O(n k^{1/3})` (*Improved bounds for planar k-sets and related problems*,
 DCG 19 (1998)), which also holds for pseudolines but needs the crossing lemma. -/
 theorem card_lvl_eq_le {σ : Finset (Fin n) → Bool} (hσ : IsSig σ) {k m : ℕ} (hm : m ≤ n)
     (h : (k + 1) * (n - 1 - k) ≤ ∑ i ∈ range m, (i + 1) * (n - 1 - i)) :

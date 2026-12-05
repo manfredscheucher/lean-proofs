@@ -8,13 +8,13 @@ import Translate.AllowableSig
 /-!
 # Equivalent allowable sequences give the same signotope
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 6.1, before Thm 6.3: two
-allowable sequences are *elementary equivalent* if one is obtained from the other by
-interchanging two consecutive moves on disjoint sets of elements, and *equivalent* if they are
-connected by elementary equivalences. In a simple allowable sequence the lines of two consecutive
-moves `i, j` occupy the positions `{i, i+1}` and `{j, j+1}` at the same time, so the moves involve
-disjoint pairs of lines iff `|i - j| ≥ 2`, and elementary equivalence is the commutation
-`u i j v ↔ u j i v` of far letters (`Comm`).
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 6.1, before Thm 6.3: two allowable sequences are *elementary equivalent* if
+one is obtained from the other by interchanging two consecutive moves on disjoint sets of elements,
+and *equivalent* if they are connected by elementary equivalences. In a simple allowable sequence
+the lines of two consecutive moves `i, j` occupy the positions `{i, i+1}` and `{j, j+1}` at the same
+time, so the moves involve disjoint pairs of lines iff `|i - j| ≥ 2`, and elementary equivalence is
+the commutation `u i j v ↔ u j i v` of far letters (`Comm`).
 
 Main result, `sigW_eq_iff` (Felsner Thm 6.3, simple case, with marked simple arrangements encoded
 by their triangle-sign functions, i.e. by 3-signotopes, Thm 6.16): two simple allowable sequences

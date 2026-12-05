@@ -9,8 +9,8 @@ import Mathlib.Data.Finset.Max
 /-!
 # Replace matrices (Felsner Lemma 6.8) and the back-cross bound
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 6.3. A **replace matrix** is
-a binary `n × n` matrix `M` with
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 6.3. A **replace matrix** is a binary `n × n` matrix `M` with
 
 1. row sums `∑_q M p q = n - 1 - p` (labels `0, …, n-1`; the book's `n - i` for labels
    `1, …, n`),

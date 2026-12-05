@@ -9,12 +9,12 @@ import Mathlib.Data.Fintype.BigOperators
 /-!
 # The local up/down code of an arrangement (Felsner Thm 6.6)
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 6.3. For a simple marked
-arrangement of `n` pseudolines (a 3-signotope `σ`) and a line `p`, the local sequence of `p` lists
-the other lines in the order in which they cross `p`. Felsner replaces it by the binary vector
-`β_p = (b^p_1, …, b^p_{n-1})` with `b^p_j = 1` iff the `j`-th crossing of `p` is with a line of
-larger label; it has exactly `n - 1 - p` ones (labels `0, …, n-1`). We store `β_p` as the set
-`enc σ p ⊆ {0, …, n-2}` of the positions of its ones.
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 6.3. For a simple marked arrangement of `n` pseudolines (a 3-signotope `σ`)
+and a line `p`, the local sequence of `p` lists the other lines in the order in which they cross
+`p`. Felsner replaces it by the binary vector `β_p = (b^p_1, …, b^p_{n-1})` with `b^p_j = 1` iff the
+`j`-th crossing of `p` is with a line of larger label; it has exactly `n - 1 - p` ones (labels `0,
+…, n-1`). We store `β_p` as the set `enc σ p ⊆ {0, …, n-2}` of the positions of its ones.
 
 * `locRank σ p q`: the position of the crossing with `q` on the line `p`, read off from `σ`
   (Felsner's local sequence `α_p`); for every timing it is the number of earlier crossings on `p`

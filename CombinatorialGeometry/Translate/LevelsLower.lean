@@ -8,14 +8,14 @@ import Translate.Levels
 /-!
 # The lower bound for `≤ k`-edges: counting critical transpositions
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 4.3 (the proof of
-Lovász, Vesztergombi, Wagner and Welzl, *Convex quadrilaterals and k-sets*, in: Towards a Theory
-of Geometric Graphs, Contemp. Math. 342 (2004)). A transposition of a simple allowable sequence of
-`[n]` is **critical** if it acts on one of the `k` outermost pairs of positions on either side
-(0-based positions `i < k` or `i ≥ n - 1 - k`). This file proves the main counting step of
-Felsner Thm 4.16: an allowable sequence without *confined* transpositions has at least
-`3 C(k+1, 2)` critical transpositions (`three_mul_choose_le_of_noConf`). The reduction to this case
-(Felsner Lemma 4.14) is in `Translate.LevelsConfined`.
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 4.3 (the proof of Lovász, Vesztergombi, Wagner and Welzl, *Convex
+quadrilaterals and k-sets*, in: Towards a Theory of Geometric Graphs, Contemp. Math. 342 (2004)). A
+transposition of a simple allowable sequence of `[n]` is **critical** if it acts on one of the `k`
+outermost pairs of positions on either side (0-based positions `i < k` or `i ≥ n - 1 - k`). This
+file proves the main counting step of Felsner Thm 4.16: an allowable sequence without *confined*
+transpositions has at least `3 C(k+1, 2)` critical transpositions (`three_mul_choose_le_of_noConf`).
+The reduction to this case (Felsner Lemma 4.14) is in `Translate.LevelsConfined`.
 
 Notation (0-based, lines are the elements, position `0` on top): `a_{j+1}` is the line `k - 1 - j`
 (starting among the top `k`), `c_{l+1}` is the line `n - k + l` (starting among the bottom `k`).

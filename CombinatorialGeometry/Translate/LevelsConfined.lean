@@ -8,7 +8,8 @@ import Translate.LevelsLower
 /-!
 # Removing confined transpositions; the lower bound for `≤ k`-edges
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 4.3.
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 4.3.
 
 * **Felsner Lemma 4.14** (`exists_noConf`): every simple allowable sequence can be replaced by one
   with the same number of critical transpositions and without confined transpositions. If the
@@ -517,7 +518,9 @@ lemma countP_eq_card_pairs (hw : IsAllowable n w) (P : ℕ → Bool) :
 /-- **Felsner Thm 4.16, signotope form** (the `≤ k`-edge bound `E_{k-1} ≥ 3 C(k+1, 2)` of
 Lovász–Vesztergombi–Wagner–Welzl and Ábrego–Fernández-Merchant): in a simple arrangement of `n`
 pseudolines given by a 3-signotope `σ` (dually: an abstract order type of `n` points), at least
-`3 C(k+1, 2)` pairs `a < b` are `j`-edges for some `j < k` (`2k < n`). -/
+`3 C(k+1, 2)` pairs `a < b` are `j`-edges for some `j < k` (`2k < n`). The book's `E_{k-1}` counts
+directed edges with at most `k - 1` points on the left; since `2k < n`, a pair has at most one
+such direction, so the two counts agree (see `IsJEdge`). -/
 theorem card_le_kEdges {σ : Finset (Fin n) → Bool} (hσ : IsSig σ) {k : ℕ} (hk : 2 * k < n) :
     3 * (k + 1).choose 2 ≤
       ((pairs n).filter fun p => min (lvl σ p.1 p.2) (lvl σ p.2 p.1) < k).card := by

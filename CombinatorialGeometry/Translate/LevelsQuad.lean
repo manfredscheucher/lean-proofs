@@ -11,8 +11,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Convex quadrilaterals and `k`-edges
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Section 4.3, for 3-signotopes
-(abstract order types of points sorted by `x`, or simple pseudoline arrangements).
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Section 4.3, for 3-signotopes (abstract order types of points sorted by `x`, or simple
+pseudoline arrangements).
 
 For a 3-signotope `σ` the orientation of an ordered triple is `sgn3 σ` (`Translate.SigChirotope`).
 `InTri σ x y z b`: `b` lies on the same side of each edge of the triangle `xyz` as the opposite

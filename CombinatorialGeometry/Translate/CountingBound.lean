@@ -10,12 +10,12 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Upper bound on the number of arrangements (Felsner Thm 6.7)
 
-S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, Thm 6.7. By Thm 6.6
-(`card_sigs_le_prod`) the number `B_n` of simple marked arrangements of `n` pseudolines is at most
-`|B(n)| = f(n) = ∏_{k=0}^{n-1} C(n-1, k)`. The book uses `f(n+1) = n^n / n! · f(n)`
-(`prod_choose_succ`) and Stirling's formula; with `n^n / n! ≤ e^n` this gives
-`f(n) ≤ e^{C(n,2)} = 2^{log₂ e · C(n,2)}` (`card_sigs_le_exp`), and `log₂ e / 2 < 0.7214` gives
-`B_n ≤ 2^{0.7214 n²}` (`card_sigs_le_two_rpow`).
+S. Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004 (numbering as in the manuscript of
+16 Dec 2003), Thm 6.7. By Thm 6.6 (`card_sigs_le_prod`) the number `B_n` of simple marked
+arrangements of `n` pseudolines is at most `|B(n)| = f(n) = ∏_{k=0}^{n-1} C(n-1, k)`. The book uses
+`f(n+1) = n^n / n! · f(n)` (`prod_choose_succ`) and Stirling's formula; with `n^n / n! ≤ e^n` this
+gives `f(n) ≤ e^{C(n,2)} = 2^{log₂ e · C(n,2)}` (`card_sigs_le_exp`), and `log₂ e / 2 < 0.7214`
+gives `B_n ≤ 2^{0.7214 n²}` (`card_sigs_le_two_rpow`).
 
 The book states `2^{0.72 n²}`. Its argument only gives the constant `log₂ e / 2 = 0.72135…`:
 `log₂ f(n) = 0.72135 n² - O(n log n)`, and `f(n) > 2^{0.72 n²}` for large `n` (numerically from
