@@ -19,5 +19,7 @@ point set.
   (`ConvexCount.count_eq_card`).
 * `ConvexCount.Holes`: empty polygons are the `k`-holes of `KHoles.IsHole`
   (`ConvexCount.countEmpty_eq_holeCount`).
-* `ConvexCount.Main`: executable version for integer points, examples.
+* `ConvexCount.Incremental`: the incremental evaluation of recursion (2) (sorting around `q`
+  and one sweep per column).
+* `ConvexCount.Main`: executable versions for integer points, examples.
 -/

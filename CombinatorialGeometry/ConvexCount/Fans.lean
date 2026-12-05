@@ -302,7 +302,8 @@ theorem exists_fan (hP : Nondegenerate P) {s : Fin n} {m : ℕ} {T : Finset (Fin
     (c := ⟨_, hLT (i + 2) hi⟩)
     (fun h => hLs (i + 1) (by omega) (congrArg Subtype.val h))
     (fun h => h0 (congrArg Subtype.val h).symm) (fun h => h1 (congrArg Subtype.val h))
-    (hang i (i + 1) (by omega) (by omega) (by omega)) (hang (i + 1) (i + 2) (by omega) hi (by omega))
+    (hang i (i + 1) (by omega) (by omega) (by omega))
+    (hang (i + 1) (i + 2) (by omega) hi (by omega))
     (hang i (i + 2) (by omega) hi (by omega)) (hnd _ _ _ h0 h2 h1)
 
 /-- A fan is determined by its vertex set. -/
