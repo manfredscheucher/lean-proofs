@@ -31,6 +31,11 @@ widths `b - a` of the crossings on level `j` add up to a number that does not de
 arrangement (`sum_width_level`). The bound is due to Alon and Győri (*The number of small
 semispaces of a finite set of points in the plane*, JCTA 41 (1986)) for lines, and holds for
 pseudolines by the same argument.
+
+**Felsner Thm 6.14** (`card_lvl_eq_le`), the same packing argument for a single level, in the
+form "if the `m` smallest widths suffice, at most `m n - C(m+1, 2)` crossings lie on level `k`";
+the book's closed form `√(2(k+1)) n - (k+1)` and the better bound `O(n k^{1/3})` (Dey) are not
+formalized.
 -/
 
 open Finset
@@ -402,7 +407,25 @@ lemma choose_two_mul (m : ℕ) : (m + 1).choose 2 * 2 = (m + 1) * m := by
   rw [Nat.choose_two_right, Nat.add_sub_cancel]
   exact Nat.div_mul_cancel (by rw [Nat.mul_comm]; exact (Nat.even_mul_succ_self m).two_dvd)
 
-/-- There are `n - d` pairs `a < b` with `b - a = d + 1`, so `k n - C(k+1, 2)` with `b - a ≤ k`. -/
+/-- There are `n - (d + 1)` pairs `a < b` with `b - a = d + 1`. -/
+lemma card_width_eq (d : ℕ) :
+    ((pairs n).filter fun p => (p.2 : ℕ) - p.1 = d + 1).card = n - (d + 1) := by
+  rw [← card_range (n - (d + 1))]
+  refine card_bij (fun p _ => (p.1 : ℕ)) (fun p hp => ?_) (fun p hp q hq e => ?_)
+    (fun a ha => ?_)
+  · simp only [mem_filter, mem_pairs] at hp
+    have := p.2.isLt
+    rw [mem_range]; omega
+  · simp only [mem_filter, mem_pairs] at hp hq
+    have e1 : p.1 = q.1 := Fin.ext e
+    have e2 : p.2 = q.2 := Fin.ext (by omega)
+    exact Prod.ext e1 e2
+  · rw [mem_range] at ha
+    refine ⟨(⟨a, by omega⟩, ⟨a + (d + 1), by omega⟩), ?_, rfl⟩
+    simp only [mem_filter, mem_pairs, Fin.mk_lt_mk]
+    omega
+
+/-- So there are `k n - C(k+1, 2)` pairs with `b - a ≤ k`. -/
 lemma card_width_le {k : ℕ} (hk : k ≤ n) :
     ((pairs n).filter fun p => (p.2 : ℕ) - p.1 ≤ k).card = k * n - (k + 1).choose 2 := by
   induction k with
@@ -419,21 +442,7 @@ lemma card_width_le {k : ℕ} (hk : k ≤ n) :
       simp only [mem_filter, mem_union, ← and_or_left]
       exact and_congr_right fun _ => by omega
     rw [hsplit, card_union_of_disjoint (disjoint_filter.2 fun p _ h1 h2 => by omega), ih (by omega)]
-    have hd : ((pairs n).filter fun p => (p.2 : ℕ) - p.1 = k + 1).card = n - (k + 1) := by
-      rw [← card_range (n - (k + 1))]
-      refine card_bij (fun p _ => (p.1 : ℕ)) (fun p hp => ?_) (fun p hp q hq e => ?_)
-        (fun a ha => ?_)
-      · simp only [mem_filter, mem_pairs] at hp
-        have := p.2.isLt
-        rw [mem_range]; omega
-      · simp only [mem_filter, mem_pairs] at hp hq
-        have e1 : p.1 = q.1 := Fin.ext e
-        have e2 : p.2 = q.2 := Fin.ext (by omega)
-        exact Prod.ext e1 e2
-      · rw [mem_range] at ha
-        refine ⟨(⟨a, by omega⟩, ⟨a + (k + 1), by omega⟩), ?_, rfl⟩
-        simp only [mem_filter, mem_pairs, Fin.mk_lt_mk]
-        omega
+    have hd := card_width_eq (n := n) k
     rw [hd, Nat.add_mul, one_mul]
     have h1 := choose_two_mul k
     have hC : (k + 1 + 1).choose 2 = (k + 1).choose 1 + (k + 1).choose 2 :=
@@ -484,5 +493,49 @@ on the levels `0, …, k-1`, for every `k ≤ n`. -/
 theorem card_lvl_lt_const {k : ℕ} (hk : k ≤ n) :
     ((pairs n).filter fun p => lvl (fun _ => true) p.1 p.2 < k).card = k * n - (k + 1).choose 2 := by
   rw [filter_lvl_const_lt, card_width_le hk]
+
+/-! ## The `k`-level (Felsner Thm 6.14) -/
+
+/-- The total width of the pairs with `b - a ≤ m` is `Σ_{i<m} (i+1)(n-1-i)`. -/
+lemma sum_width_le (m : ℕ) :
+    ∑ p ∈ (pairs n).filter (fun p => (p.2 : ℕ) - p.1 ≤ m), ((p.2 : ℕ) - p.1) =
+      ∑ i ∈ range m, (i + 1) * (n - 1 - i) := by
+  induction m with
+  | zero =>
+    rw [sum_eq_zero fun p hp => by simp only [mem_filter] at hp; omega]
+    rfl
+  | succ m ih =>
+    have hsplit : (pairs n).filter (fun p => (p.2 : ℕ) - p.1 ≤ m + 1) =
+        (pairs n).filter (fun p => (p.2 : ℕ) - p.1 ≤ m) ∪
+          (pairs n).filter (fun p => (p.2 : ℕ) - p.1 = m + 1) := by
+      ext p
+      simp only [mem_filter, mem_union, ← and_or_left]
+      exact and_congr_right fun _ => by omega
+    rw [hsplit, sum_union (disjoint_filter.2 fun p _ h1 h2 => by omega), ih, sum_range_succ,
+      sum_congr rfl fun p hp => (mem_filter.1 hp).2, sum_const, card_width_eq, smul_eq_mul,
+      mul_comm, show n - (m + 1) = n - 1 - m by omega]
+
+/-- **Felsner Thm 6.14** (packing form): if the widths `1, …, m` of the `m n - C(m+1, 2)`
+narrowest pairs add up to at least `(k+1)(n-1-k)`, then at most `m n - C(m+1, 2)` crossings lie on
+level `k`. The book derives the bound `√(2(k+1)) n - (k+1)` from this by an estimate; that bound
+is superseded by Dey's `O(n k^{1/3})` (*Improved bounds for planar k-sets and related problems*,
+DCG 19 (1998)), which also holds for pseudolines but needs the crossing lemma. -/
+theorem card_lvl_eq_le {σ : Finset (Fin n) → Bool} (hσ : IsSig σ) {k m : ℕ} (hm : m ≤ n)
+    (h : (k + 1) * (n - 1 - k) ≤ ∑ i ∈ range m, (i + 1) * (n - 1 - i)) :
+    ((pairs n).filter fun p => lvl σ p.1 p.2 = k).card ≤ m * n - (m + 1).choose 2 := by
+  rw [← card_width_le hm]
+  refine card_le_of_sum_le (fun p : Fin n × Fin n => (p.2 : ℕ) - p.1) m (filter_subset _ _) ?_
+  rw [sum_width_lvl_eq hσ isSig_const k, sum_width_le]
+  refine le_trans (le_of_eq ?_) h
+  have e : (pairs n).filter (fun p => lvl (fun _ => true) p.1 p.2 = k) =
+      (pairs n).filter (fun p => (p.2 : ℕ) - p.1 = k + 1) := by
+    ext p
+    simp only [mem_filter, and_congr_right_iff]
+    intro hp
+    rw [lvl_const (mem_pairs.1 hp)]
+    have := Fin.lt_def.1 (mem_pairs.1 hp)
+    omega
+  rw [e, sum_congr rfl fun p hp => (mem_filter.1 hp).2, sum_const, card_width_eq, smul_eq_mul,
+    mul_comm, show n - (k + 1) = n - 1 - k by omega]
 
 end Translate.Allowable

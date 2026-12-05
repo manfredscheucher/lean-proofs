@@ -12,6 +12,7 @@ import Translate.LocalSeq
 import Translate.Levels
 import Translate.LevelsLower
 import Translate.LevelsConfined
+import Translate.LevelsQuad
 
 /-!
 # Translations between the encodings
@@ -30,8 +31,11 @@ The libraries encode the same objects in different ways (the dart model `Pca`, 3
   Graphs and Arrangements*, Thm 6.3 simple case, 6.16, Props 6.19/6.20 for `r = 3`).
 * `LocalSeq`: characterization of local sequences (Felsner Thm 6.17).
 * `Levels`: levels of crossings and `j`-edges (Felsner Lemma 4.13), the `≤ k`-level bound
-  `k n - C(k+1, 2)` and its tightness (Felsner Prop 6.15).
+  `k n - C(k+1, 2)` and its tightness (Felsner Prop 6.15), the packing bound for one level
+  (Felsner Thm 6.14).
 * `LevelsLower`, `LevelsConfined`: liberation sequences and confined transpositions (Felsner
   Lemmas 4.14, 4.15), the lower bound `3 C(k+1, 2)` for critical transpositions of an allowable
   sequence and for `(< k)`-edges of a signotope (Felsner Thm 4.16).
+* `LevelsQuad`: convex 4-sets and `k`-edges (Felsner Lemma 4.11, Cor 4.12) and the lower bound
+  `4 □ ≥ ⌊n/2⌋⌊(n-1)/2⌋⌊(n-2)/2⌋⌊(n-3)/2⌋` (Felsner Thm 4.10, exact form).
 -/
