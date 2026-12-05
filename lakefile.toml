@@ -140,3 +140,18 @@ name = "ConvexCount"
 srcDir = "CombinatorialGeometry"
 roots = ["ConvexCount"]
 globs = ["ConvexCount", "ConvexCount.+"]
+
+# Geometric graphs (Felsner, Geometric Graphs and Arrangements, Ch. 1): convex geometric graphs,
+# Davenport-Schinzel sequences, chains and antichains. `lake build GeometricGraphs`.
+[[lean_lib]]
+name = "GeometricGraphs"
+srcDir = "CombinatorialGeometry"
+roots = ["GeometricGraphs"]
+globs = ["GeometricGraphs", "GeometricGraphs.+"]
+
+# Lines spanned by point sets (de Bruijn-Erdős, Felsner Ch. 5). `lake build Incidence`.
+[[lean_lib]]
+name = "Incidence"
+srcDir = "CombinatorialGeometry"
+roots = ["Incidence"]
+globs = ["Incidence", "Incidence.+"]

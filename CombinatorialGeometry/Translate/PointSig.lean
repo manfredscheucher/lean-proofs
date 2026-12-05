@@ -68,14 +68,13 @@ private lemma det3_ne_zero {P : Fin n → ℝ × ℝ} (hnd : Nondegenerate P) {a
   (orient_eq_zero_iff _ _ _).not.1 (hnd a b c hab hac hbc)
 
 /-- **Point sets are 3-signotopes** (Felsner–Weil 2001; Felsner Section 6.5): the orientations of a
-point set in general position, sorted by `x`, are monotone on every 4-set. -/
-theorem isSig_ptSig {P : Fin n → ℝ × ℝ} (hx : StrictMono fun i => (P i).1)
+point set in general position, sorted along a direction `x + t y`, are monotone on every 4-set. -/
+theorem isSig_ptSig_lin {P : Fin n → ℝ × ℝ} (t : ℝ) (hl : StrictMono fun i => lin t (P i))
     (hnd : Nondegenerate P) : IsSig (ptSig P) := by
   intro x₁ x₂ x₃ x₄ h12 h23 h34
   have h13 := h12.trans h23
   have h24 := h23.trans h34
   have h14 := h13.trans h34
-  have hl : StrictMono fun i => lin 0 (P i) := by simpa [lin] using hx
   rw [ptSig_triple P h23 h34, ptSig_triple P h13 h34, ptSig_triple P h12 h24,
     ptSig_triple P h12 h23]
   set D1 := det3 (P x₁) (P x₂) (P x₃)
@@ -84,9 +83,9 @@ theorem isSig_ptSig {P : Fin n → ℝ × ℝ} (hx : StrictMono fun i => (P i).1
   set D4 := det3 (P x₂) (P x₃) (P x₄)
   have i4 : D4 - D3 + D2 - D1 = 0 := by simp only [D1, D2, D3, D4, det3_eq]; ring
   have fp : 0 < D1 → 0 < D4 → 0 < D2 ∧ 0 < D3 := fun a b => by
-    simpa using four_point 0 1 (hl h12) (hl h23) (hl h34) (by simpa using a) (by simpa using b)
+    simpa using four_point t 1 (hl h12) (hl h23) (hl h34) (by simpa using a) (by simpa using b)
   have fm : D1 < 0 → D4 < 0 → D2 < 0 ∧ D3 < 0 := fun a b => by
-    have := four_point 0 (-1) (hl h12) (hl h23) (hl h34) (by linarith) (by linarith)
+    have := four_point t (-1) (hl h12) (hl h23) (hl h34) (by linarith) (by linarith)
     constructor <;> linarith [this.1, this.2]
   have s : ∀ D : ℝ, D ≠ 0 → (0 < D ∧ decide (0 < D) = true) ∨ (D < 0 ∧ decide (0 < D) = false) :=
     fun D hD => by
@@ -103,6 +102,11 @@ theorem isSig_ptSig {P : Fin n → ℝ × ℝ} (hx : StrictMono fun i => (P i).1
     | (exfalso; linarith)
     | (exfalso; have := fp a1 a4; linarith [this.1, this.2])
     | (exfalso; have := fm a1 a4; linarith [this.1, this.2])
+
+/-- **Point sets are 3-signotopes**, sorted by `x` (the case `t = 0` of `isSig_ptSig_lin`). -/
+theorem isSig_ptSig {P : Fin n → ℝ × ℝ} (hx : StrictMono fun i => (P i).1)
+    (hnd : Nondegenerate P) : IsSig (ptSig P) :=
+  isSig_ptSig_lin 0 (by simpa [lin] using hx) hnd
 
 /-! ## The sign map is the chirotope -/
 

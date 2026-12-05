@@ -18,6 +18,7 @@ import Translate.BitCode
 import Translate.ReplaceMatrix
 import Translate.CountingBound
 import Translate.PointSig
+import Translate.PointGeneral
 
 /-!
 # Translations between the encodings
@@ -51,4 +52,7 @@ The libraries encode the same objects in different ways (the dart model `Pca`, 3
 * `PointSig`: a point set in general position sorted by `x` is a 3-signotope (`ptSig`), its
   levels count the points on one side of a line and `ConvexPos` is convex position; hence
   Felsner Lemma 4.11, Thm 4.10 (exact form) and Thm 4.16 for point sets in the plane.
+* `PointGeneral`: the same without the assumption that the points are labeled by increasing `x`
+  (relabel along a generic direction), and Felsner Prop 4.9 (five points in general position
+  contain a convex quadrilateral).
 -/
