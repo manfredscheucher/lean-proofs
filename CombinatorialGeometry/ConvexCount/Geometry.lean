@@ -124,19 +124,25 @@ theorem sep_of_triples (q : ℕ → ℝ × ℝ) {m : ℕ} (hm : 3 ≤ m)
     · exact (perm j (i - 1) (i + 1) (by omega) (by omega) (by omega)).2.1
     · exact (perm (i - 1) (i + 1) j (by omega) (by omega) (by omega)).1
 
+/-- If `a, b, c` are in angular order about `s`, `abc` is not collinear and `b` does not lie in
+the triangle `s a c`, then `abc` is a left turn. -/
+theorem pos_of_not_inTriangle {s a b c : ℝ × ℝ} (hno : ¬ InTriangle s a c b)
+    (hab : 0 < det3 s a b) (hbc' : 0 < det3 s b c) (hac : 0 < det3 s a c)
+    (h0 : det3 a b c ≠ 0) : 0 < det3 a b c := by
+  by_contra hneg
+  have hlt : det3 a b c < 0 := lt_of_le_of_ne (not_lt.1 hneg) h0
+  refine hno ⟨mul_pos hac hab, mul_pos hac ?_, mul_pos hac ?_⟩
+  · have : det3 a c b = -det3 a b c := by simp only [det3_eq]; ring
+    rw [this]; linarith
+  · have : det3 c s b = det3 s b c := by simp only [det3_eq]; ring
+    rw [this]; exact hbc'
+
 /-- In convex position, if `a, b, c` are in angular order about `s` and `abc` is not
 collinear, then `abc` is a left turn: otherwise `b` lies inside the triangle `s a c`. -/
 theorem pos_of_convexIndependent {ι : Type*} {f : ι → ℝ × ℝ} (hf : ConvexIndependent ℝ f)
     {s a b c : ι} (hbs : b ≠ s) (hba : b ≠ a) (hbc : b ≠ c) (hab : 0 < det3 (f s) (f a) (f b))
     (hbc' : 0 < det3 (f s) (f b) (f c)) (hac : 0 < det3 (f s) (f a) (f c))
-    (h0 : det3 (f a) (f b) (f c) ≠ 0) : 0 < det3 (f a) (f b) (f c) := by
-  by_contra hneg
-  have hlt : det3 (f a) (f b) (f c) < 0 := lt_of_le_of_ne (not_lt.1 hneg) h0
-  refine not_inTriangle_of_convexIndependent hf hbs hba hbc ⟨mul_pos hac hab, mul_pos hac ?_,
-    mul_pos hac ?_⟩
-  · have : det3 (f a) (f c) (f b) = -det3 (f a) (f b) (f c) := by simp only [det3_eq]; ring
-    rw [this]; linarith
-  · have : det3 (f c) (f s) (f b) = det3 (f s) (f b) (f c) := by simp only [det3_eq]; ring
-    rw [this]; exact hbc'
+    (h0 : det3 (f a) (f b) (f c) ≠ 0) : 0 < det3 (f a) (f b) (f c) :=
+  pos_of_not_inTriangle (not_inTriangle_of_convexIndependent hf hbs hba hbc) hab hbc' hac h0
 
 end ConvexCount

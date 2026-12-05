@@ -141,6 +141,14 @@ srcDir = "CombinatorialGeometry"
 roots = ["ConvexCount"]
 globs = ["ConvexCount", "ConvexCount.+"]
 
+# Balko-Scheucher-Valtr: Erdos-Szekeres-type problems in the real projective plane (projective
+# k-gons and k-holes, the projective counting algorithm). `lake build ProjectiveES`.
+[[lean_lib]]
+name = "ProjectiveES"
+srcDir = "CombinatorialGeometry"
+roots = ["ProjectiveES"]
+globs = ["ProjectiveES", "ProjectiveES.+"]
+
 # Geometric graphs (Felsner, Geometric Graphs and Arrangements, Ch. 1): convex geometric graphs,
 # Davenport-Schinzel sequences, chains and antichains. `lake build GeometricGraphs`.
 [[lean_lib]]

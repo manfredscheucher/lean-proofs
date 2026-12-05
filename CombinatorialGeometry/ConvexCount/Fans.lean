@@ -252,9 +252,12 @@ theorem fan_spec {s : Fin n} {m : ℕ} {L : List (Fin n)} (hL : L ∈ (realOracl
     · exact absurd rfl hts
     · exact habove t (List.mem_toFinset.1 ht)
 
-/-- In general position, every convex `(m + 3)`-set with lowest vertex `s` comes from a fan. -/
-theorem exists_fan (hP : Nondegenerate P) {s : Fin n} {m : ℕ} {T : Finset (Fin n)}
-    (hcard : T.card = m + 3) (hT : ConvexIndependent ℝ (fun x : T => P x))
+/-- In general position, every `(m + 3)`-set with lowest vertex `s` such that no point lies in
+a triangle of three others comes from a fan. -/
+theorem exists_fan_of_not_inTriangle (hP : Nondegenerate P) {s : Fin n} {m : ℕ}
+    {T : Finset (Fin n)} (hcard : T.card = m + 3)
+    (hT : ∀ i ∈ T, ∀ j ∈ T, ∀ k ∈ T, ∀ l ∈ T, l ≠ i → l ≠ j → l ≠ k →
+      ¬ InTriangle (P i) (P j) (P k) (P l))
     (hlow : IsLowest P s T) : ∃ L ∈ (realOracle P).fans s m, insert s L.toFinset = T := by
   obtain ⟨hsT, hlow⟩ := hlow
   set A := T.erase s
@@ -297,14 +300,20 @@ theorem exists_fan (hP : Nondegenerate P) {s : Fin n} {m : ℕ} {T : Finset (Fin
   have h0 := hLne i (i + 1) (by omega) (by omega) (by omega)
   have h1 := hLne (i + 1) (i + 2) (by omega) hi (by omega)
   have h2 := hLne i (i + 2) (by omega) hi (by omega)
-  exact pos_of_convexIndependent (f := fun x : T => P x) hT
-    (s := ⟨s, hsT⟩) (a := ⟨_, hLT i (by omega)⟩) (b := ⟨_, hLT (i + 1) (by omega)⟩)
-    (c := ⟨_, hLT (i + 2) hi⟩)
-    (fun h => hLs (i + 1) (by omega) (congrArg Subtype.val h))
-    (fun h => h0 (congrArg Subtype.val h).symm) (fun h => h1 (congrArg Subtype.val h))
+  exact pos_of_not_inTriangle (hT s hsT _ (hLT i (by omega)) _ (hLT (i + 2) hi) _
+      (hLT (i + 1) (by omega)) (hLs (i + 1) (by omega)) (Ne.symm h0) h1)
     (hang i (i + 1) (by omega) (by omega) (by omega))
     (hang (i + 1) (i + 2) (by omega) hi (by omega))
     (hang i (i + 2) (by omega) hi (by omega)) (hnd _ _ _ h0 h2 h1)
+
+/-- In general position, every convex `(m + 3)`-set with lowest vertex `s` comes from a fan. -/
+theorem exists_fan (hP : Nondegenerate P) {s : Fin n} {m : ℕ} {T : Finset (Fin n)}
+    (hcard : T.card = m + 3) (hT : ConvexIndependent ℝ (fun x : T => P x))
+    (hlow : IsLowest P s T) : ∃ L ∈ (realOracle P).fans s m, insert s L.toFinset = T :=
+  exists_fan_of_not_inTriangle hP hcard (fun i hi j hj k hk l hl hli hlj hlk =>
+    not_inTriangle_of_convexIndependent hT (i := ⟨i, hi⟩) (j := ⟨j, hj⟩) (k := ⟨k, hk⟩)
+      (m := ⟨l, hl⟩) (fun h => hli (congrArg Subtype.val h))
+      (fun h => hlj (congrArg Subtype.val h)) (fun h => hlk (congrArg Subtype.val h))) hlow
 
 /-- A fan is determined by its vertex set. -/
 theorem fan_inj {s : Fin n} {m : ℕ} {L₁ L₂ : List (Fin n)} (h₁ : L₁ ∈ (realOracle P).fans s m)
