@@ -5,6 +5,10 @@ Authors: Manfred Scheucher
 -/
 import Translate.SigChirotope
 import Translate.SigLines
+import Translate.Allowable
+import Translate.AllowableSig
+import Translate.AllowableEquiv
+import Translate.LocalSeq
 
 /-!
 # Translations between the encodings
@@ -18,4 +22,8 @@ The libraries encode the same objects in different ways (the dart model `Pca`, 3
   elements are checked by the kernel in `Fin5Check`.
 * `SigLines`: vectors realizing the chirotope of a signotope with the line at infinity give lines
   realizing the signotope (`Pca.FlipGraph.PL.Realizes`).
+* `Allowable`, `AllowableSig`, `AllowableEquiv`: simple allowable sequences (reduced words of the
+  longest permutation) ↔ 3-signotopes, up to commutation of far letters (Felsner, *Geometric
+  Graphs and Arrangements*, Thm 6.3 simple case, 6.16, Props 6.19/6.20 for `r = 3`).
+* `LocalSeq`: characterization of local sequences (Felsner Thm 6.17).
 -/
