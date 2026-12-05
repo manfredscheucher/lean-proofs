@@ -229,15 +229,13 @@ def letters (n k j : ℕ) : Finset ℕ := Ico (k - 1 - j) k ∪ Ico (n - 1 - k) 
 noncomputable def twN (n : ℕ) (w : List ℕ) (p q : ℕ) : ℕ :=
   if h : p < n ∧ q < n then tw n w ⟨p, h.1⟩ ⟨q, h.2⟩ else 0
 
-open Classical in
 lemma countP_eq_card (P : ℕ → Bool) :
-    ∀ w : List ℕ, w.countP P = ((range w.length).filter fun s => ∃ i, w[s]? = some i ∧ P i).card
+    ∀ w : List ℕ, w.countP P = ((range w.length).filter fun s => w[s]?.any P).card
   | [] => by simp
   | a :: w => by
     rw [List.countP_cons, countP_eq_card P w, card_eq_sum_ones, card_eq_sum_ones, sum_filter,
       sum_filter, List.length_cons, sum_range_succ']
-    simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq,
-      exists_eq_left']
+    simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.any_some]
 
 section Count
 
@@ -489,25 +487,26 @@ lemma card_imgC (hw : IsAllowable n w) (hk : 2 * k < n) :
     obtain ⟨i', hi', h⟩ := h2
     exact hne (up_inj hw hk (mem_range.1 (mem_coe.1 hl')) (mem_range.1 (mem_coe.1 hl)) hi' hi h).1.symm
 
-open Classical in
 /-- All counted crossings are critical moves. -/
 lemma imgA_union_subset (hw : IsAllowable n w) (hk : 2 * k < n) :
     imgA w n k ∪ imgC w n k ⊆
-      (range w.length).filter fun s => ∃ i, w[s]? = some i ∧ crit n k i = true := by
+      (range w.length).filter fun s => w[s]?.any (crit n k) := by
   intro s hs
   rw [mem_filter, mem_range]
   rcases mem_union.1 hs with h | h
   · simp only [imgA, mem_biUnion, mem_image, mem_range] at h
     obtain ⟨j, hj, i, hi, rfl⟩ := h
     have d1 := (down_spec hw hk hj hi).1
-    refine ⟨lt_length_of_getElem? d1, i, d1, ?_⟩
+    refine ⟨lt_length_of_getElem? d1, ?_⟩
+    rw [d1, Option.any_some]
     simp only [letters, mem_union, mem_Ico] at hi
     simp only [crit, decide_eq_true_eq]
     omega
   · simp only [imgC, mem_biUnion, mem_image, mem_range] at h
     obtain ⟨l, hl, i, hi, rfl⟩ := h
     have d1 := (up_spec hw hk hl hi).1
-    refine ⟨lt_length_of_getElem? d1, i, d1, ?_⟩
+    refine ⟨lt_length_of_getElem? d1, ?_⟩
+    rw [d1, Option.any_some]
     simp only [letters, mem_union, mem_Ico] at hi
     simp only [crit, decide_eq_true_eq]
     omega
@@ -637,7 +636,7 @@ theorem three_mul_choose_le_of_noConf (hw : IsAllowable n w) (hk : 2 * k < n)
     3 * (k + 1).choose 2 ≤ w.countP (crit n k) := by
   have h1 : (imgA w n k ∪ imgC w n k).card ≤ w.countP (crit n k) := by
     rw [countP_eq_card]
-    convert card_le_card (imgA_union_subset hw hk)
+    exact card_le_card (imgA_union_subset hw hk)
   have h2 := card_union_add_card_inter (imgA w n k) (imgC w n k)
   have h3 := (card_le_card (inter_subset hw hk)).trans (card_union_le _ _)
   have h4 := (card_biUnion_le (s := range k)
