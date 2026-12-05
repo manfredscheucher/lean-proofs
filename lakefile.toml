@@ -132,3 +132,11 @@ name = "ErdosSzekeres"
 srcDir = "CombinatorialGeometry"
 roots = ["ErdosSzekeres"]
 globs = ["ErdosSzekeres", "ErdosSzekeres.+"]
+
+# Mitchell-Rote-Sundaram-Woeginger: counting convex k-gons and k-holes by dynamic programming.
+# `lake build ConvexCount`.
+[[lean_lib]]
+name = "ConvexCount"
+srcDir = "CombinatorialGeometry"
+roots = ["ConvexCount"]
+globs = ["ConvexCount", "ConvexCount.+"]
