@@ -183,7 +183,8 @@ The book (Section 4.1) uses directed `k`-edges (exactly `k` points on the left s
 undirected version is taken on purpose: with directed edges Lemma 4.13 is not a bijection for even
 `n` and `j = (n-2)/2`, where a halving pair gives two directed `j`-edges but only one
 transposition. For `2k < n` the pairs with `min` side `< k` (`card_le_kEdges`) are exactly the
-book's directed `≤ (k-1)`-edges, counted once each. -/
+book's directed `≤ (k-1)`-edges, counted once each. For point sets the two sides are counted
+in `isJEdge_ptSig_iff` (`Translate.PointSig`). -/
 def IsJEdge (σ : Finset (Fin n) → Bool) (j : ℕ) (a b : Fin n) : Prop :=
   a ≠ b ∧ (lvl σ a b = j ∨ lvl σ b a = j)
 

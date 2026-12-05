@@ -17,6 +17,7 @@ import Translate.Counting
 import Translate.BitCode
 import Translate.ReplaceMatrix
 import Translate.CountingBound
+import Translate.PointSig
 
 /-!
 # Translations between the encodings
@@ -47,4 +48,7 @@ The libraries encode the same objects in different ways (the dart model `Pca`, 3
   code (Felsner Thm 6.6) and the replace matrix (Felsner Lemma 6.8) determine the arrangement, and
   the number `B_n` of 3-signotopes on `[n]` is at most `∏_k C(n-1, k) ≤ e^{C(n,2)} ≤ 2^{0.7214 n²}`
   (Felsner Thm 6.7) and at most `2^n 3^{C(n,2)}` (no immediate back-crosses).
+* `PointSig`: a point set in general position sorted by `x` is a 3-signotope (`ptSig`), its
+  levels count the points on one side of a line and `ConvexPos` is convex position; hence
+  Felsner Lemma 4.11, Thm 4.10 (exact form) and Thm 4.16 for point sets in the plane.
 -/
