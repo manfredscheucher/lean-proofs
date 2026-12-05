@@ -13,6 +13,10 @@ import Translate.Levels
 import Translate.LevelsLower
 import Translate.LevelsConfined
 import Translate.LevelsQuad
+import Translate.Counting
+import Translate.BitCode
+import Translate.ReplaceMatrix
+import Translate.CountingBound
 
 /-!
 # Translations between the encodings
@@ -38,4 +42,9 @@ The libraries encode the same objects in different ways (the dart model `Pca`, 3
   sequence and for `(< k)`-edges of a signotope (Felsner Thm 4.16).
 * `LevelsQuad`: convex 4-sets and `k`-edges (Felsner Lemma 4.11, Cor 4.12) and the lower bound
   `4 □ ≥ ⌊n/2⌋⌊(n-1)/2⌋⌊(n-2)/2⌋⌊(n-3)/2⌋` (Felsner Thm 4.10, exact form).
+* `Counting`, `BitCode`, `ReplaceMatrix`, `CountingBound`: counting simple arrangements. A sweep
+  is determined by the directions of the next crossings (`sweep_unique`); hence the local up/down
+  code (Felsner Thm 6.6) and the replace matrix (Felsner Lemma 6.8) determine the arrangement, and
+  the number `B_n` of 3-signotopes on `[n]` is at most `∏_k C(n-1, k) ≤ e^{C(n,2)} ≤ 2^{0.7214 n²}`
+  (Felsner Thm 6.7) and at most `2^n 3^{C(n,2)}` (no immediate back-crosses).
 -/
