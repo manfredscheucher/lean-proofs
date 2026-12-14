@@ -40,9 +40,9 @@ arrangements. Nothing from the paper itself is an axiom.
 
 * `stretchable_of_le_eight`: every simple arrangement of at most 8 pseudolines is stretchable
   (Goodman, Pollack, J. Combin. Theory Ser. A 29 (1980)). Used for Corollary 11.
-* `nonPappus_unique`: the non-Pappus arrangement is the unique non-stretchable simple
-  arrangement of 9 pseudolines (Richter-Gebert; Felsner, Goodman, Handbook of Discrete and
-  Computational Geometry, 3rd ed., 2018). Used for Corollary 11.
+* `nonPappus_unique`: Ringel's arrangement (the simple non-Pappus arrangement) is the unique
+  non-stretchable simple arrangement of 9 pseudolines (Richter-Gebert; Felsner, Goodman,
+  Handbook of Discrete and Computational Geometry, 3rd ed., 2018). Used for Corollary 11.
 * `suvorov`: there is a line arrangement whose realization space is not connected (Suvorov,
   LNM 1346, 1988). Used for Corollary 13.
 
